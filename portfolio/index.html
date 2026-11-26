@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,6 +40,10 @@
       height: 100vh;
       position: fixed;
       transition: opacity 0.6s ease;
+      cursor: grab;
+    }
+    body.dragging {
+      cursor: grabbing;
     }
 
     #cinematic-container {
@@ -159,6 +164,7 @@
       color: #ffffff;
       text-shadow: 0 0 18px rgba(56, 189, 248, 0.75);
       opacity: 0;
+      pointer-events: none;
       transition: opacity 1s ease, color 1s ease;
     }
     #hud-subtext {
@@ -341,7 +347,7 @@
       return t * t * (3 - 2 * t);
     }
 
-    // --- FAST PROCEDURAL REALISTIC TEXTURES ---
+    // --- PROCEDURAL REALISTIC TEXTURES ---
     function createGlowPointTexture() {
       const c = document.createElement('canvas');
       c.width = 48; c.height = 48;
@@ -362,11 +368,35 @@
       c.width = 128; c.height = 128;
       const ctx = c.getContext('2d');
       const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-      grad.addColorStop(0, `rgba(${r},${g},${b},0.35)`);
-      grad.addColorStop(0.45, `rgba(${r},${g},${b},0.12)`);
+      grad.addColorStop(0, `rgba(${r},${g},${b},0.38)`);
+      grad.addColorStop(0.45, `rgba(${r},${g},${b},0.14)`);
       grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createCosmicEggTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 256;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(c.width, c.height);
+      const d = img.data;
+      for (let y = 0; y < c.height; y++) {
+        for (let x = 0; x < c.width; x++) {
+          const n1 = fbm(x / 26, y / 26, 3);
+          const n2 = fbm(x / 10 + 4, y / 10 + 9, 2);
+          const vein = 1.0 - Math.min(1.0, Math.abs(n1 - 0.5) * 14.0);
+          const energy = Math.pow(Math.max(vein, n2 * 0.35), 1.5);
+          const idx = (y * c.width + x) * 4;
+          // Deep obsidian-indigo shell veined with white-cyan-gold primordial energy
+          d[idx] = Math.min(255, Math.floor(20 + energy * 235));
+          d[idx + 1] = Math.min(255, Math.floor(14 + Math.pow(energy, 1.3) * 215));
+          d[idx + 2] = Math.min(255, Math.floor(42 + energy * 213));
+          d[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
       return new THREE.CanvasTexture(c);
     }
 
@@ -420,140 +450,187 @@
       return new THREE.CanvasTexture(c);
     }
 
-    // Crisp 1024x512 Real-World Continents Earth Bundle (4x faster startup & rendering!)
+    // Ultra-Beautiful NASA Blue-Marble Style Procedural Earth (1536x768, crisp coastlines + turquoise reefs!)
     function createRealisticEarthBundle() {
-      const W = 1024, H = 512;
-      const maskCanvas = document.createElement('canvas');
-      maskCanvas.width = W; maskCanvas.height = H;
-      const mCtx = maskCanvas.getContext('2d');
+      const W = 1536, H = 768;
+
+      const albedoC = document.createElement('canvas'); albedoC.width = W; albedoC.height = H;
+      const aCtx = albedoC.getContext('2d');
+
+      const maskC = document.createElement('canvas'); maskC.width = W; maskC.height = H;
+      const mCtx = maskC.getContext('2d');
       mCtx.fillStyle = '#000';
       mCtx.fillRect(0, 0, W, H);
 
-      function drawGeoPoly(coords) {
-        mCtx.beginPath();
+      const continents = [
+        // North & Central America
+        [[-168,65],[-162,71],[-142,70],[-124,71],[-106,74],[-94,72],[-82,70],[-78,63],[-84,56],[-78,52],[-64,60],[-55,52],[-60,46],[-67,44],[-70,42],[-76,35],[-81,25],[-83,29],[-90,29],[-97,26],[-96,19],[-89,21],[-86,18],[-84,11],[-78,8],[-80,10],[-85,11],[-90,14],[-95,16],[-105,20],[-110,24],[-114,31],[-117,32],[-122,37],[-124,42],[-125,49],[-135,57],[-152,60],[-164,59]],
+        // Cuba / Caribbean
+        [[-84,22],[-75,20],[-74,21],[-82,23]],
+        // Greenland
+        [[-52,60],[-42,60],[-34,67],[-20,71],[-18,81],[-42,83],[-68,77],[-56,69]],
+        // South America
+        [[-78,9],[-72,12],[-62,10],[-50,1],[-42,-3],[-35,-6],[-38,-14],[-41,-22],[-48,-28],[-54,-34],[-62,-40],[-65,-46],[-67,-52],[-72,-55],[-75,-46],[-72,-32],[-70,-18],[-77,-12],[-81,-5],[-79,2]],
+        // Europe + Scandinavia + Iberia
+        [[-9,37],[-9,43],[-2,44],[-4,48],[2,51],[8,54],[8,58],[5,61],[11,65],[18,69],[28,71],[42,68],[60,69],[60,55],[46,45],[38,45],[31,46],[28,41],[24,38],[22,40],[18,40],[15,38],[13,42],[9,44],[4,43],[-4,36]],
+        // UK & Ireland
+        [[-5,50],[2,51],[1,55],[-3,58],[-6,57]],
+        [[-10,52],[-6,52],[-6,55],[-10,54]],
+        // Africa
+        [[-6,36],[10,37],[12,33],[20,31],[32,31],[34,27],[40,18],[43,12],[51,12],[48,4],[41,-2],[40,-11],[35,-24],[28,-33],[18,-35],[14,-22],[12,-12],[9,4],[2,6],[-8,5],[-17,15],[-16,24],[-11,31]],
+        // Madagascar
+        [[44,-25],[47,-25],[50,-15],[49,-12],[44,-18]],
+        // Asia (Middle East, India, Bangladesh, SE Asia, China, Siberia)
+        [[29,41],[36,36],[34,31],[39,21],[44,13],[54,17],[60,22],[56,26],[51,29],[62,25],[68,24],[73,19],[77,8],[81,14],[86,20],[89,22],[92,21],[95,16],[98,10],[103,1],[104,10],[109,13],[108,21],[115,22],[122,31],[120,38],[125,40],[129,35],[131,42],[141,53],[142,61],[162,60],[178,66],[165,70],[135,72],[105,77],[82,73],[60,69],[58,50],[48,45],[38,45]],
+        // Sri Lanka
+        [[80,9],[82,8],[81,6],[79,7]],
+        // Japan
+        [[130,31],[136,34],[141,38],[145,44],[140,42],[135,36],[130,33]],
+        // Indonesia & Borneo & New Guinea
+        [[96,5],[105,-6],[114,-8],[115,-7],[106,-1],[98,4]],
+        [[109,1],[118,5],[118,-3],[111,-3]],
+        [[132,-2],[142,-5],[150,-10],[146,-9],[136,-6]],
+        // Australia & New Zealand
+        [[114,-22],[122,-17],[131,-12],[136,-12],[137,-15],[142,-11],[146,-18],[153,-27],[150,-37],[141,-38],[135,-34],[125,-34],[115,-34],[113,-26]],
+        [[167,-46],[173,-42],[178,-37],[174,-35],[170,-42]],
+        // Antarctica
+        [[-180,-71],[-120,-74],[-60,-64],[-45,-75],[0,-70],[60,-68],[120,-67],[170,-72],[180,-75],[180,-90],[-180,-90]]
+      ];
+
+      function tracePoly(ctx, coords) {
+        ctx.beginPath();
         coords.forEach(([lon, lat], idx) => {
           const x = ((lon + 180) / 360) * W;
           const y = ((90 - lat) / 180) * H;
-          if (idx === 0) mCtx.moveTo(x, y);
-          else mCtx.lineTo(x, y);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         });
-        mCtx.closePath();
-        mCtx.fill();
+        ctx.closePath();
       }
 
-      mCtx.fillStyle = '#fff';
-      drawGeoPoly([[-168,66],[-162,71],[-140,70],[-125,71],[-105,73],[-82,70],[-75,62],[-65,60],[-55,52],[-62,45],[-70,42],[-76,35],[-81,25],[-83,30],[-90,29],[-97,26],[-96,19],[-88,21],[-84,11],[-78,8],[-80,9],[-88,14],[-95,16],[-105,20],[-112,28],[-117,32],[-124,41],[-125,49],[-135,57],[-152,60],[-165,60]]);
-      drawGeoPoly([[-52,60],[-42,60],[-20,70],[-18,81],[-45,83],[-68,77],[-56,68]]);
-      drawGeoPoly([[-78,9],[-72,12],[-62,10],[-50,1],[-35,-6],[-38,-14],[-41,-22],[-48,-28],[-54,-34],[-62,-40],[-67,-52],[-72,-55],[-75,-46],[-71,-30],[-70,-18],[-77,-12],[-81,-5],[-79,2]]);
-      drawGeoPoly([[-9,37],[-9,43],[-2,44],[-4,48],[2,51],[8,54],[8,58],[5,61],[12,66],[20,70],[30,71],[42,68],[60,69],[60,55],[45,45],[36,45],[29,41],[24,38],[22,40],[16,40],[14,44],[9,44],[4,43],[-4,36]]);
-      drawGeoPoly([[-6,50],[2,51],[1,55],[-3,58],[-6,57]]);
-      drawGeoPoly([[-10,52],[-6,52],[-6,55],[-10,54]]);
-      drawGeoPoly([[-6,36],[10,37],[12,33],[25,32],[32,31],[38,21],[43,12],[51,12],[48,4],[41,-2],[40,-11],[35,-24],[28,-33],[18,-35],[14,-22],[12,-12],[9,4],[2,6],[-8,5],[-17,15],[-16,24],[-11,31]]);
-      drawGeoPoly([[44,-25],[47,-25],[50,-15],[49,-12],[44,-18]]);
-      drawGeoPoly([[29,41],[36,36],[34,31],[39,21],[44,13],[54,17],[60,22],[56,26],[51,29],[62,25],[68,24],[73,19],[77,8],[81,14],[87,21],[90,22],[92,21],[95,16],[98,10],[103,1],[104,10],[109,13],[108,21],[116,23],[122,31],[120,38],[125,40],[129,35],[131,42],[141,53],[142,61],[162,60],[178,66],[165,70],[135,72],[105,77],[82,73],[60,69],[58,50],[48,45],[38,45]]);
-      drawGeoPoly([[130,31],[136,34],[141,38],[145,44],[140,42],[135,36],[130,33]]);
-      drawGeoPoly([[96,5],[105,-6],[114,-8],[115,-7],[106,-1],[98,4]]);
-      drawGeoPoly([[109,1],[118,5],[118,-3],[111,-3]]);
-      drawGeoPoly([[114,-22],[122,-17],[131,-12],[136,-12],[137,-15],[142,-11],[146,-18],[153,-27],[150,-37],[141,-38],[135,-34],[125,-34],[115,-34],[113,-26]]);
-      drawGeoPoly([[167,-46],[173,-42],[178,-37],[174,-35],[170,-42]]);
-      drawGeoPoly([[-180,-72],[-120,-74],[-60,-64],[-45,-75],[0,-70],[60,-68],[120,-67],[170,-72],[180,-75],[180,-90],[-180,-90]]);
+      // 1. Deep Ocean Gradient Base
+      const oceanGrad = aCtx.createLinearGradient(0, 0, 0, H);
+      oceanGrad.addColorStop(0, '#07224d');
+      oceanGrad.addColorStop(0.5, '#062b63');
+      oceanGrad.addColorStop(1, '#07224d');
+      aCtx.fillStyle = oceanGrad;
+      aCtx.fillRect(0, 0, W, H);
+
+      // 2. Shallow Turquoise Continental Shelf Glow around Coastlines!
+      aCtx.lineJoin = 'round';
+      aCtx.lineCap = 'round';
+      continents.forEach(poly => {
+        tracePoly(aCtx, poly);
+        aCtx.strokeStyle = 'rgba(14, 165, 233, 0.28)';
+        aCtx.lineWidth = 22;
+        aCtx.stroke();
+        aCtx.strokeStyle = 'rgba(45, 212, 191, 0.42)';
+        aCtx.lineWidth = 9;
+        aCtx.stroke();
+      });
+
+      // 3. Draw Landmask + Base Land Color
+      continents.forEach(poly => {
+        tracePoly(mCtx, poly);
+        mCtx.fillStyle = '#fff';
+        mCtx.fill();
+        tracePoly(aCtx, poly);
+        aCtx.fillStyle = '#1f6f43';
+        aCtx.fill();
+      });
 
       const maskData = mCtx.getImageData(0, 0, W, H).data;
-
-      const albedoC = document.createElement('canvas'); albedoC.width = W; albedoC.height = H;
-      const albedoCtx = albedoC.getContext('2d');
-      const albedoImg = albedoCtx.createImageData(W, H);
+      const albedoImg = aCtx.getImageData(0, 0, W, H);
+      const aD = albedoImg.data;
 
       const bumpC = document.createElement('canvas'); bumpC.width = W; bumpC.height = H;
       const bumpCtx = bumpC.getContext('2d');
       const bumpImg = bumpCtx.createImageData(W, H);
+      const bD = bumpImg.data;
 
       const roughC = document.createElement('canvas'); roughC.width = W; roughC.height = H;
       const roughCtx = roughC.getContext('2d');
       const roughImg = roughCtx.createImageData(W, H);
+      const rD = roughImg.data;
 
       const nightC = document.createElement('canvas'); nightC.width = W; nightC.height = H;
       const nightCtx = nightC.getContext('2d');
       const nightImg = nightCtx.createImageData(W, H);
-
-      const aD = albedoImg.data, bD = bumpImg.data, rD = roughImg.data, nD = nightImg.data;
+      const nD = nightImg.data;
 
       for (let y = 0; y < H; y++) {
         const lat = 90 - (y / H) * 180;
         const absLat = Math.abs(lat);
         for (let x = 0; x < W; x++) {
           const idx = (y * W + x) * 4;
-          const u = x / W * 24;
-          const v = y / H * 12;
-
-          const coastNoise = (fbm(u * 1.4, v * 1.4, 2) - 0.5) * 14;
-          const sx = Math.min(W - 1, Math.max(0, Math.floor(x + coastNoise)));
-          const sy = Math.min(H - 1, Math.max(0, Math.floor(y + coastNoise * 0.6)));
-          const isLand = maskData[(sy * W + sx) * 4] > 128;
-
-          const detail = fbm(u * 2.2, v * 2.2, 3);
-          const ridge = 1.0 - Math.abs(fbm(u * 3.1 + 7, v * 3.1 + 3, 2) - 0.5) * 2.0;
+          const isLand = maskData[idx] > 128;
+          const u = x / W * 20, v = y / H * 10;
+          const detail = fbm(u * 2.2, v * 2.2, 2);
 
           if (!isLand) {
-            const iceEdge = 75 + (detail - 0.5) * 10;
+            const iceEdge = 75 + (detail - 0.5) * 9;
             if (absLat > iceEdge) {
-              aD[idx] = 230; aD[idx+1] = 242; aD[idx+2] = 252; aD[idx+3] = 255;
-              bD[idx] = bD[idx+1] = bD[idx+2] = 100; bD[idx+3] = 255;
-              rD[idx] = rD[idx+1] = rD[idx+2] = 175; rD[idx+3] = 255;
+              aD[idx] = 228; aD[idx+1] = 241; aD[idx+2] = 252;
+              bD[idx] = bD[idx+1] = bD[idx+2] = 95; bD[idx+3] = 255;
+              rD[idx] = rD[idx+1] = rD[idx+2] = 170; rD[idx+3] = 255;
             } else {
-              const bathy = fbm(u * 0.9, v * 0.9, 2);
-              aD[idx] = Math.floor(10 + bathy * 18);
-              aD[idx+1] = Math.floor(42 + bathy * 56);
-              aD[idx+2] = Math.floor(108 + bathy * 74);
-              aD[idx+3] = 255;
-              bD[idx] = bD[idx+1] = bD[idx+2] = 20; bD[idx+3] = 255;
-              rD[idx] = rD[idx+1] = rD[idx+2] = 52; rD[idx+3] = 255;
+              // Subtle oceanic trench & current variation preserving turquoise coastal glow
+              const shade = 0.85 + detail * 0.35;
+              aD[idx] = Math.min(255, Math.floor(aD[idx] * shade));
+              aD[idx+1] = Math.min(255, Math.floor(aD[idx+1] * shade));
+              aD[idx+2] = Math.min(255, Math.floor(aD[idx+2] * shade));
+              bD[idx] = bD[idx+1] = bD[idx+2] = 15; bD[idx+3] = 255;
+              rD[idx] = rD[idx+1] = rD[idx+2] = 42; rD[idx+3] = 255;
             }
             nD[idx] = nD[idx+1] = nD[idx+2] = 0; nD[idx+3] = 255;
           } else {
             const lon = (x / W) * 360 - 180;
-            const desertBelt = Math.exp(-Math.pow((absLat - 24) / 11, 2));
-            const isSaharaArabia = (lon > -16 && lon < 62 && lat > 12 && lat < 35) ? 0.85 : 0;
-            const isAusOutback = (lon > 115 && lon < 146 && lat < -18 && lat > -32) ? 0.75 : 0;
-            const aridity = Math.min(1, desertBelt * 0.52 + isSaharaArabia + isAusOutback + (detail - 0.5) * 0.4);
-            const snow = absLat > 66 ? Math.min(1, (absLat - 66) / 10) : (ridge > 0.86 && absLat > 26 ? 0.65 : 0);
+            const ridge = 1.0 - Math.abs(fbm(u * 3.2 + 7, v * 3.2 + 3, 2) - 0.5) * 2.0;
 
-            let r = 28 + detail * 32 + aridity * 145;
-            let g = 96 + detail * 52 + aridity * 75;
-            let b = 36 + detail * 20 + aridity * 46;
+            // Realistic climate biomes
+            const desertBelt = Math.exp(-Math.pow((absLat - 25) / 10, 2));
+            const isSaharaArabia = (lon > -16 && lon < 62 && lat > 12 && lat < 34) ? 0.92 : 0;
+            const isAusOutback = (lon > 116 && lon < 145 && lat < -19 && lat > -31) ? 0.82 : 0;
+            const isHimalaya = (lon > 70 && lon < 102 && lat > 27 && lat < 38) ? 0.85 : 0;
+            const isTropicalForest = (absLat < 18 && isSaharaArabia < 0.2) ? 0.6 : 0;
+
+            const aridity = Math.min(1, Math.max(0, desertBelt * 0.45 + isSaharaArabia + isAusOutback - isTropicalForest * 0.5 + (detail - 0.5) * 0.35));
+            const snow = absLat > 65 ? Math.min(1, (absLat - 65) / 9) : Math.max(isHimalaya * 0.75, ridge > 0.86 && absLat > 26 ? 0.65 : 0);
+
+            let r = 22 + detail * 30 + aridity * 158 - isTropicalForest * 8;
+            let g = 92 + detail * 54 + aridity * 68 + isTropicalForest * 22;
+            let b = 34 + detail * 18 + aridity * 46 - isTropicalForest * 8;
 
             if (snow > 0) {
-              r = r * (1 - snow) + 238 * snow;
-              g = g * (1 - snow) + 245 * snow;
-              b = b * (1 - snow) + 252 * snow;
+              r = r * (1 - snow) + 240 * snow;
+              g = g * (1 - snow) + 246 * snow;
+              b = b * (1 - snow) + 253 * snow;
             }
 
-            aD[idx] = Math.min(255, Math.floor(r));
-            aD[idx+1] = Math.min(255, Math.floor(g));
-            aD[idx+2] = Math.min(255, Math.floor(b));
-            aD[idx+3] = 255;
+            aD[idx] = Math.min(255, Math.max(0, Math.floor(r)));
+            aD[idx+1] = Math.min(255, Math.max(0, Math.floor(g)));
+            aD[idx+2] = Math.min(255, Math.max(0, Math.floor(b)));
 
-            const elev = Math.min(255, Math.floor(75 + ridge * 150 + detail * 30));
+            const elev = Math.min(255, Math.floor(80 + ridge * 145 + isHimalaya * 60));
             bD[idx] = bD[idx+1] = bD[idx+2] = elev; bD[idx+3] = 255;
-            rD[idx] = rD[idx+1] = rD[idx+2] = 225; rD[idx+3] = 255;
+            rD[idx] = rD[idx+1] = rD[idx+2] = 228; rD[idx+3] = 255;
 
             let cityProb = 0;
             if (absLat < 58 && snow < 0.3) {
-              const cluster = hash2D(Math.floor(x / 2), Math.floor(y / 2));
-              const mega = fbm(u * 2.6, v * 2.6, 2);
-              if (cluster > 0.88 && mega > 0.55) {
-                cityProb = (cluster - 0.88) * 7.5;
+              const cluster = hash2D(Math.floor(x / 3), Math.floor(y / 3));
+              if (cluster > 0.90 && detail > 0.48) {
+                cityProb = (cluster - 0.90) * 9.0;
               }
             }
             nD[idx] = Math.min(255, Math.floor(cityProb * 255));
-            nD[idx+1] = Math.min(255, Math.floor(cityProb * 225));
-            nD[idx+2] = Math.min(255, Math.floor(cityProb * 155));
+            nD[idx+1] = Math.min(255, Math.floor(cityProb * 220));
+            nD[idx+2] = Math.min(255, Math.floor(cityProb * 145));
             nD[idx+3] = 255;
           }
         }
       }
 
-      albedoCtx.putImageData(albedoImg, 0, 0);
+      aCtx.putImageData(albedoImg, 0, 0);
       bumpCtx.putImageData(bumpImg, 0, 0);
       roughCtx.putImageData(roughImg, 0, 0);
       nightCtx.putImageData(nightImg, 0, 0);
@@ -568,17 +645,17 @@
 
     function createCloudTexture() {
       const c = document.createElement('canvas');
-      c.width = 512; c.height = 256;
+      c.width = 768; c.height = 384;
       const ctx = c.getContext('2d');
       const img = ctx.createImageData(c.width, c.height);
       const d = img.data;
       for (let y = 0; y < c.height; y++) {
         for (let x = 0; x < c.width; x++) {
-          const swirl = fbm(x / 55, y / 38, 3);
-          const wisp = fbm(x / 18 + swirl * 2.5, y / 14, 3);
-          const alpha = Math.max(0, (wisp - 0.48) * 2.35);
+          const swirl = fbm(x / 78, y / 52, 3);
+          const wisp = fbm(x / 26 + swirl * 2.6, y / 20, 3);
+          const alpha = Math.max(0, (wisp - 0.49) * 2.45);
           const idx = (y * c.width + x) * 4;
-          d[idx] = 248; d[idx+1] = 252; d[idx+2] = 255;
+          d[idx] = 250; d[idx+1] = 252; d[idx+2] = 255;
           d[idx+3] = Math.min(255, Math.floor(alpha * 235));
         }
       }
@@ -739,7 +816,7 @@
       return new THREE.CanvasTexture(c);
     }
 
-    // --- ULTRA-FAST TERMINAL DISPLAY (Pre-rendered Static Overlay + Throttled Matrix Rain) ---
+    // --- PRE-RENDERED TERMINAL DISPLAY ---
     const HW = 896, HH = 504;
     const hackerStaticOverlay = document.createElement('canvas');
     hackerStaticOverlay.width = HW;
@@ -793,7 +870,7 @@
     let lastHackerUpdate = -1;
 
     function updateHackerScreen(elapsed, force = false) {
-      if (!force && elapsed - lastHackerUpdate < 0.045) return; // ~22 FPS crisp terminal update -> zero lag!
+      if (!force && elapsed - lastHackerUpdate < 0.045) return;
       lastHackerUpdate = elapsed;
 
       hCtx.fillStyle = 'rgba(3, 10, 16, 0.24)';
@@ -835,13 +912,87 @@
     renderer.toneMappingExposure = 1.15;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.shadowMap.autoUpdate = false; // Enabled only during room scene -> zero lag in space!
+    renderer.shadowMap.autoUpdate = false;
     document.getElementById('canvas-container').appendChild(renderer.domElement);
 
     const camPosTarget = new THREE.Vector3(0, 20, 160);
     const camLookTarget = new THREE.Vector3(0, 0, 0);
     const camCurrentLook = new THREE.Vector3(0, 0, 0);
+    const baseCamPos = new THREE.Vector3(0, 20, 160);
     camera.position.set(0, 20, 160);
+
+    // --- INTERACTIVE 3D CURSOR / TOUCH ORBIT CONTROLS (Default angle stays 0,0!) ---
+    let isDragging = false;
+    let prevPtrX = 0, prevPtrY = 0;
+    let targetYaw = 0, targetPitch = 0;
+    let userYaw = 0, userPitch = 0;
+    let isGroundScene = false;
+
+    function onPointerDown(e) {
+      if (e.target.closest && e.target.closest('#skip-intro-btn')) return;
+      isDragging = true;
+      document.body.classList.add('dragging');
+      prevPtrX = e.touches ? e.touches[0].clientX : e.clientX;
+      prevPtrY = e.touches ? e.touches[0].clientY : e.clientY;
+    }
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      const dx = cx - prevPtrX;
+      const dy = cy - prevPtrY;
+      prevPtrX = cx;
+      prevPtrY = cy;
+
+      targetYaw -= dx * 0.0055;
+      targetPitch -= dy * 0.0045;
+      const minPitch = -1.15;
+      const maxPitch = isGroundScene ? 0.45 : 1.15;
+      targetPitch = THREE.MathUtils.clamp(targetPitch, minPitch, maxPitch);
+    }
+    function onPointerUp() {
+      isDragging = false;
+      document.body.classList.remove('dragging');
+    }
+
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('mousemove', onPointerMove);
+    window.addEventListener('mouseup', onPointerUp);
+    window.addEventListener('mouseleave', onPointerUp);
+    window.addEventListener('touchstart', onPointerDown, { passive: true });
+    window.addEventListener('touchmove', onPointerMove, { passive: true });
+    window.addEventListener('touchend', onPointerUp);
+    window.addEventListener('dblclick', () => { targetYaw = 0; targetPitch = 0; });
+
+    function applyCameraWithUserOrbit(camBasePos, lookTarget) {
+      userYaw += (targetYaw - userYaw) * 0.12;
+      userPitch += (targetPitch - userPitch) * 0.12;
+
+      if (Math.abs(userYaw) < 0.0005 && Math.abs(userPitch) < 0.0005) {
+        camera.position.copy(camBasePos);
+        camera.lookAt(lookTarget);
+        return;
+      }
+
+      const off = camBasePos.clone().sub(lookTarget);
+      const r = off.length();
+      if (r < 0.01) {
+        camera.position.copy(camBasePos);
+        camera.lookAt(lookTarget);
+        return;
+      }
+      const theta = Math.atan2(off.x, off.z) + userYaw;
+      const basePhi = Math.acos(THREE.MathUtils.clamp(off.y / r, -0.999, 0.999));
+      const maxPhi = isGroundScene ? Math.PI * 0.48 : Math.PI - 0.08;
+      const phi = THREE.MathUtils.clamp(basePhi + userPitch, 0.08, maxPhi);
+
+      camera.position.set(
+        lookTarget.x + r * Math.sin(phi) * Math.sin(theta),
+        lookTarget.y + r * Math.cos(phi),
+        lookTarget.z + r * Math.sin(phi) * Math.cos(theta)
+      );
+      camera.lookAt(lookTarget);
+    }
 
     // Multi-Temperature Cosmic Stars
     const starGeom = new THREE.BufferGeometry();
@@ -891,16 +1042,33 @@
     }
     scene.add(spaceNebulaGroup);
 
-    // Gravitational Singularity Core
-    const singularityGlow = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: createNebulaSpriteTexture(180, 235, 255),
+    // --- 3D COSMIC EGG (Forms before the Big Bang Blast!) ---
+    const cosmicEggGroup = new THREE.Group();
+    cosmicEggGroup.visible = false;
+    scene.add(cosmicEggGroup);
+
+    const cosmicEggTex = createCosmicEggTexture();
+    const cosmicEggMat = new THREE.MeshStandardMaterial({
+      map: cosmicEggTex,
+      emissive: new THREE.Color(0x60a5fa),
+      emissiveMap: cosmicEggTex,
+      emissiveIntensity: 1.6,
+      roughness: 0.35,
+      metalness: 0.2
+    });
+    const cosmicEggMesh = new THREE.Mesh(new THREE.SphereGeometry(5.5, 48, 48), cosmicEggMat);
+    cosmicEggMesh.scale.set(0.82, 1.18, 0.82); // Distinct ovoid Cosmic Egg silhouette
+    cosmicEggGroup.add(cosmicEggMesh);
+
+    const eggAuraSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: createNebulaSpriteTexture(140, 220, 255),
       transparent: true,
-      opacity: 0,
+      opacity: 0.0,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     }));
-    singularityGlow.scale.setScalar(18);
-    scene.add(singularityGlow);
+    eggAuraSprite.scale.set(28, 36, 1);
+    cosmicEggGroup.add(eggAuraSprite);
 
     // Big Bang
     const BANG_COUNT = 7500;
@@ -915,7 +1083,7 @@
       bangPositions[i * 3 + 2] = 0;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(Math.random() * 2 - 1);
-      const spd = Math.pow(Math.random(), 0.7) * 98 + 18;
+      const spd = Math.pow(Math.random(), 0.7) * 95 + 16;
       bangVelocities[i * 3] = spd * Math.sin(phi) * Math.cos(theta);
       bangVelocities[i * 3 + 1] = spd * Math.sin(phi) * Math.sin(theta);
       bangVelocities[i * 3 + 2] = spd * Math.cos(phi);
@@ -953,22 +1121,22 @@
     bangWave.rotation.x = Math.PI / 2.4;
     scene.add(bangWave);
 
-    // Sun Accretion Vortex (Ultra-fast GPU collapse via uniform scaling + rotation, ZERO trig per frame!)
+    // Sun Accretion Vortex (Collapses completely into center spark BEFORE Sun grows!)
     const ACCRETE_COUNT = 3800;
     const accreteGeom = new THREE.BufferGeometry();
     const accretePos = new Float32Array(ACCRETE_COUNT * 3);
     const accreteCols = new Float32Array(ACCRETE_COUNT * 3);
 
     for (let i = 0; i < ACCRETE_COUNT; i++) {
-      const radius = 36 + Math.random() * 145;
+      const radius = 26 + Math.random() * 145;
       const angle = Math.random() * Math.PI * 2 + (radius * 0.035);
-      const y = (Math.random() - 0.5) * (22 * (radius / 180));
+      const y = (Math.random() - 0.5) * (20 * (radius / 170));
 
       accretePos[i * 3] = Math.cos(angle) * radius;
       accretePos[i * 3 + 1] = y;
       accretePos[i * 3 + 2] = Math.sin(angle) * radius;
 
-      const heat = 1 - (radius - 36) / 145;
+      const heat = 1 - (radius - 26) / 145;
       const col = new THREE.Color().setHSL(0.05 + heat * 0.08, 0.95, 0.45 + heat * 0.38);
       accreteCols[i * 3] = col.r; accreteCols[i * 3 + 1] = col.g; accreteCols[i * 3 + 2] = col.b;
     }
@@ -986,12 +1154,24 @@
     const accretePoints = new THREE.Points(accreteGeom, accreteMat);
     scene.add(accretePoints);
 
+    // Central Ignition Spark (bridges particle collapse completion -> Sun expansion)
+    const protostarSpark = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: createNebulaSpriteTexture(255, 220, 140),
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }));
+    protostarSpark.scale.setScalar(18);
+    scene.add(protostarSpark);
+
     // Realistic Animated Sun
     const sunTex = createSunTexture();
     const sunGeom = new THREE.SphereGeometry(15, 48, 48);
     const sunMat = new THREE.MeshBasicMaterial({ map: sunTex, color: 0xffd099 });
     const sunMesh = new THREE.Mesh(sunGeom, sunMat);
     sunMesh.scale.setScalar(0.0001);
+    sunMesh.visible = false;
     scene.add(sunMesh);
 
     const sunGlowGeom = new THREE.SphereGeometry(22.5, 36, 36);
@@ -1017,8 +1197,8 @@
 
     const sunLight = new THREE.PointLight(0xfff3e0, 0, 2800, 0.35);
     scene.add(sunLight);
-    scene.add(new THREE.AmbientLight(0x334155, 0.9));
-    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.42));
+    scene.add(new THREE.AmbientLight(0x334155, 0.92));
+    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.44));
 
     // Other 6 Real-World Solar System Planets
     const planetSpecs = [
@@ -1122,10 +1302,10 @@
     const modernMat = new THREE.MeshStandardMaterial({
       map: earthBundle.map,
       bumpMap: earthBundle.bumpMap,
-      bumpScale: 0.12,
+      bumpScale: 0.14,
       roughnessMap: earthBundle.roughnessMap,
-      roughness: 0.92,
-      metalness: 0.06,
+      roughness: 0.90,
+      metalness: 0.08,
       emissive: new THREE.Color(0xffe4a0),
       emissiveMap: earthBundle.nightMap,
       emissiveIntensity: 0.0,
@@ -1250,7 +1430,6 @@
     bdDirLight.position.set(30, 80, 40);
     bdSceneGroup.add(bdDirLight);
 
-    // EXACT METEOR TARGET POSITION ON BANGLADESH (NETROKONA - MYMENSINGH)
     const impactTargetPos = new THREE.Vector3(1.2, 0, -19.2);
 
     const ringGeom = new THREE.RingGeometry(1.4, 2.0, 40);
@@ -1395,7 +1574,7 @@
     meteorGroup.position.set(9999, 9999, 9999);
     const tailHistory = [];
 
-    // --- GALAXY (SMOOTH 22K MILKY WAY SPIRAL) ---
+    // --- GALAXY (MILKY WAY SPIRAL) ---
     const GALAXY_COUNT = 22000;
     const galaxyGeom = new THREE.BufferGeometry();
     const galaxyPos = new Float32Array(GALAXY_COUNT * 3);
@@ -1557,7 +1736,6 @@
     deskLeg2.position.set(25.5, 7.75, 0);
     hackerRoomGroup.add(deskLeg2);
 
-    // Centered, Lowered Ergonomic Chair (top sits at y = 20.4 so full monitor screen is unobstructed!)
     const chairGroup = new THREE.Group();
     chairGroup.position.set(0, 0, 16.5);
     chairGroup.rotation.y = 0.08;
@@ -1610,7 +1788,6 @@
       chairGroup.add(wheel);
     }
 
-    // Monitor (Zero Z-fighting)
     const monitorGroup = new THREE.Group();
     monitorGroup.position.set(0, 25.5, -4);
     hackerRoomGroup.add(monitorGroup);
@@ -1846,8 +2023,8 @@
     const act7CamStartLook = new THREE.Vector3();
     let act9Initialized = false;
     let act12Initialized = false;
+    let act15Initialized = false;
 
-    // Reusable vector to avoid garbage collection stutters
     const _earthWorldPos = new THREE.Vector3();
     const _desiredCamPos = new THREE.Vector3();
     const _startMeteorPos = new THREE.Vector3();
@@ -1864,7 +2041,7 @@
       const dt = Math.min(0.05, (now - prevTime) / 1000);
       prevTime = now;
       const elapsed = (now - startTime) / 1000;
-      const dtScale = dt * 60; // Smooth frame-rate independent motion
+      const dtScale = dt * 60;
 
       cloudMesh.rotation.y += 0.008 * dtScale;
       moonPivot.rotation.y += 0.012 * dtScale;
@@ -1875,43 +2052,69 @@
       spaceNebulaGroup.rotation.y += 0.0002 * dtScale;
       planetMeshes.forEach(p => p.pivot.rotation.y += p.speed * dtScale);
 
-      // Act 1: Welcome
+      // Act 1 (0.0s - 4.0s): Welcome
       if (elapsed < 4.0) {
+        isGroundScene = false;
         earthGroup.rotation.y += 0.008 * dtScale;
         camPosTarget.set(0, 18, 160);
         camLookTarget.set(0, 0, 0);
-        camera.position.lerp(camPosTarget, 0.03);
+        baseCamPos.lerp(camPosTarget, 0.03);
         camCurrentLook.lerp(camLookTarget, 0.03);
-        camera.lookAt(camCurrentLook);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
       }
-      // Act 2: Collision & Singularity Charge
-      else if (elapsed >= 4.0 && elapsed < 5.5) {
+      // Act 2 (4.0s - 7.0s): Letters Implode -> Cosmic Egg Forms, Pulses & Cracks Before Blasting!
+      else if (elapsed >= 4.0 && elapsed < 7.0) {
+        isGroundScene = false;
         earthGroup.rotation.y += 0.008 * dtScale;
         triggerLetterCollision();
-        const t2 = (elapsed - 4.0) / 1.5;
-        singularityGlow.material.opacity = Math.pow(t2, 1.5) * 0.95;
-        singularityGlow.scale.setScalar(8 + t2 * 26);
+        const t2 = (elapsed - 4.0) / 3.0;
 
-        camera.position.lerp(camPosTarget, 0.03);
-        camCurrentLook.lerp(camLookTarget, 0.03);
-        camera.lookAt(camCurrentLook);
+        cosmicEggGroup.visible = true;
+        // Egg emerges cleanly as letters vanish (t2: 0.1 -> 0.45), then pulses & builds pressure
+        const appear = smoothstep((t2 - 0.08) / 0.32);
+        const pulse = 1.0 + Math.sin(elapsed * 8) * 0.035 * t2;
+        cosmicEggGroup.scale.setScalar(Math.max(0.001, appear * pulse));
+        cosmicEggGroup.rotation.y += 0.018 * dtScale;
+
+        // Rising pressure tremor right before the Big Bang blast (t2 > 0.72)
+        if (t2 > 0.72) {
+          const vibe = (t2 - 0.72) * 0.6;
+          cosmicEggGroup.position.set(
+            (Math.random() - 0.5) * vibe,
+            (Math.random() - 0.5) * vibe,
+            (Math.random() - 0.5) * vibe
+          );
+          cosmicEggMat.emissiveIntensity = 1.6 + (t2 - 0.72) * 14.0;
+        } else {
+          cosmicEggGroup.position.set(0, 0, 0);
+          cosmicEggMat.emissiveIntensity = 1.2 + t2 * 1.4;
+        }
+        eggAuraSprite.material.opacity = appear * (0.35 + t2 * 0.65);
+
+        // Gently dolly slightly closer to admire the Cosmic Egg
+        camPosTarget.set(0, 12, 65);
+        camLookTarget.set(0, 0, 0);
+        baseCamPos.lerp(camPosTarget, 0.045);
+        camCurrentLook.lerp(camLookTarget, 0.045);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
       }
-      // Act 3: Big Bang
-      else if (elapsed >= 5.5 && elapsed < 9.0) {
+      // Act 3 (7.0s - 11.5s): Cosmic Egg Blasts Open -> Majestic Big Bang!
+      else if (elapsed >= 7.0 && elapsed < 11.5) {
+        isGroundScene = false;
         earthGroup.rotation.y += 0.008 * dtScale;
         welcomeScreen.style.display = 'none';
-        singularityGlow.material.opacity = 0;
-        const t = elapsed - 5.5;
+        cosmicEggGroup.visible = false;
+        const t = elapsed - 7.0;
 
-        if (t < 0.24) flashOverlay.style.opacity = '1';
-        else flashOverlay.style.opacity = Math.max(0, 1 - (t - 0.24) * 1.6);
+        if (t < 0.28) flashOverlay.style.opacity = '1';
+        else flashOverlay.style.opacity = Math.max(0, 1 - (t - 0.28) * 1.4);
 
-        bangMat.opacity = Math.min(1, 0.95 * (1 - (t / 3.9)));
-        bangWaveMat.opacity = Math.max(0, 0.65 * (1 - t / 2.2));
-        bangWave.scale.setScalar(1 + t * 55);
+        bangMat.opacity = Math.min(1, 0.96 * (1 - (t / 4.8)));
+        bangWaveMat.opacity = Math.max(0, 0.7 * (1 - t / 2.6));
+        bangWave.scale.setScalar(1 + t * 50);
 
         const bPos = bangPoints.geometry.attributes.position.array;
-        const step = 0.03 * dtScale;
+        const step = 0.025 * dtScale;
         for (let i = 0; i < BANG_COUNT; i++) {
           bPos[i * 3] += bangVelocities[i * 3] * step;
           bPos[i * 3 + 1] += bangVelocities[i * 3 + 1] * step;
@@ -1920,53 +2123,71 @@
         bangPoints.geometry.attributes.position.needsUpdate = true;
 
         camPosTarget.set(0, 50, 210);
-        camera.position.lerp(camPosTarget, 0.03);
+        baseCamPos.lerp(camPosTarget, 0.03);
         camCurrentLook.lerp(camLookTarget, 0.03);
-        camera.lookAt(camCurrentLook);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
       }
-      // Act 4: Sun Accretion (Zero CPU trig loop — silky smooth 60fps spiral collapse into Sun!)
-      else if (elapsed >= 9.0 && elapsed < 15.0) {
+      // Act 4 (11.5s - 18.5s): FIRST All Particles Finish Collapsing -> THEN Sun Ignites & Grows!
+      else if (elapsed >= 11.5 && elapsed < 18.5) {
+        isGroundScene = false;
         earthGroup.rotation.y += 0.008 * dtScale;
-        const t = (elapsed - 9.0) / 6.0;
+        const t = (elapsed - 11.5) / 7.0;
 
-        bangMat.opacity = Math.max(0, bangMat.opacity - 0.018 * dtScale);
+        bangMat.opacity = Math.max(0, bangMat.opacity - 0.02 * dtScale);
         if (bangMat.opacity <= 0.005) bangPoints.visible = false;
         bangWave.visible = false;
 
-        const dustLife = Math.max(0, Math.min(1, t / 0.78));
-        if (dustLife < 1.0) {
-          const fadeIn = Math.min(1, t / 0.14);
-          const fadeOut = dustLife > 0.62 ? 1 - (dustLife - 0.62) / 0.38 : 1;
-          accreteMat.opacity = fadeIn * fadeOut * 0.9;
+        // Phase 4A (t: 0.00 -> 0.56): Outer particles spiral inward & FINISH COMPLETELY at t = 0.56!
+        if (t < 0.56) {
+          const dustP = t / 0.56;
+          const fadeIn = Math.min(1, dustP / 0.16);
+          const fadeOut = dustP > 0.74 ? 1 - (dustP - 0.74) / 0.26 : 1;
+          accreteMat.opacity = fadeIn * fadeOut * 0.92;
 
-          const collapseScale = Math.max(0.02, 1 - Math.pow(dustLife, 1.15));
+          const collapseScale = Math.max(0.005, 1 - Math.pow(dustP, 1.15));
           accretePoints.scale.setScalar(collapseScale);
-          accretePoints.rotation.y += (0.028 + (1 - collapseScale) * 0.05) * dtScale;
+          accretePoints.rotation.y += (0.025 + (1 - collapseScale) * 0.055) * dtScale;
+
+          // Central ignition spark intensifies as the final particles finish merging
+          if (dustP > 0.55) {
+            const sparkP = (dustP - 0.55) / 0.45;
+            protostarSpark.material.opacity = sparkP * 0.95;
+            protostarSpark.scale.setScalar(6 + sparkP * 22);
+          }
         } else {
+          // ALL particles finished! Now ONLY AFTER particles are gone, the Sun ignites and grows!
           accreteMat.opacity = 0;
           accretePoints.visible = false;
-        }
 
-        if (t > 0.22) {
-          const sunP = smoothstep((t - 0.22) / 0.63);
-          sunMesh.scale.setScalar(Math.max(0.0001, sunP));
-          sunGlowMat.opacity = sunP * 0.45;
-          sunCoronaSprite.material.opacity = sunP * 0.78;
-          sunLight.intensity = sunP * 2.6;
+          const sunT = smoothstep((t - 0.56) / 0.40);
+          sunMesh.visible = true;
+          sunMesh.scale.setScalar(Math.max(0.02, sunT));
+          sunGlowMat.opacity = sunT * 0.48;
+          sunCoronaSprite.material.opacity = sunT * 0.80;
+          sunLight.intensity = sunT * 2.6;
+
+          protostarSpark.material.opacity = Math.max(0, 0.95 * (1 - sunT * 1.4));
+          protostarSpark.scale.setScalar(28 + sunT * 20);
         }
 
         camPosTarget.set(Math.cos(t * 2) * 85, 35, Math.sin(t * 2) * 85);
         camLookTarget.set(0, 0, 0);
-        camera.position.lerp(camPosTarget, 0.03);
+        baseCamPos.lerp(camPosTarget, 0.03);
         camCurrentLook.lerp(camLookTarget, 0.03);
-        camera.lookAt(camCurrentLook);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
       }
-      // Act 5: Planets Form
-      else if (elapsed >= 15.0 && elapsed < 21.0) {
+      // Act 5 (18.5s - 25.0s): Planets Form
+      else if (elapsed >= 18.5 && elapsed < 25.0) {
+        isGroundScene = false;
         earthGroup.rotation.y += 0.008 * dtScale;
         bangPoints.visible = false;
         accretePoints.visible = false;
-        const t = (elapsed - 15.0) / 6.0;
+        protostarSpark.material.opacity = 0;
+        sunMesh.visible = true;
+        sunMesh.scale.setScalar(1);
+        sunLight.intensity = 2.6;
+
+        const t = (elapsed - 18.5) / 6.5;
 
         beltMat.opacity = Math.min(0.45, t * 0.8);
         planetMeshes.forEach((p, idx) => {
@@ -1987,14 +2208,15 @@
 
         camPosTarget.set(135, 75, 175);
         camLookTarget.set(20, 0, 0);
-        camera.position.lerp(camPosTarget, 0.03);
+        baseCamPos.lerp(camPosTarget, 0.03);
         camCurrentLook.lerp(camLookTarget, 0.03);
-        camera.lookAt(camCurrentLook);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
       }
-      // Act 6: Galaxy Orbit
-      else if (elapsed >= 21.0 && elapsed < 28.5) {
+      // Act 6 (25.0s - 33.0s): Galaxy Orbit
+      else if (elapsed >= 25.0 && elapsed < 33.0) {
+        isGroundScene = false;
         earthGroup.rotation.y += 0.008 * dtScale;
-        const t = (elapsed - 21.0) / 7.5;
+        const t = (elapsed - 25.0) / 8.0;
         const galAlpha = t < 0.8 ? Math.min(0.95, t * 1.6) : Math.max(0.35, 0.95 - (t - 0.8) * 2.5);
         galaxyMat.opacity = galAlpha;
         galaxyCoreSprite.material.opacity = galAlpha * 0.65;
@@ -2006,12 +2228,13 @@
         camPosTarget.set(Math.sin(orbitAngle) * 750, 520, Math.cos(orbitAngle) * 750);
         camLookTarget.set(0, 0, 0);
 
-        camera.position.lerp(camPosTarget, 0.035);
+        baseCamPos.lerp(camPosTarget, 0.035);
         camCurrentLook.lerp(camLookTarget, 0.035);
-        camera.lookAt(camCurrentLook);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
       }
-      // Act 7 (28.5s - 47.0s): Earth Cools COMPLETELY by 37.7s, then rotates calmly as a cool blue-green Earth for 9+ seconds!
-      else if (elapsed >= 28.5 && elapsed < 47.0) {
+      // Act 7 (33.0s - 52.0s): Earth Cools Completely by 42.5s, then rotates calmly as cool blue-green Earth for 9.5s!
+      else if (elapsed >= 33.0 && elapsed < 52.0) {
+        isGroundScene = false;
         earthGroup.rotation.y += 0.010 * dtScale;
         galaxyMat.opacity = Math.max(0, galaxyMat.opacity - 0.025 * dtScale);
         galaxyCoreSprite.material.opacity = Math.max(0, galaxyCoreSprite.material.opacity - 0.025 * dtScale);
@@ -2019,7 +2242,7 @@
 
         if (!act7Initialized) {
           act7Initialized = true;
-          act7CamStartPos.copy(camera.position);
+          act7CamStartPos.copy(baseCamPos);
           act7CamStartLook.copy(camCurrentLook);
         }
 
@@ -2027,23 +2250,20 @@
         const camOrbitOffset = getResponsiveEarthCamOffset();
         _desiredCamPos.copy(_earthWorldPos).add(camOrbitOffset);
 
-        const swoop = smoothstep((elapsed - 28.5) / 2.4);
+        const swoop = smoothstep((elapsed - 33.0) / 2.5);
         if (swoop < 1.0) {
-          camera.position.lerpVectors(act7CamStartPos, _desiredCamPos, swoop);
+          baseCamPos.lerpVectors(act7CamStartPos, _desiredCamPos, swoop);
           camCurrentLook.lerpVectors(act7CamStartLook, _earthWorldPos, swoop);
-          camera.lookAt(camCurrentLook);
         } else {
-          camera.position.copy(_desiredCamPos);
+          baseCamPos.copy(_desiredCamPos);
           camCurrentLook.copy(_earthWorldPos);
-          camera.lookAt(_earthWorldPos);
         }
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
 
         hudText.style.opacity = '1';
 
-        // t goes 0 -> 1 over 18.5 seconds (28.5s to 47.0s)
-        const t = (elapsed - 28.5) / 18.5;
-        // Complete cooling finishes at t = 0.50 (37.75s)! Leaves 9.25s of 100% cooled Earth spinning smoothly!
-        const coolT = Math.min(1, t / 0.50);
+        const t = (elapsed - 33.0) / 19.0;
+        const coolT = Math.min(1, t / 0.50); // 100% cooled by 42.5s!
 
         moltenMat.emissiveIntensity = Math.max(0, 1.8 * (1 - coolT));
         const modOp = smoothstep(coolT);
@@ -2054,21 +2274,18 @@
           moltenEarthMesh.visible = false;
         }
 
-        // Subtle crisp city lights on night side only in final era (t > 0.72)
         if (t > 0.72) {
-          modernMat.emissiveIntensity = Math.min(0.5, ((t - 0.72) / 0.20) * 0.5);
+          modernMat.emissiveIntensity = Math.min(0.45, ((t - 0.72) / 0.20) * 0.45);
         }
 
         if (coolT > 0.22) {
           cloudMesh.visible = true;
-          cloudMat.opacity = Math.min(0.86, ((coolT - 0.22) / 0.78) * 0.86);
+          cloudMat.opacity = Math.min(0.84, ((coolT - 0.22) / 0.78) * 0.84);
         }
 
-        // Atmosphere turns 100% sky-blue by coolT = 1.0 (37.75s)
         atmosUniforms.uColor.value.lerpColors(new THREE.Color(0xff3b00), new THREE.Color(0x38bdf8), coolT);
         atmosUniforms.uOpacity.value = THREE.MathUtils.lerp(0.55, 0.72, coolT);
 
-        // Relaxed Timeline Counter (finishes at 06-08-2004 by 44.5s, holds calmly for 2.5s before meteor!)
         if (t < 0.45) {
           const sub = t / 0.45;
           const yr = Math.round(THREE.MathUtils.lerp(-4500000000, -100000, Math.pow(sub, 2.4)));
@@ -2085,8 +2302,9 @@
           hudTitle.innerText = "06-08-2004";
         }
       }
-      // Act 8 (47.0s - 52.0s): 06-08-2004 + Meteor Enters Relaxed & Strikes Cooled Earth
-      else if (elapsed >= 47.0 && elapsed < 52.0) {
+      // Act 8 (52.0s - 57.5s): 06-08-2004 + Meteor Enters & Strikes Cooled Earth
+      else if (elapsed >= 52.0 && elapsed < 57.5) {
+        isGroundScene = false;
         earthGroup.rotation.y += 0.008 * dtScale;
         galaxyGroup.visible = false;
         hudTitle.innerText = "06-08-2004";
@@ -2096,18 +2314,19 @@
         modernEarthMesh.visible = true;
         modernMat.transparent = false;
         modernMat.opacity = 1;
-        modernMat.emissiveIntensity = 0.5;
+        modernMat.emissiveIntensity = 0.45;
         cloudMesh.visible = true;
-        cloudMat.opacity = 0.86;
+        cloudMat.opacity = 0.84;
         atmosUniforms.uColor.value.setHex(0x38bdf8);
         atmosUniforms.uOpacity.value = 0.72;
 
         earthGroup.getWorldPosition(_earthWorldPos);
         const camOrbitOffset = getResponsiveEarthCamOffset();
-        camera.position.copy(_earthWorldPos).add(camOrbitOffset);
-        camera.lookAt(_earthWorldPos);
+        baseCamPos.copy(_earthWorldPos).add(camOrbitOffset);
+        camCurrentLook.copy(_earthWorldPos);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
 
-        const meteorT = (elapsed - 47.0) / 5.0;
+        const meteorT = (elapsed - 52.0) / 5.5;
         _startMeteorPos.copy(_earthWorldPos).add(new THREE.Vector3(45, 30, 60));
         _impactPoint.copy(_earthWorldPos).add(new THREE.Vector3(2.2, 1.0, 4.4));
 
@@ -2116,8 +2335,8 @@
         meteorCore.rotation.x += 0.08 * dtScale;
         meteorCore.rotation.y += 0.11 * dtScale;
 
-        if (elapsed > 51.6) {
-          flashOverlay.style.opacity = String(Math.min(0.85, (elapsed - 51.6) / 0.4));
+        if (elapsed > 57.1) {
+          flashOverlay.style.opacity = String(Math.min(0.85, (elapsed - 57.1) / 0.4));
         }
 
         tailHistory.unshift(_curMeteorPos.clone());
@@ -2130,8 +2349,9 @@
         }
         meteorTail.geometry.attributes.position.needsUpdate = true;
       }
-      // Act 9 (52.0s - 57.5s): Bangladesh Map Intro
-      else if (elapsed >= 52.0 && elapsed < 57.5) {
+      // Act 9 (57.5s - 63.0s): Bangladesh Map Intro
+      else if (elapsed >= 57.5 && elapsed < 63.0) {
+        isGroundScene = true;
         sunMesh.visible = false;
         beltPoints.visible = false;
         planetMeshes.forEach(p => p.pivot.visible = false);
@@ -2142,15 +2362,16 @@
 
         if (!act9Initialized) {
           act9Initialized = true;
-          camera.position.set(0, 135, 70);
+          targetYaw = 0; targetPitch = 0;
+          userYaw = 0; userPitch = 0;
+          baseCamPos.set(0, 135, 70);
           camCurrentLook.set(0, 0, -5);
-          camera.lookAt(camCurrentLook);
         }
 
-        const t = (elapsed - 52.0) / 5.5;
+        const t = (elapsed - 57.5) / 5.5;
 
-        if (elapsed < 52.8) {
-          flashOverlay.style.opacity = String(Math.max(0, 0.85 * (1 - (elapsed - 52.0) / 0.8)));
+        if (elapsed < 58.3) {
+          flashOverlay.style.opacity = String(Math.max(0, 0.85 * (1 - (elapsed - 57.5) / 0.8)));
         } else {
           flashOverlay.style.opacity = '0';
         }
@@ -2178,22 +2399,23 @@
         camPosTarget.set(0, camY, camZ);
         camLookTarget.set(0, 0, -5);
 
-        camera.position.lerp(camPosTarget, 0.045);
+        baseCamPos.lerp(camPosTarget, 0.045);
         camCurrentLook.lerp(camLookTarget, 0.045);
-        camera.lookAt(camCurrentLook);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
 
         meteorGroup.position.set(0, 9999, 0);
         tailHistory.length = 0;
       }
-      // Act 10 (57.5s - 63.0s): Impact Approach onto Exact Target (1.2, 0, -19.2)
-      else if (elapsed >= 57.5 && elapsed < 63.0) {
-        const t = (elapsed - 57.5) / 5.5;
+      // Act 10 (63.0s - 68.5s): Impact Approach onto Exact Target (1.2, 0, -19.2)
+      else if (elapsed >= 63.0 && elapsed < 68.5) {
+        isGroundScene = true;
+        const t = (elapsed - 63.0) / 5.5;
 
         camPosTarget.set(1.2, 65, 30);
         camLookTarget.set(impactTargetPos.x, 0, impactTargetPos.z);
-        camera.position.lerp(camPosTarget, 0.03);
+        baseCamPos.lerp(camPosTarget, 0.03);
         camCurrentLook.lerp(camLookTarget, 0.03);
-        camera.lookAt(camCurrentLook);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
 
         targetRing.scale.setScalar(1 + Math.sin(elapsed * 7) * 0.18);
         bdCloudLayer.position.x = Math.sin(elapsed * 0.2) * 8;
@@ -2214,9 +2436,10 @@
         }
         meteorTail.geometry.attributes.position.needsUpdate = true;
       }
-      // Act 11 (63.0s - 66.0s): Blast & Whiteout
-      else if (elapsed >= 63.0 && elapsed < 66.0) {
-        const blastT = (elapsed - 63.0) / 3.0;
+      // Act 11 (68.5s - 71.5s): Blast & Whiteout
+      else if (elapsed >= 68.5 && elapsed < 71.5) {
+        isGroundScene = true;
+        const blastT = (elapsed - 68.5) / 3.0;
 
         meteorGroup.position.copy(impactTargetPos);
         meteorDynamicLight.intensity = 18 * (1 - blastT);
@@ -2230,20 +2453,22 @@
         blastFireball.scale.setScalar(fbScale);
 
         const shake = (1 - blastT) * 0.6;
-        camera.position.set(
+        baseCamPos.set(
           1.2 + (Math.random() - 0.5) * shake,
           65 + (Math.random() - 0.5) * shake,
           30
         );
-        camera.lookAt(impactTargetPos.x, 0, impactTargetPos.z);
+        camCurrentLook.set(impactTargetPos.x, 0, impactTargetPos.z);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
 
         if (blastT > 0.30) {
           const whiteT = (blastT - 0.30) / 0.70;
           whiteoutScreen.style.opacity = String(Math.min(1, whiteT * 1.25));
         }
       }
-      // Act 12 (66.0s - 70.0s): A Legend Born Text
-      else if (elapsed >= 66.0 && elapsed < 70.0) {
+      // Act 12 (71.5s - 75.5s): A Legend Born Text
+      else if (elapsed >= 71.5 && elapsed < 75.5) {
+        isGroundScene = true;
         whiteoutScreen.style.opacity = '1';
         hudText.style.opacity = '0';
         legendText.style.opacity = '1';
@@ -2253,6 +2478,8 @@
 
         if (!act12Initialized) {
           act12Initialized = true;
+          targetYaw = 0; targetPitch = 0;
+          userYaw = 0; userPitch = 0;
           camera.near = 0.5;
           camera.far = 600;
           camera.updateProjectionMatrix();
@@ -2264,15 +2491,14 @@
         hackerRoomGroup.position.set(0, 0, 0);
 
         const roomCam = getWideRoomCameraPos();
-        camPosTarget.copy(roomCam);
-        camLookTarget.set(0, 24.5, -4);
-        camera.position.copy(roomCam);
-        camCurrentLook.copy(camLookTarget);
-        camera.lookAt(camCurrentLook);
+        baseCamPos.copy(roomCam);
+        camCurrentLook.set(0, 24.5, -4);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
       }
-      // Act 13 (70.0s - 74.0s): Eraser Animation (Untouched)
-      else if (elapsed >= 70.0 && elapsed < 74.0) {
-        const eraseT = (elapsed - 70.0) / 4.0;
+      // Act 13 (75.5s - 79.5s): Eraser Animation (Untouched)
+      else if (elapsed >= 75.5 && elapsed < 79.5) {
+        isGroundScene = true;
+        const eraseT = (elapsed - 75.5) / 4.0;
 
         eraserTool.style.opacity = '1';
 
@@ -2306,8 +2532,9 @@
           whiteoutScreen.style.opacity = `${Math.max(0, 1 - fadeT)}`;
         }
       }
-      // Act 14 (74.0s - 79.0s): Hacker Room Setup
-      else if (elapsed >= 74.0 && elapsed < 79.0) {
+      // Act 14 (79.5s - 84.5s): Hacker Room Setup (Cursor draggable 360°!)
+      else if (elapsed >= 79.5 && elapsed < 84.5) {
+        isGroundScene = true;
         whiteoutScreen.style.opacity = '0';
         whiteoutScreen.style.display = 'none';
         eraserTool.style.opacity = '0';
@@ -2328,18 +2555,25 @@
         camPosTarget.set(roomCam.x + Math.sin(elapsed * 0.5) * 0.65, roomCam.y + Math.cos(elapsed * 0.4) * 0.3, roomCam.z);
         camLookTarget.set(0, 24.5, -4);
 
-        camera.position.lerp(camPosTarget, 0.06);
+        baseCamPos.lerp(camPosTarget, 0.06);
         camCurrentLook.lerp(camLookTarget, 0.06);
-        camera.lookAt(camCurrentLook);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
       }
-      // Act 15 (79.0s - 83.5s): Deep Zoom to Terminal Screen
-      else if (elapsed >= 79.0 && elapsed < 83.5) {
+      // Act 15 (84.5s - 89.0s): Deep Zoom to Terminal Screen
+      else if (elapsed >= 84.5 && elapsed < 89.0) {
+        isGroundScene = true;
+        if (!act15Initialized) {
+          act15Initialized = true;
+          targetYaw = 0;
+          targetPitch = 0;
+        }
+
         updateHackerScreen(elapsed);
         screenGlowLight.intensity = 3.6;
         fan1.rotation.z += 0.14 * dtScale;
         fan2.rotation.z += 0.14 * dtScale;
 
-        const zoomProgress = (elapsed - 79.0) / 4.5;
+        const zoomProgress = (elapsed - 84.5) / 4.5;
         const ease = Math.pow(zoomProgress, 1.7);
 
         const roomCam = getWideRoomCameraPos();
@@ -2350,9 +2584,9 @@
         );
         camLookTarget.set(0, THREE.MathUtils.lerp(24.5, 25.5, ease), -4);
 
-        camera.position.lerp(camPosTarget, 0.12);
+        baseCamPos.lerp(camPosTarget, 0.12);
         camCurrentLook.lerp(camLookTarget, 0.12);
-        camera.lookAt(camCurrentLook);
+        applyCameraWithUserOrbit(baseCamPos, camCurrentLook);
       }
       // Finale: Transition to resume.html
       else {
