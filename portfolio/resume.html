@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Md Al Shahreya Shifat — Full-Stack Developer & Vibe Coder</title>
 
-  <meta name="description" content="Md Al Shahreya Shifat (shifat100) — Full-Stack Developer building PHP/MySQL/Node backends, KaiOS & feature phone apps, cloud phone systems, and custom Linux distros.">
+  <meta name="description" content="Md Al Shahreya Shifat (shifat100) — Full-Stack Developer building PHP/MySQL/Node backends, KaiOS & CloudFone apps, KryonOS runtime, VS Code & Chrome extensions, Termux OCR, cross-platform builds, and custom Linux distros.">
   <meta name="author" content="Md Al Shahreya Shifat">
   <meta name="theme-color" content="#0a0f1a">
   <link rel="canonical" href="https://shifat100.github.io/">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Md Al Shahreya Shifat — Full-Stack Developer & Vibe Coder">
-  <meta property="og:description" content="Full-stack developer (PHP · MySQL · Node.js) specializing in KaiOS apps, cloud phone systems, and Linux remastering.">
+  <meta property="og:description" content="Full-stack developer (PHP · MySQL · Node.js) specializing in KaiOS & CloudFone apps, extensions, Termux OCR, cross-platform automation, and Linux remastering.">
   <meta property="og:url" content="https://shifat100.github.io/">
   <meta property="og:image" content="https://shifat100.github.io/portfolio/thumb.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Md Al Shahreya Shifat — Full-Stack Developer & Vibe Coder">
-  <meta name="twitter:description" content="Full-stack developer (PHP · MySQL · Node.js) specializing in KaiOS apps, cloud phone systems, and Linux remastering.">
+  <meta name="twitter:description" content="Full-stack developer (PHP · MySQL · Node.js) specializing in KaiOS & CloudFone apps, extensions, Termux OCR, cross-platform automation, and Linux remastering.">
   <meta name="twitter:image" content="https://shifat100.github.io/portfolio/thumb.png">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2310b981'/%3E%3Ctext x='50' y='72' font-size='64' font-family='monospace' font-weight='800' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
@@ -37,8 +37,15 @@
     "alternateName": "shifat100",
     "jobTitle": "Full-Stack Developer",
     "url": "https://shifat100.github.io/",
-    "sameAs": ["https://github.com/shifat100"],
-    "knowsAbout": ["HTML","CSS","JavaScript","Node.js","PHP","MySQL","KaiOS App Development","Feature Phone Apps","Electron.js","Linux Remastering","GitHub Actions","Cloud Phone Systems"],
+    "sameAs": [
+      "https://github.com/shifat100",
+      "https://www.linkedin.com/in/aishifat/",
+      "https://www.facebook.com/p.aishifat",
+      "https://www.youtube.com/@shifat100.official",
+      "https://x.com/aishifat",
+      "https://www.reddit.com/user/shifat100/"
+    ],
+    "knowsAbout": ["HTML","CSS","JavaScript","Node.js","PHP","MySQL","Firebase","KaiOS App Development","CloudMosa CloudFone","Feature Phone Apps","J2ME","Flash Files","VS Code Extensions","Chrome Extensions","Electron.js","Tesseract OCR","Termux","Linux Remastering","GitHub Actions","Bash Scripting"],
     "address": { "@type": "PostalAddress", "addressLocality": "Mymensingh", "addressCountry": "BD" }
   }
   </script>
@@ -133,9 +140,7 @@
       color: var(--text);
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg);
@@ -146,9 +151,7 @@
 
     /* CUSTOM PODTS CURSOR (DESKTOP FINE POINTER ONLY) */
     @media (pointer: fine) {
-      *, *::before, *::after {
-        cursor: none !important;
-      }
+      *, *::before, *::after { cursor: none !important; }
 
       .podts-cursor {
         position: fixed;
@@ -200,9 +203,7 @@
         background: var(--mark);
       }
       body.cursor-out .podts-cursor,
-      body.cursor-out .podts-cursor-ring {
-        opacity: 0;
-      }
+      body.cursor-out .podts-cursor-ring { opacity: 0; }
     }
 
     @media (pointer: coarse) {
@@ -327,7 +328,6 @@
     }
     .logo span { color: var(--accent); }
 
-    /* DESKTOP NAV LINKS (IN SOLID VIEW) */
     .desktop-nav {
       display: none;
       align-items: center;
@@ -356,11 +356,8 @@
       border-radius: 2px;
     }
 
-    .header-right {
-      display: flex; align-items: center; gap: 12px;
-    }
+    .header-right { display: flex; align-items: center; gap: 12px; }
 
-    /* DESKTOP VIEW SWITCHER */
     .desktop-view-switcher {
       display: none;
       align-items: center;
@@ -370,9 +367,7 @@
       padding: 3px;
       gap: 3px;
     }
-    @media (min-width: 1025px) {
-      .desktop-view-switcher { display: flex; }
-    }
+    @media (min-width: 1025px) { .desktop-view-switcher { display: flex; } }
     .view-mode-btn {
       display: inline-flex;
       align-items: center;
@@ -422,10 +417,7 @@
       flex-shrink: 0;
       transition: all 0.2s ease;
     }
-    .theme-toggle:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
+    .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
     .theme-toggle svg {
       position: absolute;
       width: 18px; height: 18px;
@@ -501,7 +493,7 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: clamp(18px, 2.2vw, 28px);
+      padding: clamp(18px, 2vw, 24px);
       transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
       position: relative;
       box-shadow: var(--shadow-sm);
@@ -592,9 +584,9 @@
     .badge {
       background: var(--bg-subtle);
       border: 1px solid var(--card-border);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 100px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-family: 'Space Grotesk', monospace;
       color: var(--text-soft);
       display: inline-flex; align-items: center; gap: 7px;
@@ -678,10 +670,11 @@
       font-weight: 600;
     }
     .card-title {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      line-height: 1.3;
     }
     .card-inst {
       color: var(--text-muted);
@@ -692,12 +685,12 @@
     .skills-container {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 16px;
       width: 100%;
       margin-top: 10px;
     }
     .skill-cat-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 10px;
@@ -708,9 +701,9 @@
     .chip {
       background: var(--bg-subtle);
       border: 1px solid var(--card-border);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--text-soft);
       transition: all 0.2s ease;
       display: inline-flex; align-items: center; gap: 5px;
@@ -725,28 +718,32 @@
     .project-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 16px;
       width: 100%;
       margin-top: 10px;
     }
+    @media (min-width: 1180px) {
+      .project-grid { grid-template-columns: repeat(3, 1fr); }
+    }
     .proj-card {
       display: flex; flex-direction: column; justify-content: space-between;
+      padding: 18px 20px;
     }
     .proj-desc {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      line-height: 1.62;
-      margin: 10px 0 16px;
+      line-height: 1.58;
+      margin: 8px 0 14px;
     }
     .proj-btn {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--accent);
       background: transparent;
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 9px;
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex; align-items: center; gap: 7px;
       font-weight: 600;
       width: fit-content;
       transition: all 0.25s ease;
@@ -757,24 +754,24 @@
       transform: translateY(-2px);
     }
 
-    /* CONTACT */
+    /* CONTACT & SOCIAL PROFILES */
     .contact-layout {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: center;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
       margin-top: 10px;
     }
     .contact-info-list {
       display: flex; flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
     }
     .contact-item {
       display: flex; align-items: center; gap: 14px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      padding: 15px 18px;
+      padding: 14px 18px;
       border-radius: 14px;
       transition: all 0.3s ease;
       min-width: 0;
@@ -785,7 +782,7 @@
       box-shadow: var(--shadow-md);
     }
     .contact-icon-box {
-      width: 42px; height: 42px;
+      width: 40px; height: 40px;
       border-radius: 12px;
       background: var(--accent-blue-soft);
       display: flex; justify-content: center; align-items: center;
@@ -793,14 +790,14 @@
       flex-shrink: 0;
     }
     .contact-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 1.2px;
       font-weight: 600;
     }
     .contact-val {
-      font-size: clamp(0.9rem, 1.3vw, 1.02rem);
+      font-size: clamp(0.88rem, 1.25vw, 1rem);
       font-weight: 600;
       color: var(--text);
       text-decoration: none;
@@ -809,19 +806,18 @@
     }
     .quick-contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-top: 4px;
     }
     .quick-btn {
       display: inline-flex; align-items: center; justify-content: center;
       gap: 8px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       background: var(--bg-subtle);
       border: 1px solid var(--card-border);
       border-radius: 11px;
       color: var(--text-soft);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 600;
       text-decoration: none;
@@ -835,15 +831,56 @@
       transform: translateY(-2px);
     }
 
+    .social-section-label {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .social-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .social-pill svg { width: 15px; height: 15px; }
+    .social-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .social-pill.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .cta-btn {
       display: inline-flex; justify-content: center; align-items: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 12px 18px;
       border-radius: 11px;
       background: var(--accent);
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       text-decoration: none;
       letter-spacing: 0.3px;
       box-shadow: var(--shadow-accent);
@@ -851,11 +888,9 @@
       width: 100%;
       margin-top: 10px;
       transition: all 0.25s ease;
+      text-align: center;
     }
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-    }
+    .cta-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
     .cta-btn.secondary {
       background: var(--bg-elevated);
       color: var(--text);
@@ -916,12 +951,10 @@
       margin-bottom: 18px;
     }
     .modal-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
-    .modal-actions { display: flex; gap: 10px; }
-    .modal-actions .cta-btn { margin-top: 0; }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .modal-actions .cta-btn { margin-top: 0; flex: 1 1 180px; }
 
-    /* =========================================================================
-       MODE 1: SLIDE VIEW
-       ========================================================================= */
+    /* MODE 1: SLIDE VIEW */
     body.view-slide {
       overflow: hidden;
       width: 100%;
@@ -929,10 +962,7 @@
       position: fixed;
       inset: 0;
     }
-    body.view-slide .slider-container {
-      position: relative;
-      width: 100%; height: 100%;
-    }
+    body.view-slide .slider-container { position: relative; width: 100%; height: 100%; }
     body.view-slide .slide {
       position: absolute;
       inset: 0;
@@ -949,19 +979,15 @@
       scrollbar-width: thin;
       scrollbar-color: var(--card-border) transparent;
     }
-    body.view-slide .slide.active {
-      visibility: visible;
-      opacity: 1;
-    }
+    body.view-slide .slide.active { visibility: visible; opacity: 1; }
     body.view-slide .slide-inner {
-      max-width: 1220px;
+      max-width: 1260px;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: clamp(14px, 2.2vh, 24px);
+      gap: clamp(14px, 2.2vh, 22px);
       margin: auto;
     }
-
     body.view-slide .hero-layout {
       grid-template-columns: 1fr;
       text-align: center;
@@ -974,22 +1000,12 @@
       height: clamp(142px, 18.5vh, 200px);
       margin: 0 auto 4px;
     }
-    body.view-slide .hero-text-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    body.view-slide .hero-text-content { display: flex; flex-direction: column; align-items: center; }
     body.view-slide .section-tag { justify-content: center; }
     body.view-slide .meta-badges { justify-content: center; }
-    body.view-slide .hero-bio {
-      margin-left: auto;
-      margin-right: auto;
-      text-align: center;
-    }
+    body.view-slide .hero-bio { margin-left: auto; margin-right: auto; text-align: center; }
 
-    /* =========================================================================
-       MODE 2: SOLID VIEW (ALL-IN-ONE SCROLLABLE PAGE)
-       ========================================================================= */
+    /* MODE 2: SOLID VIEW */
     body.view-solid {
       overflow-y: auto;
       overflow-x: hidden;
@@ -1021,40 +1037,22 @@
       margin: 0 auto;
     }
 
-    /* SHORT LAPTOP TUNING (Slide View) */
     @media (min-width: 1025px) and (max-height: 820px) {
-      body.view-slide .slide {
-        padding-top: 72px;
-        padding-bottom: 24px;
-      }
+      body.view-slide .slide { padding-top: 72px; padding-bottom: 24px; }
       body.view-slide .glass-card,
-      body.view-slide .proj-card {
-        padding: 18px 22px;
-      }
+      body.view-slide .proj-card { padding: 16px 18px; }
       body.view-slide .section-title { font-size: clamp(1.8rem, 2.8vw, 2.4rem); }
     }
 
-    /* =========================================================================
-       MOBILE & TABLET RESPONSIVE (<= 1024px)
-       ========================================================================= */
+    /* MOBILE & TABLET (<= 1024px) */
     @media (max-width: 1024px) {
       .desktop-view-switcher, .desktop-nav { display: none !important; }
-
-      body.view-slide .slide {
-        padding: 68px 16px 66px;
-      }
-      body.view-slide .slide-inner {
-        max-width: 600px;
-        gap: 12px;
-      }
-      .hero-layout {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 14px;
-      }
+      body.view-slide .slide { padding: 68px 16px 68px; }
+      body.view-slide .slide-inner { max-width: 600px; gap: 12px; }
+      .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 14px; }
       .section-tag { justify-content: center; font-size: 0.72rem; letter-spacing: 1.4px; }
       .meta-badges { justify-content: center; gap: 7px; margin-top: 14px; }
-      .badge { padding: 5px 11px; font-size: 0.73rem; }
+      .badge { padding: 5px 11px; font-size: 0.72rem; }
       body.view-slide .avatar-wrapper { width: 130px; height: 148px; }
       .edu-grid, .skills-container, .project-grid {
         grid-template-columns: 1fr !important;
@@ -1065,27 +1063,30 @@
       .section-title { font-size: clamp(1.45rem, 6vw, 1.95rem); }
       .hero-bio { font-size: 0.9rem; line-height: 1.6; }
       .contact-layout { grid-template-columns: 1fr; gap: 14px; }
+      .social-links-row { justify-content: center; }
+      .social-section-label { text-align: center; }
       .modal-actions { flex-direction: column; }
 
-      /* Mobile Carousel */
       .dyn-slider-container { width: 100%; position: relative; }
       .dyn-tab-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 8px;
         margin-bottom: 10px;
       }
       .dyn-carousel-controls {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
         background: var(--bg-subtle);
         border: 1px solid var(--card-border);
         border-radius: 100px;
         padding: 4px 8px;
+        max-width: calc(100% - 62px);
       }
       .dyn-nav-btn {
-        width: 30px; height: 30px;
+        width: 28px; height: 28px;
         border-radius: 50%;
         background: var(--card-bg);
         border: 1px solid var(--card-border);
@@ -1095,41 +1096,41 @@
         justify-content: center;
         transition: all 0.2s ease;
         padding: 0;
+        flex-shrink: 0;
       }
-      .dyn-nav-btn svg { width: 15px; height: 15px; }
+      .dyn-nav-btn svg { width: 14px; height: 14px; }
       .dyn-nav-btn:hover:not(:disabled) {
         border-color: var(--accent);
         color: var(--accent);
         background: var(--accent-soft);
       }
-      .dyn-nav-btn:disabled {
-        opacity: 0.35;
-        pointer-events: none;
-      }
+      .dyn-nav-btn:disabled { opacity: 0.35; pointer-events: none; }
       .dyn-carousel-dots {
         display: flex;
         align-items: center;
         gap: 5px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
       }
+      .dyn-carousel-dots::-webkit-scrollbar { display: none; }
       .dyn-carousel-dot {
         width: 7px; height: 7px;
         border-radius: 50%;
         background: var(--nav-dot);
         border: none;
         padding: 0;
+        flex-shrink: 0;
         transition: all 0.25s ease;
       }
-      .dyn-carousel-dot.active {
-        width: 18px;
-        border-radius: 10px;
-        background: var(--accent);
-      }
+      .dyn-carousel-dot.active { width: 16px; border-radius: 10px; background: var(--accent); }
       .dyn-carousel-counter {
         font-family: 'Space Grotesk', monospace;
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         font-weight: 600;
         color: var(--accent);
         letter-spacing: 0.5px;
+        white-space: nowrap;
       }
       .dyn-viewport { width: 100%; overflow: hidden; position: relative; }
       .dyn-track {
@@ -1147,7 +1148,6 @@
       }
     }
 
-    /* BOTTOM HORIZONTAL DOT BAR ON SMALL SCREENS (NO OVERLAP) */
     @media (max-width: 768px) {
       body.view-slide .nav-dots {
         top: auto;
@@ -1177,7 +1177,6 @@
   </style>
 </head>
 <body class="view-slide">
-  <!-- PODTS CUSTOM CURSOR -->
   <div class="podts-cursor" id="podtsCursor" aria-hidden="true"></div>
   <div class="podts-cursor-ring" id="podtsCursorRing" aria-hidden="true"></div>
 
@@ -1193,7 +1192,6 @@
   <header>
     <a href="#hero" class="logo">SHIFAT<span>100</span></a>
 
-    <!-- PC Navigation Bar (Active in Solid View) -->
     <nav aria-label="Desktop Navigation">
       <ul class="desktop-nav">
         <li><a href="#hero" class="nav-link active">About</a></li>
@@ -1244,12 +1242,12 @@
       <p class="modal-desc" id="modalDesc">Project description goes here…</p>
       <div class="modal-chips" id="modalChips"></div>
       <div class="modal-actions">
-        <a id="modalGithubLink" href="https://github.com/shifat100" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">
+        <a id="modalGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="cta-btn secondary" style="display:none;">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-          <span>View Source on GitHub</span>
+          <span id="modalGithubLabel">View Source on GitHub</span>
         </a>
         <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="cta-btn" style="display:none;">
-          <span>Live Demo</span>
+          <span id="modalLiveLabel">Live Demo</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </a>
       </div>
@@ -1272,14 +1270,14 @@
           </div>
           <h1 class="section-title morph-elem">MD AL SHAHREYA SHIFAT</h1>
           <p class="hero-bio morph-elem">
-            Full-stack developer &amp; vibe coder building PHP + MySQL + Node.js backends, AI-accelerated web apps,
-            KaiOS &amp; touch feature phone applications, cloud phone systems, and custom Linux remasters.
-            Hands-on across the whole stack — from the database schema to the shipped binary.
+            Full-stack developer &amp; vibe coder building PHP + MySQL + Node.js backends, Firebase web apps,
+            KaiOS &amp; CloudMosa CloudFone applications, VS Code &amp; Chrome extensions, Termux OCR tools,
+            cross-platform automated builds, and custom Linux remasters.
           </p>
           <div class="meta-badges morph-elem">
             <span class="badge accent">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-              PHP · MySQL · Node.js
+              PHP · MySQL · Node.js · Firebase
             </span>
             <a href="https://github.com/shifat100" target="_blank" rel="noopener noreferrer" class="badge">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
@@ -1287,7 +1285,7 @@
             </a>
             <span class="badge">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-              KaiOS &amp; Cloud Phone
+              KaiOS · CloudFone · Extensions
             </span>
             <span class="badge">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -1378,7 +1376,7 @@
           <div class="glass-card">
             <div class="skill-cat-title">
               <svg class="icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-              Web &amp; Scripting
+              Web &amp; Extensions
             </div>
             <div class="skill-chips">
               <span class="chip">HTML5 / CSS3</span>
@@ -1387,7 +1385,9 @@
               <span class="chip">Bootstrap</span>
               <span class="chip">GSAP 3</span>
               <span class="chip">Three.js</span>
-              <span class="chip">WordPress</span>
+              <span class="chip">Chrome Extensions</span>
+              <span class="chip">VS Code Extensions</span>
+              <span class="chip">WordPress / XtGem</span>
             </div>
           </div>
           <div class="glass-card">
@@ -1399,6 +1399,7 @@
               <span class="chip">PHP OOP</span>
               <span class="chip">MySQL</span>
               <span class="chip">Node.js</span>
+              <span class="chip">Firebase</span>
               <span class="chip">REST APIs</span>
               <span class="chip">phpMyAdmin</span>
             </div>
@@ -1406,851 +1407,4 @@
           <div class="glass-card">
             <div class="skill-cat-title">
               <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
-              KaiOS &amp; Mobile
-            </div>
-            <div class="skill-chips">
-              <span class="chip">KaiOS App Dev</span>
-              <span class="chip">Touch Feature Phone</span>
-              <span class="chip">Cloud Phone</span>
-              <span class="chip">Construct Engine</span>
-              <span class="chip">Sketchware</span>
-            </div>
-          </div>
-          <div class="glass-card">
-            <div class="skill-cat-title">
-              <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line></svg>
-              Desktop &amp; CI/CD
-            </div>
-            <div class="skill-chips">
-              <span class="chip">Win / Linux / Mac</span>
-              <span class="chip">GitHub Actions</span>
-              <span class="chip">Electron.js</span>
-              <span class="chip">GitHub Pages</span>
-              <span class="chip">APK Builds</span>
-            </div>
-          </div>
-          <div class="glass-card">
-            <div class="skill-cat-title">
-              <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="9" y1="9" x2="9" y2="9"></line></svg>
-              OS &amp; Terminal
-            </div>
-            <div class="skill-chips">
-              <span class="chip">Kali Linux</span>
-              <span class="chip">Ubuntu Remaster</span>
-              <span class="chip">Bash Scripting</span>
-              <span class="chip">PowerShell</span>
-              <span class="chip">Termux (CLI)</span>
-            </div>
-          </div>
-          <div class="glass-card">
-            <div class="skill-cat-title">
-              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-              Creative &amp; AI
-            </div>
-            <div class="skill-chips">
-              <span class="chip">Vibe Coding</span>
-              <span class="chip">AI Problem Solving</span>
-              <span class="chip">ERP Software</span>
-              <span class="chip">Photoshop</span>
-              <span class="chip">Complex Logic</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 4: PROJECTS (Rendered dynamically from PROJECTS array below) -->
-    <section class="slide" id="projects" data-index="3" data-label="Featured Work">
-      <div class="slide-inner">
-        <div>
-          <div class="section-tag morph-elem">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-            PROJECT ARCHITECTURE &amp; REPOSITORIES
-          </div>
-          <h2 class="section-title morph-elem">Featured Work</h2>
-        </div>
-
-        <div id="projectGrid" class="project-grid dynamic-chunkable" data-per-page="2" data-grid-class="project-grid"></div>
-      </div>
-    </section>
-
-    <!-- SLIDE 5: CONTACT & CV -->
-    <section class="slide" id="contact" data-index="4" data-label="Contact">
-      <div class="slide-inner">
-        <div>
-          <div class="section-tag morph-elem">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            COLLABORATION &amp; INQUIRIES
-          </div>
-          <h2 class="section-title morph-elem">Get In Touch</h2>
-        </div>
-
-        <div class="contact-layout">
-          <div class="contact-info-list morph-elem">
-            <div class="contact-item">
-              <div class="contact-icon-box">
-                <svg class="icon" style="width:22px;height:22px;" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              </div>
-              <div>
-                <div class="contact-label">Email</div>
-                <a href="mailto:alshahreya@gmail.com" class="contact-val">alshahreya@gmail.com</a>
-              </div>
-            </div>
-            <div class="contact-item">
-              <div class="contact-icon-box">
-                <svg class="icon" style="width:22px;height:22px;" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              </div>
-              <div>
-                <div class="contact-label">Location</div>
-                <div class="contact-val">Mymensingh, Bangladesh</div>
-              </div>
-            </div>
-            <div class="quick-contact-grid">
-              <a href="https://wa.me/8801743393670" target="_blank" rel="noopener noreferrer" class="quick-btn">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                <span>WhatsApp</span>
-              </a>
-              <a href="tel:+8801743393670" class="quick-btn">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                <span>Direct Call</span>
-              </a>
-              <a href="https://github.com/shifat100" target="_blank" rel="noopener noreferrer" class="quick-btn">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                <span>shifat100</span>
-              </a>
-              <a href="mailto:alshahreya@gmail.com" class="quick-btn">
-                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><line x1="1.05" y1="12" x2="7" y2="12"></line><line x1="17.01" y1="12" x2="22.96" y2="12"></line></svg>
-                <span>Quick Mail</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="glass-card morph-elem" style="text-align: center;">
-            <h3 class="card-title">Curriculum Vitae &amp; Hire</h3>
-            <p class="proj-desc" style="margin-bottom: 16px;">Open to full-stack (PHP/MySQL/Node), KaiOS, Linux remastering, and cross-platform desktop roles.</p>
-            <a href="resume.pdf" download="Md_Al_Shahreya_Shifat_CV.pdf" class="cta-btn secondary" style="margin-bottom: 10px;">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span>DOWNLOAD CV (PDF)</span>
-            </a>
-            <a href="mailto:alshahreya@gmail.com" class="cta-btn">
-              <span>SEND INQUIRY</span>
-              <svg class="icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    // =========================================================
-    // তোমার নতুন প্রজেক্ট এখানে যোগ করো (Add your projects here!)
-    // শুধু নিচের ফরম্যাটে একটি নতুন { ... } ব্লক যোগ করলেই
-    // ডেস্কটপ গ্রিড, মোবাইল ক্যারোসেল ও মোডাল অটো তৈরি হবে।
-    // =========================================================
-    const PROJECTS = [
-      {
-        badge: 'Feature Phones & Cloud',
-        accent: true,
-        title: 'KaiOS Feature Phone Ecosystem',
-        desc: 'Custom lightweight feature phone apps designed for KaiOS and touch devices. Includes cloud phone integration, offline caching, and native key navigation.',
-        modalDesc: 'Custom lightweight feature phone apps designed for KaiOS and touch devices. Includes cloud phone integration, offline caching, and native key navigation.',
-        tags: ['KaiOS', 'JavaScript', 'Cloud Phone', 'HTML5'],
-        github: 'https://github.com/shifat100',
-        live: 'https://shifat100.github.io/kaios/'
-      },
-      {
-        badge: "Linux & Penguins' eggs",
-        accent: false,
-        title: 'Penguin OS Remaster',
-        desc: "Customized Debian/Ubuntu remastered with Penguins' eggs CLI, bundled dev utilities, Kali security tooling, and ultra-lean resource consumption.",
-        modalDesc: "Tailored Linux ISO built using Penguins' eggs, featuring automated developer packages, Kali security tools, and a lightweight XFCE environment.",
-        tags: ['Penguins eggs', 'Debian', 'Bash', 'Kali Tools'],
-        github: 'https://github.com/shifat100',
-        live: ''
-      },
-      {
-        badge: 'Desktop & CLI',
-        accent: false,
-        title: 'Electron & Termux Utilities',
-        desc: 'Cross-platform desktop utilities built with Electron.js, paired with Termux automation workflows for seamless mobile and desktop harmony.',
-        modalDesc: 'Cross-platform productivity tools with Electron.js frontends and Termux headless background scripts.',
-        tags: ['Electron.js', 'Termux', 'Node.js', 'TouchRec'],
-        github: 'https://github.com/shifat100',
-        live: ''
-      },
-      {
-        badge: 'PHP + MySQL',
-        accent: true,
-        title: 'PHP CRUD Dashboard',
-        desc: 'Full-stack PHP + MySQL admin panel with secure session authentication, prepared-statement CRUD operations, and a Tailwind dashboard interface.',
-        modalDesc: 'Full-stack PHP + MySQL admin panel: session-based login, prepared-statement CRUD, pagination, and a Tailwind-styled dashboard. Deployed on shared hosting with phpMyAdmin schema.',
-        tags: ['PHP', 'MySQL', 'Sessions', 'Tailwind', 'CRUD'],
-        github: 'https://github.com/shifat100',
-        live: ''
-      }
-      /*
-      // উদাহরণ — কমেন্ট সরিয়ে এডিট করলেই নতুন কার্ড যোগ হবে:
-      ,
-      {
-        badge: 'Web App',
-        accent: true,
-        title: 'My New Project',
-        desc: 'Short summary shown on the project card.',
-        modalDesc: 'Longer details shown inside the project showcase popup.',
-        tags: ['HTML', 'CSS', 'JavaScript'],
-        github: 'https://github.com/shifat100/your-repo',
-        live: 'https://shifat100.github.io/your-repo/'
-      }
-      */
-    ];
-
-    const pad2 = (n) => String(n).padStart(2, '0');
-    const isDesktop = () => window.innerWidth > 1024;
-
-    // =========================================================
-    // 1. RENDER PROJECTS FROM ARRAY
-    // =========================================================
-    (function renderProjects() {
-      const grid = document.getElementById('projectGrid');
-      if (!grid) return;
-
-      PROJECTS.forEach((project) => {
-        const card = document.createElement('div');
-        card.className = 'proj-card';
-
-        const top = document.createElement('div');
-
-        const badge = document.createElement('span');
-        badge.className = project.accent ? 'badge accent' : 'badge';
-        badge.textContent = project.badge;
-
-        const title = document.createElement('h3');
-        title.className = 'card-title';
-        title.style.marginTop = '10px';
-        title.textContent = project.title;
-
-        const desc = document.createElement('p');
-        desc.className = 'proj-desc';
-        desc.textContent = project.desc;
-
-        top.appendChild(badge);
-        top.appendChild(title);
-        top.appendChild(desc);
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'proj-btn';
-        btn.innerHTML = '<span>VIEW PROJECT</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
-        btn.addEventListener('click', () => openProjectModal(project, btn));
-
-        card.appendChild(top);
-        card.appendChild(btn);
-        grid.appendChild(card);
-      });
-    })();
-
-    // =========================================================
-    // 2. THEME SYSTEM
-    // =========================================================
-    (function initTheme() {
-      const html = document.documentElement;
-      const toggle = document.getElementById('themeToggle');
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-
-      function applyTheme(t) {
-        html.setAttribute('data-theme', t);
-        if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f8fafc' : '#0a0f1a');
-      }
-
-      applyTheme(localStorage.getItem('theme') ||
-        (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
-
-      toggle?.addEventListener('click', () => {
-        const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        applyTheme(next);
-        localStorage.setItem('theme', next);
-      });
-    })();
-
-    // =========================================================
-    // 3. PODTS CUSTOM CURSOR (IDLE-PAUSED rAF LOOP)
-    // =========================================================
-    (function initPodtsCursor() {
-      if (!matchMedia('(pointer: fine)').matches) return;
-
-      const cursor = document.getElementById('podtsCursor');
-      const ring = document.getElementById('podtsCursorRing');
-      const glow = document.getElementById('cursorGlow');
-      if (!cursor || !ring) return;
-
-      let mouseX = innerWidth / 2, mouseY = innerHeight / 2;
-      let ringX = mouseX, ringY = mouseY;
-      let glowX = mouseX, glowY = mouseY;
-      let rafId = null;
-
-      function tick() {
-        ringX += (mouseX - ringX) * 0.22;
-        ringY += (mouseY - ringY) * 0.22;
-        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-
-        if (glow) {
-          glowX += (mouseX - glowX) * 0.12;
-          glowY += (mouseY - glowY) * 0.12;
-          glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
-        }
-
-        const ringDone = Math.abs(mouseX - ringX) < 0.15 && Math.abs(mouseY - ringY) < 0.15;
-        const glowDone = !glow || (Math.abs(mouseX - glowX) < 0.3 && Math.abs(mouseY - glowY) < 0.3);
-
-        if (ringDone && glowDone) {
-          rafId = null;
-        } else {
-          rafId = requestAnimationFrame(tick);
-        }
-      }
-
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        document.body.classList.remove('cursor-out');
-        cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-        if (rafId === null) rafId = requestAnimationFrame(tick);
-      }, { passive: true });
-
-      window.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
-      window.addEventListener('mouseup', () => document.body.classList.remove('cursor-click'));
-      document.addEventListener('mouseleave', () => document.body.classList.add('cursor-out'));
-      document.addEventListener('mouseenter', () => document.body.classList.remove('cursor-out'));
-
-      const interactiveSelector = 'a, button, input, textarea, [role="button"], .dot, .dyn-nav-btn, .dyn-carousel-dot, .theme-toggle, .view-mode-btn, .chip, .badge, .proj-btn, .cta-btn, .quick-btn';
-      document.addEventListener('mouseover', (e) => {
-        if (e.target.closest(interactiveSelector)) document.body.classList.add('cursor-hover');
-      });
-      document.addEventListener('mouseout', (e) => {
-        if (e.target.closest(interactiveSelector)) document.body.classList.remove('cursor-hover');
-      });
-    })();
-
-    // =========================================================
-    // 4. CORE DOM SELECTIONS & STATE
-    // =========================================================
-    const slides = document.querySelectorAll('.slide');
-    const total = slides.length;
-    const slideNum = document.getElementById('slideNum');
-    const progressLine = document.getElementById('progress-line');
-    const navDots = document.getElementById('navDots');
-    const desktopLinks = document.querySelectorAll('.desktop-nav a');
-    const btnSlideView = document.getElementById('btnSlideView');
-    const btnSolidView = document.getElementById('btnSolidView');
-
-    let current = 0;
-    let isAnimating = false;
-    let preferredDesktopMode = localStorage.getItem('portfolio_desktop_view') || 'slide';
-    let currentLayoutMode = 'slide';
-
-    // =========================================================
-    // 5. NAV DOTS
-    // =========================================================
-    slides.forEach((s, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'dot' + (i === 0 ? ' active' : '');
-      b.setAttribute('data-label', s.dataset.label || `Slide ${i + 1}`);
-      b.setAttribute('aria-label', `Navigate to ${s.dataset.label || `Slide ${i + 1}`}`);
-      b.addEventListener('click', () => {
-        if (isDesktop() && currentLayoutMode === 'solid') {
-          s.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          jumpToSlide(i);
-        }
-      });
-      navDots.appendChild(b);
-    });
-    const dots = navDots.querySelectorAll('.dot');
-
-    // =========================================================
-    // 6. PROGRESS & CHROME UPDATERS
-    // =========================================================
-    function updateSlideChrome(index) {
-      if (slideNum) {
-        slideNum.textContent = `${pad2(index + 1)} / ${pad2(total)}`;
-        slideNum.classList.remove('flip');
-        void slideNum.offsetWidth;
-        slideNum.classList.add('flip');
-      }
-      if (progressLine) {
-        progressLine.style.width = `${((index + 1) / total) * 100}%`;
-      }
-      dots.forEach((d, i) => d.classList.toggle('active', i === index));
-    }
-
-    function updateScrollProgress() {
-      if (!isDesktop() || currentLayoutMode !== 'solid') return;
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = totalScroll > 0 ? (window.scrollY / totalScroll) * 100 : 0;
-      if (progressLine) progressLine.style.width = `${progress}%`;
-
-      let activeSectionIndex = 0;
-      slides.forEach((s, i) => {
-        const rect = s.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= window.innerHeight * 0.45) {
-          activeSectionIndex = i;
-        }
-      });
-
-      dots.forEach((d, i) => d.classList.toggle('active', i === activeSectionIndex));
-      desktopLinks.forEach((l, i) => l.classList.toggle('active', i === activeSectionIndex));
-    }
-
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-
-    // =========================================================
-    // 7. LAYOUT MODE CONTROLLER (WITHOUT OVERWRITING DESKTOP PREF)
-    // =========================================================
-    function setDesktopLayoutMode(mode, savePreference = true) {
-      currentLayoutMode = mode;
-      if (savePreference) {
-        preferredDesktopMode = mode;
-        localStorage.setItem('portfolio_desktop_view', mode);
-      }
-
-      if (window.gsap) gsap.killTweensOf(slides);
-      isAnimating = false;
-
-      if (mode === 'solid') {
-        document.body.classList.remove('view-slide');
-        document.body.classList.add('view-solid');
-        btnSolidView?.classList.add('active');
-        btnSlideView?.classList.remove('active');
-        slides.forEach((s) => {
-          s.style.visibility = 'visible';
-          s.style.opacity = '1';
-          s.style.transform = '';
-        });
-        updateScrollProgress();
-      } else {
-        document.body.classList.remove('view-solid');
-        document.body.classList.add('view-slide');
-        btnSlideView?.classList.add('active');
-        btnSolidView?.classList.remove('active');
-        slides.forEach((s, idx) => {
-          s.style.transform = '';
-          if (idx === current) {
-            s.classList.add('active');
-            s.style.visibility = 'visible';
-            s.style.opacity = '1';
-          } else {
-            s.classList.remove('active');
-            s.style.visibility = 'hidden';
-            s.style.opacity = '0';
-          }
-        });
-        updateSlideChrome(current);
-      }
-    }
-
-    btnSlideView?.addEventListener('click', () => setDesktopLayoutMode('slide', true));
-    btnSolidView?.addEventListener('click', () => setDesktopLayoutMode('solid', true));
-
-    // =========================================================
-    // 8. SLIDE TRANSITIONS (GSAP + SAFE RESET)
-    // =========================================================
-    function goToSlide(nextIndex) {
-      if (isAnimating || nextIndex === current || nextIndex < 0 || nextIndex >= total) return;
-      if (isDesktop() && currentLayoutMode === 'solid') {
-        slides[nextIndex].scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-
-      isAnimating = true;
-      const currentSlide = slides[current];
-      const nextSlide = slides[nextIndex];
-      nextSlide.scrollTop = 0;
-
-      updateSlideChrome(nextIndex);
-
-      if (window.gsap) {
-        gsap.killTweensOf([currentSlide, nextSlide]);
-        gsap.to(currentSlide, {
-          opacity: 0,
-          scale: 0.96,
-          duration: 0.26,
-          ease: 'power2.in',
-          onComplete: () => {
-            currentSlide.classList.remove('active');
-            currentSlide.style.visibility = 'hidden';
-            currentSlide.style.transform = '';
-            nextSlide.style.visibility = 'visible';
-            nextSlide.classList.add('active');
-
-            gsap.fromTo(nextSlide,
-              { opacity: 0, scale: 1.03 },
-              {
-                opacity: 1,
-                scale: 1,
-                duration: 0.34,
-                ease: 'power3.out',
-                onComplete: () => {
-                  nextSlide.style.transform = '';
-                  current = nextIndex;
-                  isAnimating = false;
-                }
-              }
-            );
-          }
-        });
-      } else {
-        currentSlide.classList.remove('active');
-        currentSlide.style.visibility = 'hidden';
-        currentSlide.style.opacity = '0';
-        nextSlide.style.visibility = 'visible';
-        nextSlide.style.opacity = '1';
-        nextSlide.classList.add('active');
-        current = nextIndex;
-        isAnimating = false;
-      }
-    }
-
-    function jumpToSlide(index) {
-      if (index === current) return;
-      goToSlide(index);
-    }
-
-    // =========================================================
-    // 9. WHEEL (INNER-SCROLL AWARE + TRACKPAD SAFE) & KEYBOARD
-    // =========================================================
-    let wheelCooldown = false;
-    let wheelTimer = null;
-
-    window.addEventListener('wheel', (e) => {
-      if (isModalOpen()) return;
-      if (isDesktop() && currentLayoutMode === 'solid') return;
-
-      const activeSlide = slides[current];
-      const canScroll = activeSlide.scrollHeight > activeSlide.clientHeight + 2;
-
-      if (canScroll) {
-        const atTop = activeSlide.scrollTop <= 1;
-        const atBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
-        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) {
-          return; // Let the slide scroll naturally
-        }
-      }
-
-      e.preventDefault();
-      if (Math.abs(e.deltaY) < 18) return;
-
-      clearTimeout(wheelTimer);
-      wheelTimer = setTimeout(() => { wheelCooldown = false; }, 160);
-
-      if (wheelCooldown || isAnimating) return;
-      wheelCooldown = true;
-
-      if (e.deltaY > 0) goToSlide(current + 1);
-      else goToSlide(current - 1);
-    }, { passive: false });
-
-    window.addEventListener('keydown', (e) => {
-      if (isModalOpen()) {
-        if (e.key === 'Escape') closeProjectModal();
-        return;
-      }
-
-      const inSlideMode = (!isDesktop() || currentLayoutMode === 'slide');
-      if (!inSlideMode) return;
-
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-        e.preventDefault();
-        goToSlide(current + 1);
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-        e.preventDefault();
-        goToSlide(current - 1);
-      } else if (e.key === 'ArrowRight') {
-        swapActiveDynamicSlider(1);
-      } else if (e.key === 'ArrowLeft') {
-        swapActiveDynamicSlider(-1);
-      }
-    });
-
-    // =========================================================
-    // 10. TOUCH GESTURES (INNER-SCROLL & TEXT-SELECTION SAFE)
-    // =========================================================
-    let touchStartX = 0, touchStartY = 0, touchCurrentX = 0, touchCurrentY = 0;
-    let isTouching = false, touchStartedAtTop = true, touchStartedAtBottom = true;
-
-    window.addEventListener('touchstart', (e) => {
-      if (isModalOpen() || isAnimating) return;
-      if (isDesktop() && currentLayoutMode === 'solid') return;
-      if (e.touches.length !== 1) return;
-
-      const activeSlide = slides[current];
-      touchStartedAtTop = activeSlide.scrollTop <= 2;
-      touchStartedAtBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
-
-      touchStartX = touchCurrentX = e.touches[0].clientX;
-      touchStartY = touchCurrentY = e.touches[0].clientY;
-      isTouching = true;
-    }, { passive: true });
-
-    window.addEventListener('touchmove', (e) => {
-      if (!isTouching) return;
-      touchCurrentX = e.touches[0].clientX;
-      touchCurrentY = e.touches[0].clientY;
-    }, { passive: true });
-
-    window.addEventListener('touchend', () => {
-      if (!isTouching) return;
-      isTouching = false;
-
-      const activeSelection = window.getSelection ? window.getSelection().toString() : '';
-      if (activeSelection && activeSelection.trim().length > 0) return;
-
-      const diffX = touchStartX - touchCurrentX;
-      const diffY = touchStartY - touchCurrentY;
-      const absX = Math.abs(diffX);
-      const absY = Math.abs(diffY);
-      const SWIPE_THRESHOLD = 42;
-
-      if (absX < SWIPE_THRESHOLD && absY < SWIPE_THRESHOLD) return;
-
-      if (absX > absY * 1.15) {
-        if (diffX > 0) swapActiveDynamicSlider(1);
-        else swapActiveDynamicSlider(-1);
-      } else if (absY > absX) {
-        if (diffY > 0 && touchStartedAtBottom) goToSlide(current + 1);
-        else if (diffY < 0 && touchStartedAtTop) goToSlide(current - 1);
-      }
-    }, { passive: true });
-
-    // =========================================================
-    // 11. DYNAMIC MOBILE CAROUSEL (ONLY REBUILDS ON BREAKPOINT CHANGE)
-    // =========================================================
-    const dynamicGroups = document.querySelectorAll('.dynamic-chunkable');
-    const storedOriginals = new Map();
-    dynamicGroups.forEach((el) => storedOriginals.set(el, Array.from(el.children)));
-    let lastIsMobile = null;
-
-    function setupDynamicSliders(force = false) {
-      const isMobile = !isDesktop();
-      if (!force && isMobile === lastIsMobile) return;
-      lastIsMobile = isMobile;
-
-      if (!isMobile) {
-        dynamicGroups.forEach((container) => {
-          const originalCards = storedOriginals.get(container);
-          container.innerHTML = '';
-          container.className = `${container.dataset.gridClass} dynamic-chunkable`;
-          originalCards.forEach((c) => container.appendChild(c));
-          container.removeAttribute('data-active-slider');
-        });
-        return;
-      }
-
-      dynamicGroups.forEach((container) => {
-        const originalCards = storedOriginals.get(container);
-        const perPage = parseInt(container.dataset.perPage || '2', 10);
-
-        container.setAttribute('data-active-slider', 'true');
-        container.innerHTML = '';
-        container.className = 'dyn-slider-container dynamic-chunkable';
-
-        const totalPages = Math.ceil(originalCards.length / perPage);
-
-        const header = document.createElement('div');
-        header.className = 'dyn-tab-header';
-
-        const controls = document.createElement('div');
-        controls.className = 'dyn-carousel-controls';
-
-        const prevBtn = document.createElement('button');
-        prevBtn.type = 'button';
-        prevBtn.className = 'dyn-nav-btn dyn-prev';
-        prevBtn.setAttribute('aria-label', 'Previous items');
-        prevBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>';
-        prevBtn.addEventListener('click', () => {
-          const track = container.querySelector('.dyn-track');
-          setDynSlidePage(container, parseInt(track.dataset.page || '0', 10) - 1);
-        });
-
-        const dotsBox = document.createElement('div');
-        dotsBox.className = 'dyn-carousel-dots';
-
-        for (let i = 0; i < totalPages; i++) {
-          const dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = `dyn-carousel-dot ${i === 0 ? 'active' : ''}`;
-          dot.setAttribute('aria-label', `Go to page ${i + 1}`);
-          dot.addEventListener('click', () => setDynSlidePage(container, i));
-          dotsBox.appendChild(dot);
-        }
-
-        const nextBtn = document.createElement('button');
-        nextBtn.type = 'button';
-        nextBtn.className = 'dyn-nav-btn dyn-next';
-        nextBtn.setAttribute('aria-label', 'Next items');
-        nextBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>';
-        nextBtn.addEventListener('click', () => {
-          const track = container.querySelector('.dyn-track');
-          setDynSlidePage(container, parseInt(track.dataset.page || '0', 10) + 1);
-        });
-
-        controls.appendChild(prevBtn);
-        controls.appendChild(dotsBox);
-        controls.appendChild(nextBtn);
-
-        const counter = document.createElement('div');
-        counter.className = 'dyn-carousel-counter';
-        counter.textContent = `01 / ${pad2(totalPages)}`;
-
-        header.appendChild(controls);
-        header.appendChild(counter);
-
-        const viewport = document.createElement('div');
-        viewport.className = 'dyn-viewport';
-
-        const track = document.createElement('div');
-        track.dataset.page = '0';
-        track.className = 'dyn-track';
-
-        for (let i = 0; i < totalPages; i++) {
-          const page = document.createElement('div');
-          page.className = 'dyn-page';
-          originalCards.slice(i * perPage, (i + 1) * perPage).forEach((c) => page.appendChild(c));
-          track.appendChild(page);
-        }
-
-        viewport.appendChild(track);
-        container.appendChild(header);
-        container.appendChild(viewport);
-
-        setDynSlidePage(container, 0);
-      });
-    }
-
-    function setDynSlidePage(container, pageIndex) {
-      const track = container.querySelector('.dyn-track');
-      const dots = container.querySelectorAll('.dyn-carousel-dot');
-      const prevBtn = container.querySelector('.dyn-prev');
-      const nextBtn = container.querySelector('.dyn-next');
-      const counter = container.querySelector('.dyn-carousel-counter');
-      const totalPages = container.querySelectorAll('.dyn-page').length;
-
-      pageIndex = Math.max(0, Math.min(pageIndex, totalPages - 1));
-
-      track.dataset.page = String(pageIndex);
-      track.style.transform = `translateX(-${pageIndex * 100}%)`;
-
-      dots.forEach((dot, idx) => dot.classList.toggle('active', idx === pageIndex));
-      if (prevBtn) prevBtn.disabled = (pageIndex === 0);
-      if (nextBtn) nextBtn.disabled = (pageIndex === totalPages - 1);
-      if (counter) counter.textContent = `${pad2(pageIndex + 1)} / ${pad2(totalPages)}`;
-    }
-
-    function swapActiveDynamicSlider(direction) {
-      const activeSlide = slides[current];
-      const slider = activeSlide?.querySelector('.dyn-slider-container[data-active-slider="true"]');
-      if (!slider) return false;
-
-      const track = slider.querySelector('.dyn-track');
-      const currentPage = parseInt(track.dataset.page || '0', 10);
-      const totalPages = slider.querySelectorAll('.dyn-page').length;
-      const targetPage = currentPage + direction;
-
-      if (targetPage >= 0 && targetPage < totalPages) {
-        setDynSlidePage(slider, targetPage);
-        return true;
-      }
-      return false;
-    }
-
-    // =========================================================
-    // 12. INITIALIZATION & RESIZE (DEBOUNCED)
-    // =========================================================
-    if (isDesktop()) {
-      setDesktopLayoutMode(preferredDesktopMode, false);
-    } else {
-      setDesktopLayoutMode('slide', false);
-    }
-    setupDynamicSliders(true);
-
-    let resizeTimer = null;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        setupDynamicSliders(false);
-        if (!isDesktop()) {
-          if (currentLayoutMode !== 'slide') setDesktopLayoutMode('slide', false);
-        } else {
-          if (currentLayoutMode !== preferredDesktopMode) setDesktopLayoutMode(preferredDesktopMode, false);
-          updateScrollProgress();
-        }
-      }, 150);
-    });
-
-    // =========================================================
-    // 13. ACCESSIBLE MODAL DIALOG
-    // =========================================================
-    const projectModal = document.getElementById('projectModal');
-    const modalCloseBtn = document.getElementById('modalCloseBtn');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalChips = document.getElementById('modalChips');
-    const modalGithubLink = document.getElementById('modalGithubLink');
-    const modalLiveLink = document.getElementById('modalLiveLink');
-    const isModalOpen = () => projectModal?.style.display === 'flex';
-    let lastFocusedEl = null;
-
-    function openProjectModal(project, triggerEl) {
-      lastFocusedEl = triggerEl || document.activeElement;
-      modalTitle.textContent = project.title;
-      modalDesc.textContent = project.modalDesc || project.desc;
-      modalGithubLink.href = project.github || 'https://github.com/shifat100';
-
-      if (project.live) {
-        modalLiveLink.href = project.live;
-        modalLiveLink.style.display = 'inline-flex';
-      } else {
-        modalLiveLink.style.display = 'none';
-      }
-
-      modalChips.innerHTML = '';
-      (project.tags || []).forEach((t) => {
-        const el = document.createElement('span');
-        el.className = 'chip';
-        el.textContent = t;
-        modalChips.appendChild(el);
-      });
-
-      projectModal.style.display = 'flex';
-      modalCloseBtn?.focus();
-
-      if (window.gsap) {
-        gsap.fromTo('.modal-card', { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25 });
-      }
-    }
-
-    function closeProjectModal() {
-      if (!isModalOpen()) return;
-      const finishClose = () => {
-        projectModal.style.display = 'none';
-        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-          lastFocusedEl.focus();
-        }
-      };
-
-      if (window.gsap) {
-        gsap.to('.modal-card', { scale: 0.94, opacity: 0, duration: 0.18, onComplete: finishClose });
-      } else {
-        finishClose();
-      }
-    }
-
-    modalCloseBtn?.addEventListener('click', closeProjectModal);
-    projectModal?.addEventListener('click', (e) => {
-      if (e.target === projectModal) closeProjectModal();
-    });
-  </script>
-</body>
-</html>
+              Feature Phones &amp; Legacy
