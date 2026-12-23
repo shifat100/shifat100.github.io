@@ -14,11 +14,11 @@
   <meta property="og:title" content="Md Al Shahreya Shifat — Full-Stack Developer & Vibe Coder">
   <meta property="og:description" content="Full-stack developer (PHP · MySQL · Node.js) specializing in KaiOS apps, cloud phone systems, and Linux remastering.">
   <meta property="og:url" content="https://shifat100.github.io/">
-  <meta property="og:image" content="thumb.png">
+  <meta property="og:image" content="https://shifat100.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Md Al Shahreya Shifat — Full-Stack Developer & Vibe Coder">
   <meta name="twitter:description" content="Full-stack developer (PHP · MySQL · Node.js) specializing in KaiOS apps, cloud phone systems, and Linux remastering.">
-  <meta name="twitter:image" content="thumb.png">
+  <meta name="twitter:image" content="https://shifat100.github.io/og-image.png">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2310b981'/%3E%3Ctext x='50' y='72' font-size='64' font-family='monospace' font-weight='800' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
 
@@ -53,6 +53,7 @@
       --card-bg: rgba(19, 26, 42, 0.70);
       --card-border: rgba(148, 163, 184, 0.12);
       --card-border-hover: rgba(16, 217, 158, 0.45);
+      --header-bg: rgba(10, 15, 26, 0.55);
       --text: #f1f5f9;
       --text-soft: #cbd5e1;
       --text-muted: #94a3b8;
@@ -87,6 +88,7 @@
       --card-bg: rgba(255, 255, 255, 0.88);
       --card-border: #e2e8f0;
       --card-border-hover: #10b981;
+      --header-bg: rgba(248, 250, 252, 0.78);
       --text: #0f172a;
       --text-soft: #334155;
       --text-muted: #64748b;
@@ -120,11 +122,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* TEXT SELECTION & ANDROID SYSTEM CURSOR SUPPORT */
     p, h1, h2, h3, h4, span, a, code, pre,
     .contact-val, .hero-bio, .proj-desc, .modal-desc, .card-inst, .badge, .chip {
-      user-select: text !important;
-      -webkit-user-select: text !important;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     ::selection {
@@ -143,9 +144,7 @@
       transition: background-color 0.4s ease, color 0.4s ease;
     }
 
-    /* =========================================================
-       CUSTOM PODTS CURSOR SYSTEM (DESKTOP FINE POINTER ONLY)
-       ========================================================= */
+    /* CUSTOM PODTS CURSOR (DESKTOP FINE POINTER ONLY) */
     @media (pointer: fine) {
       *, *::before, *::after {
         cursor: none !important;
@@ -159,10 +158,10 @@
         border-radius: 50%;
         pointer-events: none;
         z-index: 99999;
-        transform: translate(-50%, -50%);
+        transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
         transition:
-          width   0.2s cubic-bezier(0.4,0,0.2,1),
-          height  0.2s cubic-bezier(0.4,0,0.2,1),
+          width 0.2s cubic-bezier(0.4,0,0.2,1),
+          height 0.2s cubic-bezier(0.4,0,0.2,1),
           opacity 0.2s ease,
           background 0.2s ease;
         will-change: transform;
@@ -176,11 +175,11 @@
         border-radius: 50%;
         pointer-events: none;
         z-index: 99998;
-        transform: translate(-50%, -50%);
+        transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
         opacity: 0.25;
         transition:
-          width   0.35s cubic-bezier(0.4,0,0.2,1),
-          height  0.35s cubic-bezier(0.4,0,0.2,1),
+          width 0.35s cubic-bezier(0.4,0,0.2,1),
+          height 0.35s cubic-bezier(0.4,0,0.2,1),
           opacity 0.35s ease,
           border-color 0.3s ease;
         will-change: transform;
@@ -195,13 +194,11 @@
         width: 14px; height: 14px;
         opacity: 0;
       }
-
       body.cursor-click .podts-cursor {
         width: 22px; height: 22px;
         opacity: 0.9;
         background: var(--mark);
       }
-
       body.cursor-out .podts-cursor,
       body.cursor-out .podts-cursor-ring {
         opacity: 0;
@@ -209,12 +206,8 @@
     }
 
     @media (pointer: coarse) {
-      *, *::before, *::after {
-        cursor: auto !important;
-      }
-      .podts-cursor, .podts-cursor-ring {
-        display: none !important;
-      }
+      *, *::before, *::after { cursor: auto; }
+      .podts-cursor, .podts-cursor-ring, .cursor-glow { display: none !important; }
     }
 
     button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
@@ -222,6 +215,8 @@
       outline-offset: 3px;
       border-radius: 6px;
     }
+
+    button { cursor: pointer; }
 
     /* BACKGROUND */
     .bg-orbs {
@@ -286,6 +281,7 @@
       background: radial-gradient(circle, var(--accent-soft) 0%, transparent 65%);
       pointer-events: none; z-index: 3;
       will-change: transform;
+      transform: translate3d(-500px, -500px, 0) translate(-50%, -50%);
     }
     [data-theme="dark"] .cursor-glow {
       mix-blend-mode: screen;
@@ -295,7 +291,6 @@
       opacity: 0.5;
       background: radial-gradient(circle, rgba(5, 150, 105, 0.12) 0%, transparent 60%);
     }
-    @media (pointer: coarse) { .cursor-glow { display: none; } }
 
     .icon {
       display: inline-block;
@@ -309,19 +304,17 @@
     header {
       position: fixed; top: 0; left: 0;
       width: 100%;
-      padding: clamp(12px, 2vh, 18px) clamp(18px, 4.5vw, 64px);
+      padding: clamp(10px, 1.8vh, 16px) clamp(16px, 4.5vw, 64px);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       z-index: 100;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(10, 15, 26, 0.45);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--card-border);
       transition: background 0.3s ease;
-    }
-    [data-theme="light"] header {
-      background: rgba(248, 250, 252, 0.75);
     }
     .logo {
       font-family: 'Space Grotesk', monospace;
@@ -329,6 +322,8 @@
       font-size: 1.15rem;
       letter-spacing: 2px;
       color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
     }
     .logo span { color: var(--accent); }
 
@@ -336,26 +331,23 @@
     .desktop-nav {
       display: none;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
       list-style: none;
     }
-    body.view-solid .desktop-nav {
-      display: flex;
-    }
+    body.view-solid .desktop-nav { display: flex; }
     .desktop-nav a {
       color: var(--text-muted);
       text-decoration: none;
       font-family: 'Space Grotesk', monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 1px;
       text-transform: uppercase;
       transition: color 0.25s ease;
       position: relative;
+      white-space: nowrap;
     }
-    .desktop-nav a:hover, .desktop-nav a.active {
-      color: var(--accent);
-    }
+    .desktop-nav a:hover, .desktop-nav a.active { color: var(--accent); }
     .desktop-nav a.active::after {
       content: '';
       position: absolute;
@@ -365,10 +357,10 @@
     }
 
     .header-right {
-      display: flex; align-items: center; gap: 14px;
+      display: flex; align-items: center; gap: 12px;
     }
 
-    /* DESKTOP VIEW SWITCHER BUTTON */
+    /* DESKTOP VIEW SWITCHER */
     .desktop-view-switcher {
       display: none;
       align-items: center;
@@ -387,7 +379,7 @@
       gap: 6px;
       padding: 5px 12px;
       border-radius: 100px;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
       font-family: 'Space Grotesk', monospace;
@@ -395,26 +387,25 @@
       font-weight: 600;
       letter-spacing: 0.5px;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
     .view-mode-btn svg { width: 14px; height: 14px; }
     .view-mode-btn.active {
       background: var(--accent-soft);
-      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
       color: var(--accent);
     }
-    .view-mode-btn:hover:not(.active) {
-      color: var(--text);
-    }
+    .view-mode-btn:hover:not(.active) { color: var(--text); }
 
     .slide-counter {
       font-family: 'Space Grotesk', monospace;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       font-weight: 600;
-      display: inline-block;
+      white-space: nowrap;
     }
-    .slide-counter.flip { animation: flipIn 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    .slide-counter.flip { animation: flipIn 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
     @keyframes flipIn {
       from { opacity: 0; transform: translateY(-6px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -428,6 +419,7 @@
       color: var(--icon-color);
       display: grid; place-items: center;
       position: relative;
+      flex-shrink: 0;
       transition: all 0.2s ease;
     }
     .theme-toggle:hover {
@@ -450,7 +442,7 @@
       height: 3px; width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--accent-blue));
       z-index: 110;
-      transition: width 0.1s ease-out;
+      transition: width 0.15s ease-out;
     }
 
     /* NAV DOTS */
@@ -464,12 +456,8 @@
       gap: 14px;
       z-index: 60;
     }
-    body.view-solid .nav-dots {
-      display: none !important;
-    }
-    body.view-slide .nav-dots {
-      display: flex !important;
-    }
+    body.view-solid .nav-dots { display: none !important; }
+    body.view-slide .nav-dots { display: flex; }
 
     .dot {
       width: 9px; height: 9px;
@@ -482,7 +470,7 @@
     }
     .dot.active {
       background: var(--accent);
-      transform: scale(1.5);
+      transform: scale(1.45);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
     .dot::after {
@@ -504,10 +492,7 @@
       letter-spacing: 0.5px;
       box-shadow: var(--shadow-md);
     }
-    .dot:hover::after {
-      opacity: 1;
-      right: 26px;
-    }
+    .dot:hover::after { opacity: 1; right: 26px; }
 
     /* CARDS */
     .glass-card, .proj-card {
@@ -516,10 +501,11 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: clamp(18px, 2.4vw, 30px);
-      transition: all 0.28s ease;
+      padding: clamp(18px, 2.2vw, 28px);
+      transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
       position: relative;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
     }
     .glass-card:hover, .proj-card:hover {
       border-color: var(--card-border-hover);
@@ -534,18 +520,19 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--accent);
-      display: flex; align-items: center; gap: 12px;
+      display: flex; align-items: center; gap: 10px;
       font-weight: 600;
       margin-bottom: 6px;
+      flex-wrap: wrap;
     }
     .section-tag::before {
       content: '';
-      width: 24px; height: 2px;
+      width: 22px; height: 2px;
       background: var(--accent);
       flex-shrink: 0;
     }
     .section-title {
-      font-size: clamp(1.8rem, 3.2vw, 3rem);
+      font-size: clamp(1.7rem, 3.2vw, 3rem);
       font-weight: 800;
       letter-spacing: -0.8px;
       line-height: 1.15;
@@ -559,23 +546,23 @@
       background-clip: text;
     }
 
-    /* HERO LAYOUT DEFAULT (USED IN SOLID VIEW ON PC) */
+    /* HERO */
     .hero-layout {
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
       align-items: center;
-      gap: clamp(30px, 4.5vw, 64px);
+      gap: clamp(28px, 4.5vw, 64px);
     }
     .hero-bio {
-      font-size: clamp(0.96rem, 1.3vw, 1.15rem);
+      font-size: clamp(0.94rem, 1.25vw, 1.12rem);
       line-height: 1.7;
       color: var(--text-muted);
-      margin-top: 14px;
+      margin-top: 12px;
       max-width: 62ch;
     }
     .available-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 7px 16px 7px 12px;
+      padding: 6px 14px 6px 11px;
       background: var(--accent-soft);
       border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
       border-radius: 100px;
@@ -599,21 +586,22 @@
       50%      { opacity: 0.5; transform: scale(0.85); }
     }
     .meta-badges {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      margin-top: 22px;
+      display: flex; flex-wrap: wrap; gap: 9px;
+      margin-top: 20px;
     }
     .badge {
       background: var(--bg-subtle);
       border: 1px solid var(--card-border);
-      padding: 6px 15px;
+      padding: 6px 14px;
       border-radius: 100px;
       font-size: 0.78rem;
       font-family: 'Space Grotesk', monospace;
       color: var(--text-soft);
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex; align-items: center; gap: 7px;
       text-decoration: none;
       transition: all 0.25s ease;
       font-weight: 500;
+      max-width: 100%;
     }
     .badge:hover {
       border-color: var(--accent-blue);
@@ -628,8 +616,8 @@
 
     .avatar-wrapper {
       position: relative;
-      width: clamp(170px, 19vw, 270px);
-      height: clamp(190px, 23vw, 310px);
+      width: clamp(160px, 19vw, 270px);
+      height: clamp(180px, 23vw, 310px);
       margin: 0 auto;
     }
     [data-theme="dark"] .avatar-wrapper::before {
@@ -656,7 +644,7 @@
     }
     .avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .avatar-placeholder {
-      font-size: 4.5rem;
+      font-size: 4rem;
       font-weight: 800;
       font-family: 'Space Grotesk', sans-serif;
       color: var(--accent);
@@ -672,13 +660,13 @@
     .corner-tl { top: 12px; left: 12px; border-right: 0; border-bottom: 0; border-radius: 4px 0 0 0; }
     .corner-br { bottom: 12px; right: 12px; border-left: 0; border-top: 0; border-radius: 0 0 4px 0; }
 
-    /* EDUCATION GRID */
+    /* GRIDS */
     .edu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
       width: 100%;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .card-year {
       font-family: 'Space Grotesk', monospace;
@@ -690,7 +678,7 @@
       font-weight: 600;
     }
     .card-title {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 6px;
@@ -701,13 +689,12 @@
       line-height: 1.6;
     }
 
-    /* SKILLS CONTAINER */
     .skills-container {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
       width: 100%;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .skill-cat-title {
       font-size: 1.02rem;
@@ -735,13 +722,12 @@
       background: var(--accent-soft);
     }
 
-    /* PROJECTS GRID */
     .project-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
+      gap: 20px;
       width: 100%;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .proj-card {
       display: flex; flex-direction: column; justify-content: space-between;
@@ -749,8 +735,8 @@
     .proj-desc {
       font-size: 0.9rem;
       color: var(--text-muted);
-      line-height: 1.65;
-      margin: 10px 0 18px;
+      line-height: 1.62;
+      margin: 10px 0 16px;
     }
     .proj-btn {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -775,22 +761,25 @@
     .contact-layout {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
+      gap: 28px;
       align-items: center;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .contact-info-list {
       display: flex; flex-direction: column;
       gap: 14px;
+      min-width: 0;
     }
     .contact-item {
-      display: flex; align-items: center; gap: 16px;
+      display: flex; align-items: center; gap: 14px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      padding: 16px 20px;
+      padding: 15px 18px;
       border-radius: 14px;
       transition: all 0.3s ease;
+      min-width: 0;
     }
+    .contact-item > div:last-child { min-width: 0; flex: 1; }
     .contact-item:hover {
       border-color: var(--card-border-hover);
       box-shadow: var(--shadow-md);
@@ -811,21 +800,23 @@
       font-weight: 600;
     }
     .contact-val {
-      font-size: 1.02rem;
+      font-size: clamp(0.9rem, 1.3vw, 1.02rem);
       font-weight: 600;
       color: var(--text);
       text-decoration: none;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .quick-contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .quick-btn {
       display: inline-flex; align-items: center; justify-content: center;
       gap: 8px;
-      padding: 11px 14px;
+      padding: 11px 12px;
       background: var(--bg-subtle);
       border: 1px solid var(--card-border);
       border-radius: 11px;
@@ -835,6 +826,7 @@
       font-weight: 600;
       text-decoration: none;
       transition: all 0.2s ease;
+      text-align: center;
     }
     .quick-btn:hover {
       border-color: var(--accent);
@@ -846,7 +838,7 @@
     .cta-btn {
       display: inline-flex; justify-content: center; align-items: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 12px 20px;
       border-radius: 11px;
       background: var(--accent);
       color: #ffffff;
@@ -878,8 +870,7 @@
 
     /* MODAL */
     .modal-overlay {
-      position: fixed; top: 0; left: 0;
-      width: 100vw; height: 100vh;
+      position: fixed; inset: 0;
       background: var(--modal-overlay);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -894,15 +885,15 @@
       border-radius: 20px;
       max-width: 600px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 85dvh;
       overflow-y: auto;
-      padding: 32px;
+      padding: clamp(22px, 4vw, 32px);
       position: relative;
       box-shadow: var(--shadow-lg);
     }
     .modal-close {
       position: absolute;
-      top: 18px; right: 18px;
+      top: 16px; right: 16px;
       background: var(--bg-subtle);
       border: 1px solid var(--card-border);
       color: var(--text);
@@ -913,70 +904,74 @@
     }
     .modal-close:hover { border-color: var(--accent); color: var(--accent); }
     .modal-title {
-      font-size: 1.4rem;
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
       font-weight: 700;
-      margin: 12px 0 10px;
+      margin: 12px 36px 10px 0;
       color: var(--text);
     }
     .modal-desc {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       line-height: 1.65;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .modal-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
-    .modal-actions { display: flex; gap: 12px; }
+    .modal-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions .cta-btn { margin-top: 0; }
 
     /* =========================================================================
-       LAYOUT MODE 1: SLIDE VIEW (PC & MOBILE SLIDE DECK)
+       MODE 1: SLIDE VIEW
        ========================================================================= */
     body.view-slide {
       overflow: hidden;
-      width: 100vw;
+      width: 100%;
       height: 100dvh;
       position: fixed;
-      touch-action: none;
+      inset: 0;
     }
     body.view-slide .slider-container {
       position: relative;
       width: 100%; height: 100%;
-      touch-action: none;
     }
     body.view-slide .slide {
       position: absolute;
-      top: 0; left: 0;
+      inset: 0;
       width: 100%; height: 100%;
-      padding: clamp(66px, 8vh, 92px) clamp(20px, 5vw, 76px) clamp(24px, 4vh, 48px);
+      padding: clamp(70px, 8.5vh, 92px) clamp(20px, 5vw, 76px) clamp(24px, 4vh, 48px);
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       visibility: hidden;
       opacity: 0;
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--card-border) transparent;
     }
     body.view-slide .slide.active {
       visibility: visible;
       opacity: 1;
     }
     body.view-slide .slide-inner {
-      max-width: 1280px;
+      max-width: 1220px;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: clamp(14px, 2.4vh, 28px);
+      gap: clamp(14px, 2.2vh, 24px);
       margin: auto;
     }
 
     body.view-slide .hero-layout {
       grid-template-columns: 1fr;
       text-align: center;
-      gap: clamp(10px, 1.8vh, 18px);
+      gap: clamp(12px, 2vh, 20px);
       justify-items: center;
     }
     body.view-slide .avatar-wrapper {
       order: -1;
-      width: clamp(125px, 15vh, 175px);
-      height: clamp(145px, 17.5vh, 200px);
+      width: clamp(125px, 16vh, 175px);
+      height: clamp(142px, 18.5vh, 200px);
       margin: 0 auto 4px;
     }
     body.view-slide .hero-text-content {
@@ -984,12 +979,8 @@
       flex-direction: column;
       align-items: center;
     }
-    body.view-slide .section-tag {
-      justify-content: center;
-    }
-    body.view-slide .meta-badges {
-      justify-content: center;
-    }
+    body.view-slide .section-tag { justify-content: center; }
+    body.view-slide .meta-badges { justify-content: center; }
     body.view-slide .hero-bio {
       margin-left: auto;
       margin-right: auto;
@@ -997,18 +988,15 @@
     }
 
     /* =========================================================================
-       LAYOUT MODE 2: SOLID VIEW (DESKTOP ALL-IN-ONE SCROLLABLE PAGE)
+       MODE 2: SOLID VIEW (ALL-IN-ONE SCROLLABLE PAGE)
        ========================================================================= */
     body.view-solid {
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      position: static !important;
-      height: auto !important;
-      touch-action: auto !important;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: static;
+      height: auto;
     }
-    body.view-solid .slide-counter {
-      display: none;
-    }
+    body.view-solid .slide-counter { display: none; }
     body.view-solid .slider-container {
       display: flex;
       flex-direction: column;
@@ -1016,66 +1004,76 @@
       position: static;
     }
     body.view-solid .slide {
-      position: relative !important;
+      position: relative;
       min-height: 100vh;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 120px 8vw 90px;
+      padding: 112px clamp(24px, 7vw, 96px) 84px;
       opacity: 1 !important;
       visibility: visible !important;
       transform: none !important;
     }
     body.view-solid .slide-inner {
-      max-width: 1300px;
+      max-width: 1280px;
       width: 100%;
       margin: 0 auto;
     }
 
-    /* LAPTOP BALANCED SCALING FOR SLIDE VIEW */
-    @media (min-width: 1025px) and (max-height: 840px) {
-      body.view-slide .slide-inner {
-        transform: scale(0.92);
-        transform-origin: center center;
+    /* SHORT LAPTOP TUNING (Slide View) */
+    @media (min-width: 1025px) and (max-height: 820px) {
+      body.view-slide .slide {
+        padding-top: 72px;
+        padding-bottom: 24px;
       }
-    }
-    @media (min-width: 1025px) and (max-height: 720px) {
-      body.view-slide .slide-inner {
-        transform: scale(0.85);
+      body.view-slide .glass-card,
+      body.view-slide .proj-card {
+        padding: 18px 22px;
       }
+      body.view-slide .section-title { font-size: clamp(1.8rem, 2.8vw, 2.4rem); }
     }
 
     /* =========================================================================
-       RESPONSIVE & MOBILE BREAKPOINTS (TOUCH / SMALL SCREENS)
+       MOBILE & TABLET RESPONSIVE (<= 1024px)
        ========================================================================= */
     @media (max-width: 1024px) {
-      .desktop-view-switcher { display: none !important; }
-      .desktop-nav { display: none !important; }
+      .desktop-view-switcher, .desktop-nav { display: none !important; }
 
-      .slide { padding: 66px 16px 44px; }
-      .slide-inner { max-width: 580px; gap: 12px; }
-      .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 14px; }
-      .section-tag { justify-content: center; }
-      .meta-badges { justify-content: center; }
-      .avatar-wrapper { order: -1; width: 140px; height: 160px; }
+      body.view-slide .slide {
+        padding: 68px 16px 66px;
+      }
+      body.view-slide .slide-inner {
+        max-width: 600px;
+        gap: 12px;
+      }
+      .hero-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 14px;
+      }
+      .section-tag { justify-content: center; font-size: 0.72rem; letter-spacing: 1.4px; }
+      .meta-badges { justify-content: center; gap: 7px; margin-top: 14px; }
+      .badge { padding: 5px 11px; font-size: 0.73rem; }
+      body.view-slide .avatar-wrapper { width: 130px; height: 148px; }
       .edu-grid, .skills-container, .project-grid {
         grid-template-columns: 1fr !important;
-        gap: 8px;
+        gap: 10px;
       }
-      .glass-card, .proj-card { padding: 14px; }
-      .chip { padding: 4px 8px; font-size: 0.72rem; }
-      .section-title { font-size: 1.65rem; }
+      .glass-card, .proj-card { padding: 15px 16px; border-radius: 15px; }
+      .chip { padding: 4px 9px; font-size: 0.72rem; }
+      .section-title { font-size: clamp(1.45rem, 6vw, 1.95rem); }
+      .hero-bio { font-size: 0.9rem; line-height: 1.6; }
       .contact-layout { grid-template-columns: 1fr; gap: 14px; }
       .modal-actions { flex-direction: column; }
 
-      /* Mobile Carousel Header & Buttons */
+      /* Mobile Carousel */
       .dyn-slider-container { width: 100%; position: relative; }
       .dyn-tab-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
       }
       .dyn-carousel-controls {
         display: inline-flex;
@@ -1084,11 +1082,10 @@
         background: var(--bg-subtle);
         border: 1px solid var(--card-border);
         border-radius: 100px;
-        padding: 4px 9px;
+        padding: 4px 8px;
       }
       .dyn-nav-btn {
-        width: 28px;
-        height: 28px;
+        width: 30px; height: 30px;
         border-radius: 50%;
         background: var(--card-bg);
         border: 1px solid var(--card-border);
@@ -1096,14 +1093,10 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        cursor: pointer;
         transition: all 0.2s ease;
         padding: 0;
       }
-      .dyn-nav-btn svg {
-        width: 14px;
-        height: 14px;
-      }
+      .dyn-nav-btn svg { width: 15px; height: 15px; }
       .dyn-nav-btn:hover:not(:disabled) {
         border-color: var(--accent);
         color: var(--accent);
@@ -1111,7 +1104,6 @@
       }
       .dyn-nav-btn:disabled {
         opacity: 0.35;
-        cursor: not-allowed;
         pointer-events: none;
       }
       .dyn-carousel-dots {
@@ -1120,13 +1112,11 @@
         gap: 5px;
       }
       .dyn-carousel-dot {
-        width: 7px;
-        height: 7px;
+        width: 7px; height: 7px;
         border-radius: 50%;
         background: var(--nav-dot);
         border: none;
         padding: 0;
-        cursor: pointer;
         transition: all 0.25s ease;
       }
       .dyn-carousel-dot.active {
@@ -1136,21 +1126,53 @@
       }
       .dyn-carousel-counter {
         font-family: 'Space Grotesk', monospace;
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         font-weight: 600;
         color: var(--accent);
         letter-spacing: 0.5px;
       }
-      .dyn-swipe-hint {
-        font-family: 'Space Grotesk', monospace;
-        font-size: 0.68rem;
-        color: var(--accent);
-        opacity: 0.85;
-        font-weight: 600;
-      }
       .dyn-viewport { width: 100%; overflow: hidden; position: relative; }
-      .dyn-track { display: flex; width: 100%; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
-      .dyn-page { min-width: 100%; width: 100%; flex-shrink: 0; display: grid; gap: 8px; }
+      .dyn-track {
+        display: flex;
+        width: 100%;
+        transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform;
+      }
+      .dyn-page {
+        min-width: 100%;
+        width: 100%;
+        flex-shrink: 0;
+        display: grid;
+        gap: 10px;
+      }
+    }
+
+    /* BOTTOM HORIZONTAL DOT BAR ON SMALL SCREENS (NO OVERLAP) */
+    @media (max-width: 768px) {
+      body.view-slide .nav-dots {
+        top: auto;
+        right: auto;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: row;
+        gap: 12px;
+        background: var(--header-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--card-border);
+        border-radius: 100px;
+        padding: 8px 16px;
+        box-shadow: var(--shadow-md);
+      }
+      .dot::after { display: none !important; }
+    }
+
+    @media (max-width: 400px) {
+      .logo { font-size: 1rem; letter-spacing: 1.5px; }
+      .slide-counter { font-size: 0.76rem; }
+      .theme-toggle { width: 34px; height: 34px; }
+      .quick-contact-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1169,7 +1191,7 @@
   <div id="progress-line" aria-hidden="true"></div>
 
   <header>
-    <a href="#hero" class="logo" style="text-decoration:none;">SHIFAT<span>100</span></a>
+    <a href="#hero" class="logo">SHIFAT<span>100</span></a>
 
     <!-- PC Navigation Bar (Active in Solid View) -->
     <nav aria-label="Desktop Navigation">
@@ -1183,13 +1205,12 @@
     </nav>
 
     <div class="header-right">
-      <!-- DESKTOP VIEW TOGGLER (Slide vs Solid) -->
       <div class="desktop-view-switcher" id="desktopViewSwitcher" aria-label="Desktop Layout Switcher">
-        <button type="button" class="view-mode-btn active" id="btnSlideView" title="Slide Deck View (First Version)">
+        <button type="button" class="view-mode-btn active" id="btnSlideView" title="Slide Deck View">
           <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
           <span>Slide View</span>
         </button>
-        <button type="button" class="view-mode-btn" id="btnSolidView" title="Solid All-in-One View (Continuous Scroll)">
+        <button type="button" class="view-mode-btn" id="btnSolidView" title="Solid All-in-One Scroll View">
           <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
           <span>Solid View</span>
         </button>
@@ -1209,15 +1230,13 @@
     </div>
   </header>
 
-  <!-- CIRCLE SYSTEM (NAV DOTS WITH HOVER TITLE POPUP) -->
   <nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
 
-  <!-- MODAL -->
+  <!-- PROJECT MODAL -->
   <div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true"
-       aria-labelledby="modalTitle" aria-describedby="modalDesc"
-       onclick="closeModalOnBg(event)">
+       aria-labelledby="modalTitle" aria-describedby="modalDesc">
     <div class="modal-card" role="document">
-      <button class="modal-close" onclick="closeProjectModal()" aria-label="Close project details">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close project details">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
       <div class="section-tag">PROJECT SHOWCASE</div>
@@ -1286,7 +1305,7 @@
               src="profile.png"
               alt="Portrait of Md Al Shahreya Shifat"
               class="avatar-img"
-              loading="lazy"
+              fetchpriority="high"
               decoding="async"
               onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
             >
@@ -1440,7 +1459,7 @@
       </div>
     </section>
 
-    <!-- SLIDE 4: PROJECTS -->
+    <!-- SLIDE 4: PROJECTS (Rendered dynamically from PROJECTS array below) -->
     <section class="slide" id="projects" data-index="3" data-label="Featured Work">
       <div class="slide-inner">
         <div>
@@ -1451,63 +1470,11 @@
           <h2 class="section-title morph-elem">Featured Work</h2>
         </div>
 
-        <div class="project-grid dynamic-chunkable" data-per-page="2" data-grid-class="project-grid">
-          <div class="proj-card">
-            <div>
-              <span class="badge accent">Feature Phones &amp; Cloud</span>
-              <h3 class="card-title" style="margin-top: 10px;">KaiOS Feature Phone Ecosystem</h3>
-              <p class="proj-desc">Custom lightweight feature phone apps designed for KaiOS and touch devices. Includes cloud phone integration, offline caching, and native key navigation.</p>
-            </div>
-            <button class="proj-btn"
-              onclick="openProjectModal('KaiOS','Custom lightweight feature phone apps designed for KaiOS and touch devices. Includes cloud phone integration, offline caching, and native key navigation.',['KaiOS','JavaScript','Cloud Phone','HTML5'],'https://github.com/shifat100','https://shifat100.github.io/kaios/')">
-              <span>VIEW PROJECT</span>
-              <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
-
-          <div class="proj-card">
-            <div>
-              <span class="badge">Linux &amp; Penguins' eggs</span>
-              <h3 class="card-title" style="margin-top: 10px;">Penguin OS Remaster</h3>
-              <p class="proj-desc">Customized Debian/Ubuntu remastered with Penguins' eggs CLI, bundled dev utilities, Kali security tooling, and ultra-lean resource consumption.</p>
-            </div>
-            <button class="proj-btn"
-              onclick="openProjectModal('Penguin OS Remaster','Tailored Linux ISO built using Penguins eggs, featuring automated developer packages, Kali security tools, and a lightweight XFCE environment.',['Penguins eggs','Debian','Bash','Kali Tools'],'https://github.com/shifat100')">
-              <span>VIEW PROJECT</span>
-              <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
-
-          <div class="proj-card">
-            <div>
-              <span class="badge">Desktop &amp; CLI</span>
-              <h3 class="card-title" style="margin-top: 10px;">Electron &amp; Termux Utilities</h3>
-              <p class="proj-desc">Cross-platform desktop utilities built with Electron.js, paired with Termux automation workflows for seamless mobile and desktop harmony.</p>
-            </div>
-            <button class="proj-btn"
-              onclick="openProjectModal('Electron & Termux Tools','Cross-platform productivity tools with Electron.js frontends and Termux headless background scripts.',['Electron.js','Termux','Node.js','TouchRec'],'https://github.com/shifat100')">
-              <span>VIEW PROJECT</span>
-              <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
-
-          <div class="proj-card">
-            <div>
-              <span class="badge accent">PHP + MySQL</span>
-              <h3 class="card-title" style="margin-top: 10px;">PHP CRUD Dashboard</h3>
-              <p class="proj-desc">Full-stack PHP + MySQL admin panel with secure session authentication, prepared-statement CRUD operations, and a Tailwind dashboard interface.</p>
-            </div>
-            <button class="proj-btn"
-              onclick="openProjectModal('PHP CRUD Dashboard','Full-stack PHP + MySQL admin panel: session-based login, prepared-statement CRUD, pagination, and a Tailwind-styled dashboard. Deployed on shared hosting with phpMyAdmin schema.',['PHP','MySQL','Sessions','Tailwind','CRUD'],'https://github.com/shifat100')">
-              <span>VIEW PROJECT</span>
-              <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
-        </div>
+        <div id="projectGrid" class="project-grid dynamic-chunkable" data-per-page="2" data-grid-class="project-grid"></div>
       </div>
     </section>
 
-    <!-- SLIDE 5: CONTACT -->
+    <!-- SLIDE 5: CONTACT & CV -->
     <section class="slide" id="contact" data-index="4" data-label="Contact">
       <div class="slide-inner">
         <div>
@@ -1578,19 +1545,127 @@
 
   <script>
     // =========================================================
-    // 1. THEME SYSTEM
+    // তোমার নতুন প্রজেক্ট এখানে যোগ করো (Add your projects here!)
+    // শুধু নিচের ফরম্যাটে একটি নতুন { ... } ব্লক যোগ করলেই
+    // ডেস্কটপ গ্রিড, মোবাইল ক্যারোসেল ও মোডাল অটো তৈরি হবে।
+    // =========================================================
+    const PROJECTS = [
+      {
+        badge: 'Feature Phones & Cloud',
+        accent: true,
+        title: 'KaiOS Feature Phone Ecosystem',
+        desc: 'Custom lightweight feature phone apps designed for KaiOS and touch devices. Includes cloud phone integration, offline caching, and native key navigation.',
+        modalDesc: 'Custom lightweight feature phone apps designed for KaiOS and touch devices. Includes cloud phone integration, offline caching, and native key navigation.',
+        tags: ['KaiOS', 'JavaScript', 'Cloud Phone', 'HTML5'],
+        github: 'https://github.com/shifat100',
+        live: 'https://shifat100.github.io/kaios/'
+      },
+      {
+        badge: "Linux & Penguins' eggs",
+        accent: false,
+        title: 'Penguin OS Remaster',
+        desc: "Customized Debian/Ubuntu remastered with Penguins' eggs CLI, bundled dev utilities, Kali security tooling, and ultra-lean resource consumption.",
+        modalDesc: "Tailored Linux ISO built using Penguins' eggs, featuring automated developer packages, Kali security tools, and a lightweight XFCE environment.",
+        tags: ['Penguins eggs', 'Debian', 'Bash', 'Kali Tools'],
+        github: 'https://github.com/shifat100',
+        live: ''
+      },
+      {
+        badge: 'Desktop & CLI',
+        accent: false,
+        title: 'Electron & Termux Utilities',
+        desc: 'Cross-platform desktop utilities built with Electron.js, paired with Termux automation workflows for seamless mobile and desktop harmony.',
+        modalDesc: 'Cross-platform productivity tools with Electron.js frontends and Termux headless background scripts.',
+        tags: ['Electron.js', 'Termux', 'Node.js', 'TouchRec'],
+        github: 'https://github.com/shifat100',
+        live: ''
+      },
+      {
+        badge: 'PHP + MySQL',
+        accent: true,
+        title: 'PHP CRUD Dashboard',
+        desc: 'Full-stack PHP + MySQL admin panel with secure session authentication, prepared-statement CRUD operations, and a Tailwind dashboard interface.',
+        modalDesc: 'Full-stack PHP + MySQL admin panel: session-based login, prepared-statement CRUD, pagination, and a Tailwind-styled dashboard. Deployed on shared hosting with phpMyAdmin schema.',
+        tags: ['PHP', 'MySQL', 'Sessions', 'Tailwind', 'CRUD'],
+        github: 'https://github.com/shifat100',
+        live: ''
+      }
+      /*
+      // উদাহরণ — কমেন্ট সরিয়ে এডিট করলেই নতুন কার্ড যোগ হবে:
+      ,
+      {
+        badge: 'Web App',
+        accent: true,
+        title: 'My New Project',
+        desc: 'Short summary shown on the project card.',
+        modalDesc: 'Longer details shown inside the project showcase popup.',
+        tags: ['HTML', 'CSS', 'JavaScript'],
+        github: 'https://github.com/shifat100/your-repo',
+        live: 'https://shifat100.github.io/your-repo/'
+      }
+      */
+    ];
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const isDesktop = () => window.innerWidth > 1024;
+
+    // =========================================================
+    // 1. RENDER PROJECTS FROM ARRAY
+    // =========================================================
+    (function renderProjects() {
+      const grid = document.getElementById('projectGrid');
+      if (!grid) return;
+
+      PROJECTS.forEach((project) => {
+        const card = document.createElement('div');
+        card.className = 'proj-card';
+
+        const top = document.createElement('div');
+
+        const badge = document.createElement('span');
+        badge.className = project.accent ? 'badge accent' : 'badge';
+        badge.textContent = project.badge;
+
+        const title = document.createElement('h3');
+        title.className = 'card-title';
+        title.style.marginTop = '10px';
+        title.textContent = project.title;
+
+        const desc = document.createElement('p');
+        desc.className = 'proj-desc';
+        desc.textContent = project.desc;
+
+        top.appendChild(badge);
+        top.appendChild(title);
+        top.appendChild(desc);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'proj-btn';
+        btn.innerHTML = '<span>VIEW PROJECT</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+        btn.addEventListener('click', () => openProjectModal(project, btn));
+
+        card.appendChild(top);
+        card.appendChild(btn);
+        grid.appendChild(card);
+      });
+    })();
+
+    // =========================================================
+    // 2. THEME SYSTEM
     // =========================================================
     (function initTheme() {
       const html = document.documentElement;
       const toggle = document.getElementById('themeToggle');
       const metaTheme = document.querySelector('meta[name="theme-color"]');
-      applyTheme(localStorage.getItem('theme') ||
-        (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
 
       function applyTheme(t) {
         html.setAttribute('data-theme', t);
         if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f8fafc' : '#0a0f1a');
       }
+
+      applyTheme(localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
 
       toggle?.addEventListener('click', () => {
         const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -1600,7 +1675,7 @@
     })();
 
     // =========================================================
-    // 2. PODTS CUSTOM CURSOR (DOT + TRAILING RING + HOVER)
+    // 3. PODTS CUSTOM CURSOR (IDLE-PAUSED rAF LOOP)
     // =========================================================
     (function initPodtsCursor() {
       if (!matchMedia('(pointer: fine)').matches) return;
@@ -1613,15 +1688,9 @@
       let mouseX = innerWidth / 2, mouseY = innerHeight / 2;
       let ringX = mouseX, ringY = mouseY;
       let glowX = mouseX, glowY = mouseY;
+      let rafId = null;
 
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        document.body.classList.remove('cursor-out');
-        cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-      });
-
-      (function render() {
+      function tick() {
         ringX += (mouseX - ringX) * 0.22;
         ringY += (mouseY - ringY) * 0.22;
         ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
@@ -1632,8 +1701,23 @@
           glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
         }
 
-        requestAnimationFrame(render);
-      })();
+        const ringDone = Math.abs(mouseX - ringX) < 0.15 && Math.abs(mouseY - ringY) < 0.15;
+        const glowDone = !glow || (Math.abs(mouseX - glowX) < 0.3 && Math.abs(mouseY - glowY) < 0.3);
+
+        if (ringDone && glowDone) {
+          rafId = null;
+        } else {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        document.body.classList.remove('cursor-out');
+        cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+        if (rafId === null) rafId = requestAnimationFrame(tick);
+      }, { passive: true });
 
       window.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
       window.addEventListener('mouseup', () => document.body.classList.remove('cursor-click'));
@@ -1650,9 +1734,8 @@
     })();
 
     // =========================================================
-    // 3. CORE DOM SELECTIONS & STATE
+    // 4. CORE DOM SELECTIONS & STATE
     // =========================================================
-    const isDesktop = () => window.innerWidth > 1024;
     const slides = document.querySelectorAll('.slide');
     const total = slides.length;
     const slideNum = document.getElementById('slideNum');
@@ -1664,10 +1747,11 @@
 
     let current = 0;
     let isAnimating = false;
+    let preferredDesktopMode = localStorage.getItem('portfolio_desktop_view') || 'slide';
     let currentLayoutMode = 'slide';
 
     // =========================================================
-    // 4. CIRCLE SYSTEM
+    // 5. NAV DOTS
     // =========================================================
     slides.forEach((s, i) => {
       const b = document.createElement('button');
@@ -1675,7 +1759,6 @@
       b.className = 'dot' + (i === 0 ? ' active' : '');
       b.setAttribute('data-label', s.dataset.label || `Slide ${i + 1}`);
       b.setAttribute('aria-label', `Navigate to ${s.dataset.label || `Slide ${i + 1}`}`);
-      
       b.addEventListener('click', () => {
         if (isDesktop() && currentLayoutMode === 'solid') {
           s.scrollIntoView({ behavior: 'smooth' });
@@ -1688,11 +1771,11 @@
     const dots = navDots.querySelectorAll('.dot');
 
     // =========================================================
-    // 5. PROGRESS & CHROME UPDATERS
+    // 6. PROGRESS & CHROME UPDATERS
     // =========================================================
     function updateSlideChrome(index) {
       if (slideNum) {
-        slideNum.innerText = `0${index + 1} / 0${total}`;
+        slideNum.textContent = `${pad2(index + 1)} / ${pad2(total)}`;
         slideNum.classList.remove('flip');
         void slideNum.offsetWidth;
         slideNum.classList.add('flip');
@@ -1707,9 +1790,7 @@
       if (!isDesktop() || currentLayoutMode !== 'solid') return;
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
       const progress = totalScroll > 0 ? (window.scrollY / totalScroll) * 100 : 0;
-      if (progressLine) {
-        progressLine.style.width = `${progress}%`;
-      }
+      if (progressLine) progressLine.style.width = `${progress}%`;
 
       let activeSectionIndex = 0;
       slides.forEach((s, i) => {
@@ -1723,23 +1804,30 @@
       desktopLinks.forEach((l, i) => l.classList.toggle('active', i === activeSectionIndex));
     }
 
-    window.addEventListener('scroll', updateScrollProgress);
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
     // =========================================================
-    // 6. LAYOUT MODE CONTROLLER (SLIDE vs SOLID)
+    // 7. LAYOUT MODE CONTROLLER (WITHOUT OVERWRITING DESKTOP PREF)
     // =========================================================
-    function setDesktopLayoutMode(mode) {
+    function setDesktopLayoutMode(mode, savePreference = true) {
       currentLayoutMode = mode;
-      localStorage.setItem('portfolio_desktop_view', mode);
+      if (savePreference) {
+        preferredDesktopMode = mode;
+        localStorage.setItem('portfolio_desktop_view', mode);
+      }
+
+      if (window.gsap) gsap.killTweensOf(slides);
+      isAnimating = false;
 
       if (mode === 'solid') {
         document.body.classList.remove('view-slide');
         document.body.classList.add('view-solid');
         btnSolidView?.classList.add('active');
         btnSlideView?.classList.remove('active');
-        slides.forEach(s => {
+        slides.forEach((s) => {
           s.style.visibility = 'visible';
           s.style.opacity = '1';
+          s.style.transform = '';
         });
         updateScrollProgress();
       } else {
@@ -1748,6 +1836,7 @@
         btnSlideView?.classList.add('active');
         btnSolidView?.classList.remove('active');
         slides.forEach((s, idx) => {
+          s.style.transform = '';
           if (idx === current) {
             s.classList.add('active');
             s.style.visibility = 'visible';
@@ -1762,13 +1851,13 @@
       }
     }
 
-    btnSlideView?.addEventListener('click', () => setDesktopLayoutMode('slide'));
-    btnSolidView?.addEventListener('click', () => setDesktopLayoutMode('solid'));
+    btnSlideView?.addEventListener('click', () => setDesktopLayoutMode('slide', true));
+    btnSolidView?.addEventListener('click', () => setDesktopLayoutMode('solid', true));
 
     // =========================================================
-    // 7. SLIDE TRANSITIONS (GSAP)
+    // 8. SLIDE TRANSITIONS (GSAP + SAFE RESET)
     // =========================================================
-    function goToSlide(nextIndex, direction = 1) {
+    function goToSlide(nextIndex) {
       if (isAnimating || nextIndex === current || nextIndex < 0 || nextIndex >= total) return;
       if (isDesktop() && currentLayoutMode === 'solid') {
         slides[nextIndex].scrollIntoView({ behavior: 'smooth' });
@@ -1778,27 +1867,37 @@
       isAnimating = true;
       const currentSlide = slides[current];
       const nextSlide = slides[nextIndex];
+      nextSlide.scrollTop = 0;
 
       updateSlideChrome(nextIndex);
 
       if (window.gsap) {
+        gsap.killTweensOf([currentSlide, nextSlide]);
         gsap.to(currentSlide, {
           opacity: 0,
           scale: 0.96,
-          duration: 0.28,
+          duration: 0.26,
           ease: 'power2.in',
           onComplete: () => {
             currentSlide.classList.remove('active');
             currentSlide.style.visibility = 'hidden';
+            currentSlide.style.transform = '';
             nextSlide.style.visibility = 'visible';
             nextSlide.classList.add('active');
 
-            gsap.fromTo(nextSlide, 
-              { opacity: 0, scale: 1.04 },
-              { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out', onComplete: () => {
-                current = nextIndex;
-                isAnimating = false;
-              }}
+            gsap.fromTo(nextSlide,
+              { opacity: 0, scale: 1.03 },
+              {
+                opacity: 1,
+                scale: 1,
+                duration: 0.34,
+                ease: 'power3.out',
+                onComplete: () => {
+                  nextSlide.style.transform = '';
+                  current = nextIndex;
+                  isAnimating = false;
+                }
+              }
             );
           }
         });
@@ -1806,7 +1905,6 @@
         currentSlide.classList.remove('active');
         currentSlide.style.visibility = 'hidden';
         currentSlide.style.opacity = '0';
-
         nextSlide.style.visibility = 'visible';
         nextSlide.style.opacity = '1';
         nextSlide.classList.add('active');
@@ -1817,26 +1915,41 @@
 
     function jumpToSlide(index) {
       if (index === current) return;
-      goToSlide(index, index > current ? 1 : -1);
+      goToSlide(index);
     }
 
     // =========================================================
-    // 8. MOUSE WHEEL & KEYBOARD NAVIGATION
+    // 9. WHEEL (INNER-SCROLL AWARE + TRACKPAD SAFE) & KEYBOARD
     // =========================================================
     let wheelCooldown = false;
+    let wheelTimer = null;
+
     window.addEventListener('wheel', (e) => {
       if (isModalOpen()) return;
       if (isDesktop() && currentLayoutMode === 'solid') return;
 
-      e.preventDefault();
-      if (wheelCooldown || isAnimating) return;
+      const activeSlide = slides[current];
+      const canScroll = activeSlide.scrollHeight > activeSlide.clientHeight + 2;
 
-      if (Math.abs(e.deltaY) > 20) {
-        wheelCooldown = true;
-        if (e.deltaY > 0) goToSlide(current + 1, 1);
-        else goToSlide(current - 1, -1);
-        setTimeout(() => { wheelCooldown = false; }, 550);
+      if (canScroll) {
+        const atTop = activeSlide.scrollTop <= 1;
+        const atBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
+        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) {
+          return; // Let the slide scroll naturally
+        }
       }
+
+      e.preventDefault();
+      if (Math.abs(e.deltaY) < 18) return;
+
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => { wheelCooldown = false; }, 160);
+
+      if (wheelCooldown || isAnimating) return;
+      wheelCooldown = true;
+
+      if (e.deltaY > 0) goToSlide(current + 1);
+      else goToSlide(current - 1);
     }, { passive: false });
 
     window.addEventListener('keydown', (e) => {
@@ -1846,36 +1959,38 @@
       }
 
       const inSlideMode = (!isDesktop() || currentLayoutMode === 'slide');
+      if (!inSlideMode) return;
 
-      if (inSlideMode) {
-        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-          e.preventDefault();
-          goToSlide(current + 1, 1);
-        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-          e.preventDefault();
-          goToSlide(current - 1, -1);
-        } else if (e.key === 'ArrowRight') {
-          swapActiveDynamicSlider(1);
-        } else if (e.key === 'ArrowLeft') {
-          swapActiveDynamicSlider(-1);
-        }
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        goToSlide(current + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(current - 1);
+      } else if (e.key === 'ArrowRight') {
+        swapActiveDynamicSlider(1);
+      } else if (e.key === 'ArrowLeft') {
+        swapActiveDynamicSlider(-1);
       }
     });
 
     // =========================================================
-    // 9. TOUCH GESTURES (WITH SELECTION SAFETY)
+    // 10. TOUCH GESTURES (INNER-SCROLL & TEXT-SELECTION SAFE)
     // =========================================================
-    let touchStartX = 0, touchStartY = 0, touchCurrentX = 0, touchCurrentY = 0, isTouching = false;
+    let touchStartX = 0, touchStartY = 0, touchCurrentX = 0, touchCurrentY = 0;
+    let isTouching = false, touchStartedAtTop = true, touchStartedAtBottom = true;
 
     window.addEventListener('touchstart', (e) => {
       if (isModalOpen() || isAnimating) return;
       if (isDesktop() && currentLayoutMode === 'solid') return;
       if (e.touches.length !== 1) return;
 
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      touchCurrentX = touchStartX;
-      touchCurrentY = touchStartY;
+      const activeSlide = slides[current];
+      touchStartedAtTop = activeSlide.scrollTop <= 2;
+      touchStartedAtBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
+
+      touchStartX = touchCurrentX = e.touches[0].clientX;
+      touchStartY = touchCurrentY = e.touches[0].clientY;
       isTouching = true;
     }, { passive: true });
 
@@ -1890,49 +2005,50 @@
       isTouching = false;
 
       const activeSelection = window.getSelection ? window.getSelection().toString() : '';
-      if (activeSelection && activeSelection.trim().length > 0) {
-        return;
-      }
+      if (activeSelection && activeSelection.trim().length > 0) return;
 
       const diffX = touchStartX - touchCurrentX;
       const diffY = touchStartY - touchCurrentY;
       const absX = Math.abs(diffX);
       const absY = Math.abs(diffY);
-      const SWIPE_THRESHOLD = 32;
+      const SWIPE_THRESHOLD = 42;
 
       if (absX < SWIPE_THRESHOLD && absY < SWIPE_THRESHOLD) return;
 
-      if (absX > absY) {
+      if (absX > absY * 1.15) {
         if (diffX > 0) swapActiveDynamicSlider(1);
         else swapActiveDynamicSlider(-1);
-      } else {
-        if (diffY > 0) goToSlide(current + 1, 1);
-        else goToSlide(current - 1, -1);
+      } else if (absY > absX) {
+        if (diffY > 0 && touchStartedAtBottom) goToSlide(current + 1);
+        else if (diffY < 0 && touchStartedAtTop) goToSlide(current - 1);
       }
     }, { passive: true });
 
     // =========================================================
-    // 10. DYNAMIC CHUNKER & CAROUSEL BUTTONS CONTROLLER
+    // 11. DYNAMIC MOBILE CAROUSEL (ONLY REBUILDS ON BREAKPOINT CHANGE)
     // =========================================================
     const dynamicGroups = document.querySelectorAll('.dynamic-chunkable');
     const storedOriginals = new Map();
-    dynamicGroups.forEach(el => storedOriginals.set(el, Array.from(el.children)));
+    dynamicGroups.forEach((el) => storedOriginals.set(el, Array.from(el.children)));
+    let lastIsMobile = null;
 
-    function setupDynamicSliders() {
-      const isMobile = window.innerWidth <= 1024;
+    function setupDynamicSliders(force = false) {
+      const isMobile = !isDesktop();
+      if (!force && isMobile === lastIsMobile) return;
+      lastIsMobile = isMobile;
 
       if (!isMobile) {
-        dynamicGroups.forEach(container => {
+        dynamicGroups.forEach((container) => {
           const originalCards = storedOriginals.get(container);
           container.innerHTML = '';
           container.className = `${container.dataset.gridClass} dynamic-chunkable`;
-          originalCards.forEach(c => container.appendChild(c));
+          originalCards.forEach((c) => container.appendChild(c));
           container.removeAttribute('data-active-slider');
         });
         return;
       }
 
-      dynamicGroups.forEach(container => {
+      dynamicGroups.forEach((container) => {
         const originalCards = storedOriginals.get(container);
         const perPage = parseInt(container.dataset.perPage || '2', 10);
 
@@ -1942,26 +2058,22 @@
 
         const totalPages = Math.ceil(originalCards.length / perPage);
 
-        // Header containing Carousel Prev/Next & Indicators
         const header = document.createElement('div');
         header.className = 'dyn-tab-header';
 
         const controls = document.createElement('div');
         controls.className = 'dyn-carousel-controls';
 
-        // Prev Button
         const prevBtn = document.createElement('button');
         prevBtn.type = 'button';
         prevBtn.className = 'dyn-nav-btn dyn-prev';
         prevBtn.setAttribute('aria-label', 'Previous items');
         prevBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>';
-        prevBtn.onclick = () => {
+        prevBtn.addEventListener('click', () => {
           const track = container.querySelector('.dyn-track');
-          const page = parseInt(track.dataset.page || '0', 10);
-          setDynSlidePage(container, page - 1);
-        };
+          setDynSlidePage(container, parseInt(track.dataset.page || '0', 10) - 1);
+        });
 
-        // Dots container
         const dotsBox = document.createElement('div');
         dotsBox.className = 'dyn-carousel-dots';
 
@@ -1970,35 +2082,31 @@
           dot.type = 'button';
           dot.className = `dyn-carousel-dot ${i === 0 ? 'active' : ''}`;
           dot.setAttribute('aria-label', `Go to page ${i + 1}`);
-          dot.onclick = () => setDynSlidePage(container, i);
+          dot.addEventListener('click', () => setDynSlidePage(container, i));
           dotsBox.appendChild(dot);
         }
 
-        // Next Button
         const nextBtn = document.createElement('button');
         nextBtn.type = 'button';
         nextBtn.className = 'dyn-nav-btn dyn-next';
         nextBtn.setAttribute('aria-label', 'Next items');
         nextBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>';
-        nextBtn.onclick = () => {
+        nextBtn.addEventListener('click', () => {
           const track = container.querySelector('.dyn-track');
-          const page = parseInt(track.dataset.page || '0', 10);
-          setDynSlidePage(container, page + 1);
-        };
+          setDynSlidePage(container, parseInt(track.dataset.page || '0', 10) + 1);
+        });
 
         controls.appendChild(prevBtn);
         controls.appendChild(dotsBox);
         controls.appendChild(nextBtn);
 
-        // Counter text indicator (e.g., "1 / 2")
         const counter = document.createElement('div');
         counter.className = 'dyn-carousel-counter';
-        counter.innerText = `01 / 0${totalPages}`;
+        counter.textContent = `01 / ${pad2(totalPages)}`;
 
         header.appendChild(controls);
         header.appendChild(counter);
 
-        // Viewport and track
         const viewport = document.createElement('div');
         viewport.className = 'dyn-viewport';
 
@@ -2009,8 +2117,7 @@
         for (let i = 0; i < totalPages; i++) {
           const page = document.createElement('div');
           page.className = 'dyn-page';
-          const chunk = originalCards.slice(i * perPage, (i + 1) * perPage);
-          chunk.forEach(c => page.appendChild(c));
+          originalCards.slice(i * perPage, (i + 1) * perPage).forEach((c) => page.appendChild(c));
           track.appendChild(page);
         }
 
@@ -2030,22 +2137,20 @@
       const counter = container.querySelector('.dyn-carousel-counter');
       const totalPages = container.querySelectorAll('.dyn-page').length;
 
-      if (pageIndex < 0) pageIndex = 0;
-      if (pageIndex >= totalPages) pageIndex = totalPages - 1;
+      pageIndex = Math.max(0, Math.min(pageIndex, totalPages - 1));
 
-      track.dataset.page = pageIndex;
+      track.dataset.page = String(pageIndex);
       track.style.transform = `translateX(-${pageIndex * 100}%)`;
 
       dots.forEach((dot, idx) => dot.classList.toggle('active', idx === pageIndex));
-
       if (prevBtn) prevBtn.disabled = (pageIndex === 0);
       if (nextBtn) nextBtn.disabled = (pageIndex === totalPages - 1);
-      if (counter) counter.innerText = `0${pageIndex + 1} / 0${totalPages}`;
+      if (counter) counter.textContent = `${pad2(pageIndex + 1)} / ${pad2(totalPages)}`;
     }
 
     function swapActiveDynamicSlider(direction) {
       const activeSlide = slides[current];
-      const slider = activeSlide.querySelector('.dyn-slider-container[data-active-slider="true"]');
+      const slider = activeSlide?.querySelector('.dyn-slider-container[data-active-slider="true"]');
       if (!slider) return false;
 
       const track = slider.querySelector('.dyn-track');
@@ -2061,59 +2166,66 @@
     }
 
     // =========================================================
-    // 11. INITIALIZATION ON LOAD & RESIZE
+    // 12. INITIALIZATION & RESIZE (DEBOUNCED)
     // =========================================================
     if (isDesktop()) {
-      const savedMode = localStorage.getItem('portfolio_desktop_view') || 'slide';
-      setDesktopLayoutMode(savedMode);
+      setDesktopLayoutMode(preferredDesktopMode, false);
     } else {
-      setDesktopLayoutMode('slide');
+      setDesktopLayoutMode('slide', false);
     }
+    setupDynamicSliders(true);
 
+    let resizeTimer = null;
     window.addEventListener('resize', () => {
-      setupDynamicSliders();
-      if (!isDesktop()) {
-        setDesktopLayoutMode('slide');
-      } else {
-        setDesktopLayoutMode(currentLayoutMode);
-      }
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        setupDynamicSliders(false);
+        if (!isDesktop()) {
+          if (currentLayoutMode !== 'slide') setDesktopLayoutMode('slide', false);
+        } else {
+          if (currentLayoutMode !== preferredDesktopMode) setDesktopLayoutMode(preferredDesktopMode, false);
+          updateScrollProgress();
+        }
+      }, 150);
     });
 
-    document.addEventListener('DOMContentLoaded', setupDynamicSliders);
-    window.addEventListener('load', setupDynamicSliders);
-
     // =========================================================
-    // 12. MODAL DIALOG
+    // 13. ACCESSIBLE MODAL DIALOG
     // =========================================================
     const projectModal = document.getElementById('projectModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
     const modalTitle = document.getElementById('modalTitle');
     const modalDesc = document.getElementById('modalDesc');
     const modalChips = document.getElementById('modalChips');
     const modalGithubLink = document.getElementById('modalGithubLink');
     const modalLiveLink = document.getElementById('modalLiveLink');
     const isModalOpen = () => projectModal?.style.display === 'flex';
+    let lastFocusedEl = null;
 
-    function openProjectModal(title, description, tags, githubUrl, liveUrl) {
-      modalTitle.innerText = title;
-      modalDesc.innerText = description;
-      modalGithubLink.href = githubUrl || 'https://github.com/shifat100';
+    function openProjectModal(project, triggerEl) {
+      lastFocusedEl = triggerEl || document.activeElement;
+      modalTitle.textContent = project.title;
+      modalDesc.textContent = project.modalDesc || project.desc;
+      modalGithubLink.href = project.github || 'https://github.com/shifat100';
 
-      if (liveUrl) {
-        modalLiveLink.href = liveUrl;
+      if (project.live) {
+        modalLiveLink.href = project.live;
         modalLiveLink.style.display = 'inline-flex';
       } else {
         modalLiveLink.style.display = 'none';
       }
 
       modalChips.innerHTML = '';
-      (tags || []).forEach(t => {
+      (project.tags || []).forEach((t) => {
         const el = document.createElement('span');
         el.className = 'chip';
-        el.innerText = t;
+        el.textContent = t;
         modalChips.appendChild(el);
       });
 
       projectModal.style.display = 'flex';
+      modalCloseBtn?.focus();
+
       if (window.gsap) {
         gsap.fromTo('.modal-card', { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25 });
       }
@@ -2121,16 +2233,24 @@
 
     function closeProjectModal() {
       if (!isModalOpen()) return;
-      if (window.gsap) {
-        gsap.to('.modal-card', { scale: 0.94, opacity: 0, duration: 0.18, onComplete: () => {
-          projectModal.style.display = 'none';
-        }});
-      } else {
+      const finishClose = () => {
         projectModal.style.display = 'none';
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      };
+
+      if (window.gsap) {
+        gsap.to('.modal-card', { scale: 0.94, opacity: 0, duration: 0.18, onComplete: finishClose });
+      } else {
+        finishClose();
       }
     }
 
-    function closeModalOnBg(e) { if (e.target === projectModal) closeProjectModal(); }
+    modalCloseBtn?.addEventListener('click', closeProjectModal);
+    projectModal?.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
   </script>
 </body>
 </html>
