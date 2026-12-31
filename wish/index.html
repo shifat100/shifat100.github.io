@@ -262,7 +262,7 @@
     }
 
     /* Theme Tokens */
-    #letterStage[data-theme="moon"] {
+    #letterStage[data-theme=""] {
       --env-liner: repeating-radial-gradient(circle at 50% 50%, rgba(255, 228, 150, 0.2) 0 1px, transparent 1px 14px), linear-gradient(180deg, #0d1633, #1b2854);
       --env-front-1: #f5ebd4; --env-front-2: #dac39d;
       --env-bottom-1: #fcf4e3; --env-bottom-2: #ead7b4;
@@ -2355,7 +2355,7 @@
   function drawSkyTopPrompt(alpha, nowSec) {
     if (alpha <= 0.02) return;
     const compact = W < 540;
-    const text = compact ? 'Tap Sun, Moon or Mars' : 'Tap the Sun, Moon or Mars to open your wish';
+    const text = compact ? 'Long Tap Sun, Moon or Mars' : 'Long Tap the Sun, Moon or Mars to open your wish';
     const fontSize = compact ? 12.5 : 14;
     const pulse = 0.5 + 0.5 * Math.sin(nowSec * 2.2);
 
