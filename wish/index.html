@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,7 +65,7 @@
       touch-action: manipulation;
     }
 
-    /* ---------------- Minimal 1-Tap Start Gate (No Extra Text or Emojis) ---------------- */
+    /* ---------------- Minimal 1-Tap Start Gate ---------------- */
     #startGate {
       position: fixed;
       inset: 0;
@@ -386,7 +385,7 @@
       50% { transform: translateY(-7px); }
     }
 
-    /* Note: NO filter on .envelope-wrap so transform-style: preserve-3d stays intact */
+    /* No filter on .envelope-wrap so preserve-3d Z-sorting stays intact */
     .envelope-wrap {
       position: relative;
       width: min(88vw, 396px);
@@ -395,11 +394,11 @@
       cursor: pointer;
     }
 
-    /* Back wall at Z = 0 */
+    /* Back wall at Z = 0px */
     .env-back {
       position: absolute;
       inset: 0;
-      border-radius: 6px 6px 12px 12px;
+      border-radius: 4px 4px 12px 12px;
       background: var(--env-liner);
       box-shadow:
         0 32px 62px rgba(0, 0, 0, 0.74),
@@ -408,7 +407,6 @@
         inset 0 0 0 1.5px rgba(255, 226, 160, 0.35);
       transform: translateZ(0px);
       overflow: hidden;
-      z-index: 1;
       transition: box-shadow 0.45s ease;
     }
     .envelope-wrap:hover:not(.opened) .env-back {
@@ -426,26 +424,25 @@
       pointer-events: none;
     }
 
-    /* Paper inside pocket (z=3px): sits in front of opened flap (z=1px) and behind front pocket (z=5px) */
+    /* Inner paper at Z = 4px: ALWAYS in front of back/opened flap (Z <= 0) and behind pocket (Z = 10px) */
     .env-inner-paper {
       position: absolute;
-      left: 7%; right: 7%; top: 9%; height: 85%;
+      left: 7%; right: 7%; top: 10%; height: 84%;
       background:
         radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.18), transparent 55%),
         linear-gradient(180deg, var(--card-bg-1) 0%, var(--card-bg-2) 100%);
       border-radius: 10px;
-      box-shadow: 0 -6px 26px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
       border: 1px solid var(--card-accent);
-      transform: translateZ(3px) translateY(0px);
-      transition: transform 0.72s var(--ease-out-expo) 0.26s, box-shadow 0.55s ease 0.26s;
+      transform: translateZ(4px) translateY(0px);
+      transition: transform 0.64s var(--ease-out-expo) 0.44s, box-shadow 0.5s ease 0.44s;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
       padding: 20px 18px 0;
-      gap: 6px;
+      gap: 7px;
       overflow: hidden;
-      z-index: 3;
     }
     .env-inner-paper::after {
       content: '';
@@ -466,7 +463,7 @@
     }
     .env-inner-preview {
       font-family: 'Dancing Script', cursive;
-      font-size: 1.32rem;
+      font-size: 1.36rem;
       color: var(--card-title);
       line-height: 1.15;
     }
@@ -475,8 +472,8 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      margin-top: 8px;
-      opacity: 0.32;
+      margin-top: 6px;
+      opacity: 0.34;
     }
     .env-inner-lines span {
       height: 2px;
@@ -485,24 +482,23 @@
     }
     .env-inner-lines span:last-child { width: 56%; margin: 0 auto; }
 
-    /* Paper rises straight out of the pocket cleanly in front of the open flap */
+    /* Rises straight out of the pocket cleanly in front of the opened flap */
     .envelope-wrap.opened .env-inner-paper {
-      transform: translateZ(3px) translateY(-76%) scale(1.03);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      transform: translateZ(4px) translateY(-70%);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
     }
     .env-inner-paper.handed-off {
       opacity: 0 !important;
       transition: none !important;
     }
 
-    /* Front Pocket sits at Z = 5px (always in front of the lower tucked part of the paper) */
+    /* Front Pocket at Z = 10px */
     .env-pocket {
       position: absolute;
       inset: 0;
-      border-radius: 6px 6px 12px 12px;
+      border-radius: 4px 4px 12px 12px;
       overflow: hidden;
-      transform: translateZ(5px);
-      z-index: 4;
+      transform: translateZ(10px);
       pointer-events: none;
     }
     .env-pocket-left {
@@ -534,20 +530,27 @@
       opacity: 0.55;
     }
 
-    /* Top Flap: hinges cleanly at top center; drops behind paper once past 90deg */
+    /* Top Flap: swings from +12px (front of pocket) to -2px & 184deg (tilted BACK behind paper!) */
     .env-flap {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 60%;
       transform-origin: top center;
       transform-style: preserve-3d;
-      transform: translateZ(7px) rotateX(0deg);
-      transition: transform 0.65s var(--ease-out-expo), z-index 0s linear 0s;
-      z-index: 6;
+      transform: translateZ(12px) rotateX(0deg);
     }
     .envelope-wrap.opened .env-flap {
-      transform: translateZ(1px) rotateX(176deg);
-      z-index: 1;
-      transition: transform 0.65s var(--ease-out-expo), z-index 0s linear 0.22s;
+      animation: flapOpen 0.48s var(--ease-out-expo) forwards;
+    }
+    @keyframes flapOpen {
+      0% {
+        transform: translateZ(12px) rotateX(0deg);
+      }
+      55% {
+        transform: translateZ(12px) rotateX(118deg);
+      }
+      100% {
+        transform: translateZ(-2px) rotateX(184deg);
+      }
     }
     .env-flap-front {
       position: absolute; inset: 0;
@@ -557,7 +560,6 @@
       -webkit-backface-visibility: hidden;
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.26));
     }
-    /* Inner lining: rotateY(180deg) keeps the wide hinge edge at y=0 and tip pointing UP when flipped! */
     .env-flap-back {
       position: absolute; inset: 0;
       background: var(--env-liner);
@@ -565,15 +567,14 @@
       transform: rotateY(180deg);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      box-shadow: inset 0 2px 0 rgba(255, 224, 150, 0.35);
     }
 
-    /* Sculpted SVG Wax Seal sitting on the flap tip at Z = 9px */
+    /* Sculpted SVG Wax Seal sitting on the flap tip at Z = 14px */
     .wax-seal {
       position: absolute;
       left: 50%; top: 53%;
       width: 68px; height: 68px;
-      transform: translate(-50%, -50%) translateZ(9px);
+      transform: translate(-50%, -50%) translateZ(14px);
       border-radius: 47% 53% 51% 49% / 50% 46% 54% 50%;
       background: radial-gradient(circle at 30% 26%, var(--seal-1), var(--seal-2) 56%, var(--seal-3) 100%);
       box-shadow:
@@ -584,8 +585,7 @@
       border: 1.5px solid rgba(255, 228, 160, 0.58);
       display: flex; align-items: center; justify-content: center;
       color: #fff4c8;
-      z-index: 8;
-      transition: opacity 0.26s ease, transform 0.34s var(--ease-spring);
+      transition: opacity 0.22s ease, transform 0.28s var(--ease-spring);
     }
     .wax-seal-inner {
       width: 48px;
@@ -611,20 +611,22 @@
       100% { transform: scale(1.92); opacity: 0; }
     }
     .envelope-wrap:hover:not(.opened) .wax-seal {
-      transform: translate(-50%, -50%) translateZ(9px) scale(1.09);
+      transform: translate(-50%, -50%) translateZ(14px) scale(1.09);
     }
     .envelope-wrap.opened .wax-seal {
       opacity: 0;
-      transform: translate(-50%, -50%) translateZ(9px) scale(1.42) rotate(14deg);
+      transform: translate(-50%, -50%) translateZ(14px) scale(1.42) rotate(14deg);
+      pointer-events: none;
     }
 
-    /* -------- Zoomed Keepsake Letter Sheet (FLIP-animated directly from env-inner-paper) -------- */
+    /* -------- Zoomed Keepsake Letter Sheet (Stationary Frame + Inner Scroll Container) -------- */
     .letter-sheet {
       position: fixed;
       width: min(94vw, 570px);
-      max-height: min(88dvh, 800px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
+      max-height: min(88dvh, 780px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       background:
         radial-gradient(circle at 12% 6%, rgba(255, 255, 255, 0.14), transparent 46%),
         radial-gradient(circle at 88% 92%, rgba(var(--glow-rgb), 0.1), transparent 50%),
@@ -632,26 +634,28 @@
         linear-gradient(180deg, var(--card-bg-1) 0%, var(--card-bg-2) 56%, var(--card-bg-3) 100%);
       color: var(--card-text);
       border-radius: 20px;
-      padding: 36px 32px 30px;
+      padding: 16px;
+      border: 1.5px solid var(--card-accent);
       box-shadow:
         0 40px 100px rgba(0, 0, 0, 0.84),
-        0 0 0 1px var(--card-accent),
-        inset 0 0 0 9px rgba(255, 255, 255, 0.06),
-        inset 0 0 0 10px var(--card-accent);
+        0 0 40px rgba(var(--glow-rgb), 0.14);
       text-align: center;
       opacity: 0;
       pointer-events: none;
       transform-origin: center center;
       z-index: 15;
-      scrollbar-width: thin;
-      scrollbar-color: var(--card-accent) transparent;
       will-change: transform, opacity;
     }
-    .letter-sheet::-webkit-scrollbar { width: 5px; }
-    .letter-sheet::-webkit-scrollbar-track { background: transparent; margin: 16px 0; }
-    .letter-sheet::-webkit-scrollbar-thumb {
-      background: var(--card-accent);
-      border-radius: 99px;
+    /* Crisp delicate inner gold frame (never overlaps scrolling text!) */
+    .letter-sheet::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border-radius: 13px;
+      border: 1px solid var(--card-accent);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 2;
     }
     .letter-sheet.visible {
       opacity: 1;
@@ -661,16 +665,40 @@
       transition: transform 0.82s var(--ease-out-expo), opacity 0.35s ease;
     }
 
+    /* Inner scroll container strictly inside the padded frame */
+    .letter-scroll {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 20px 22px 18px;
+      border-radius: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--card-accent) transparent;
+      z-index: 1;
+    }
+    .letter-scroll::-webkit-scrollbar { width: 5px; }
+    .letter-scroll::-webkit-scrollbar-track { background: transparent; margin: 8px 0; }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: var(--card-accent);
+      border-radius: 99px;
+    }
+
     .corner {
-      position: absolute; width: 32px; height: 32px;
-      pointer-events: none; opacity: 0.68;
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      opacity: 0.72;
+      z-index: 3;
     }
     .corner path { stroke: var(--card-accent); }
     .corner circle { fill: var(--card-accent); }
-    .corner-tl { top: 15px; left: 15px; }
-    .corner-tr { top: 15px; right: 15px; transform: scaleX(-1); }
-    .corner-bl { bottom: 15px; left: 15px; transform: scaleY(-1); }
-    .corner-br { bottom: 15px; right: 15px; transform: scale(-1, -1); }
+    .corner-tl { top: 14px; left: 14px; }
+    .corner-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .corner-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .corner-br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
 
     .letter-sheet .reveal {
       opacity: 0;
@@ -684,21 +712,22 @@
     .letter-sheet.content-ready .r4 { transition-delay: 0.52s; }
 
     .sheet-crest {
-      width: 68px; height: 68px; margin: 0 auto 14px;
+      width: 64px; height: 64px; margin: 0 auto 12px;
       border-radius: 50%;
       background: radial-gradient(circle at 34% 28%, var(--crest-1), var(--crest-2) 60%, var(--crest-3));
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 28px rgba(var(--glow-rgb), 0.28), inset 0 2px 5px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), 0 0 24px rgba(var(--glow-rgb), 0.25), inset 0 2px 5px rgba(255, 255, 255, 0.55);
       display: flex; align-items: center; justify-content: center;
+      color: var(--card-title);
     }
     .sheet-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.58rem, 4.6vw, 2.15rem);
+      font-size: clamp(1.52rem, 4.5vw, 2.08rem);
       font-weight: 700; color: var(--card-title); margin-bottom: 4px;
-      line-height: 1.2;
+      line-height: 1.22;
     }
     .sheet-divider {
       display: flex; align-items: center; justify-content: center; gap: 12px;
-      margin: 12px auto 20px; color: var(--card-accent);
+      margin: 12px auto 18px; color: var(--card-accent);
     }
     .sheet-divider::before, .sheet-divider::after {
       content: ''; height: 1px; width: 84px;
@@ -708,23 +737,23 @@
     .sheet-body {
       text-align: left;
       font-size: 1rem;
-      line-height: 1.82;
+      line-height: 1.8;
       color: var(--card-text);
-      margin-bottom: 20px;
-      padding: 0 4px;
+      margin-bottom: 18px;
+      padding: 0 2px;
     }
     .sheet-body p { margin-bottom: 14px; }
     .sheet-salutation {
       font-family: 'Dancing Script', cursive;
-      font-size: 1.82rem;
+      font-size: 1.8rem;
       color: var(--card-title);
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.22;
       margin-bottom: 12px !important;
     }
     .sheet-lead::first-letter {
       font-family: 'Playfair Display', serif;
-      font-size: 2.55rem;
+      font-size: 2.5rem;
       font-weight: 700;
       float: left;
       line-height: 0.86;
@@ -735,24 +764,24 @@
 
     .prayer-quote {
       position: relative;
-      margin: 18px 0;
-      padding: 16px 20px 16px 22px;
+      margin: 16px 0;
+      padding: 15px 18px 15px 20px;
       background: linear-gradient(135deg, var(--quote-bg-1), var(--quote-bg-2));
       border-left: 3.5px solid var(--card-accent);
       border-radius: 0 12px 12px 0;
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: 1rem;
-      line-height: 1.7;
+      font-size: 0.98rem;
+      line-height: 1.68;
       color: var(--card-title);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
     }
 
     .sheet-sign-wrap {
       text-align: right;
-      padding: 14px 8px 4px;
-      margin-top: 10px;
-      margin-bottom: 20px;
+      padding: 12px 6px 4px;
+      margin-top: 8px;
+      margin-bottom: 18px;
       border-top: 1px dashed rgba(var(--glow-rgb), 0.35);
     }
     .sheet-sign-label {
@@ -764,7 +793,7 @@
     .sheet-sign {
       font-family: 'Dancing Script', cursive;
       font-weight: 700;
-      font-size: 2.02rem;
+      font-size: 1.98rem;
       color: var(--card-title);
       line-height: 1.15;
     }
@@ -774,7 +803,8 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 6px;
+      padding-bottom: 4px;
     }
     .btn-primary, .btn-secondary {
       border-radius: 999px;
@@ -809,8 +839,15 @@
     .btn-primary:active, .btn-secondary:active { transform: scale(0.96); }
 
     @media (max-width: 480px) {
-      .letter-sheet { padding: 28px 18px 24px; border-radius: 18px; }
-      .sheet-body { font-size: 0.95rem; line-height: 1.74; }
+      .letter-sheet { padding: 12px; border-radius: 18px; }
+      .letter-sheet::before { inset: 8px; border-radius: 12px; }
+      .corner { width: 22px; height: 22px; }
+      .corner-tl { top: 12px; left: 12px; }
+      .corner-tr { top: 12px; right: 12px; }
+      .corner-bl { bottom: 12px; left: 12px; }
+      .corner-br { bottom: 12px; right: 12px; }
+      .letter-scroll { padding: 16px 14px 14px; }
+      .sheet-body { font-size: 0.94rem; line-height: 1.72; }
       .sheet-actions { flex-direction: column; }
       .sheet-actions button { width: 100%; }
       .start-card { padding: 30px 20px 26px; border-radius: 22px; }
@@ -836,7 +873,7 @@
 
   <canvas id="scene"></canvas>
 
-  <!-- Minimal Start Gate (SVG Vector Emblem, Zero Extra Text, Zero Emojis) -->
+  <!-- Minimal Start Gate -->
   <div id="startGate">
     <div class="start-card">
       <div class="start-emblem">
@@ -941,42 +978,44 @@
         <circle cx="12" cy="12" r="2.2"/>
       </svg>
 
-      <div class="reveal r1">
-        <div class="sheet-crest" id="cardCrest"></div>
-        <h2 class="sheet-title" id="cardTitle">Happy New Year 2027</h2>
-        <div class="sheet-divider">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
-          </svg>
+      <div id="letterScroll" class="letter-scroll">
+        <div class="reveal r1">
+          <div class="sheet-crest" id="cardCrest"></div>
+          <h2 class="sheet-title" id="cardTitle">Happy New Year 2027</h2>
+          <div class="sheet-divider">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+          </div>
         </div>
-      </div>
 
-      <div class="sheet-body">
-        <p class="sheet-salutation reveal r2" id="cardSalutation">My Dearest Friend,</p>
-        <p class="sheet-lead reveal r2" id="cardP1"></p>
-        <p class="reveal r3" id="cardP2"></p>
-        <div class="prayer-quote reveal r3" id="cardQuote"></div>
-        <p class="reveal r4" id="cardP3"></p>
-      </div>
+        <div class="sheet-body">
+          <p class="sheet-salutation reveal r2" id="cardSalutation">My Dearest Friend,</p>
+          <p class="sheet-lead reveal r2" id="cardP1"></p>
+          <p class="reveal r3" id="cardP2"></p>
+          <div class="prayer-quote reveal r3" id="cardQuote"></div>
+          <p class="reveal r4" id="cardP3"></p>
+        </div>
 
-      <div class="sheet-sign-wrap reveal r4">
-        <div class="sheet-sign-label" id="cardSignLabel"></div>
-        <div class="sheet-sign" id="cardSign"></div>
-      </div>
+        <div class="sheet-sign-wrap reveal r4">
+          <div class="sheet-sign-label" id="cardSignLabel"></div>
+          <div class="sheet-sign" id="cardSign"></div>
+        </div>
 
-      <div class="sheet-actions reveal r4">
-        <button id="closeSkyBtn" class="btn-secondary" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-          </svg>
-          <span>Back to Sky</span>
-        </button>
-        <button id="replayBtn" class="btn-primary" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
-          </svg>
-          <span>Replay</span>
-        </button>
+        <div class="sheet-actions reveal r4">
+          <button id="closeSkyBtn" class="btn-secondary" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span>Back to Sky</span>
+          </button>
+          <button id="replayBtn" class="btn-primary" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+            <span>Replay</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1068,6 +1107,7 @@
   const envInnerPaper = document.getElementById('envInnerPaper');
   const waxSeal = document.getElementById('waxSeal');
   const letterSheet = document.getElementById('letterSheet');
+  const letterScroll = document.getElementById('letterScroll');
   const closeSkyBtn = document.getElementById('closeSkyBtn');
   const replayBtn = document.getElementById('replayBtn');
 
@@ -1630,7 +1670,6 @@
   let hoveredBodyKey = null;
   const hoverScale = { sun: 1, moon: 1, mars: 1 };
 
-  // Subtle 3D Mouse/Pointer Depth Parallax in Night Sky
   let pointerTiltX = 0, pointerTiltY = 0;
   let smoothTiltX = 0, smoothTiltY = 0;
 
@@ -1703,6 +1742,7 @@
     envelopeTilt.style.transform = '';
     letterSheet.classList.remove('visible', 'zoom-anim', 'content-ready');
     letterSheet.style.transform = '';
+    letterScroll.scrollTop = 0;
     setState('DRONE_FLIGHT');
   }
 
@@ -1774,10 +1814,10 @@
     document.getElementById('cardP3').innerHTML = v.p3;
     document.getElementById('cardSignLabel').textContent = v.signLabel;
     document.getElementById('cardSign').textContent = v.sign;
-    letterSheet.scrollTo({ top: 0, behavior: 'auto' });
+    letterScroll.scrollTop = 0;
   }
 
-  // ---------------- True Continuity: Flap Opens Upward -> Paper Emerges -> Exact Paper Zooms Forward ----------------
+  // ---------------- True Continuity: Flap Opens Backward -> Paper Emerges -> Exact Paper Zooms Forward ----------------
   function openEnvelopeNow() {
     if (state !== 'LETTER_WAIT' || envOpened) return;
     initAudio();
@@ -1789,14 +1829,14 @@
     envelopeWrap.classList.add('opened');
     setState('LETTER_OPEN');
 
-    // Wait for flap to open upward and inner paper to slide cleanly out of the pocket (0.26s delay + 0.72s slide)
+    // Flap finishes opening at 440ms; inner paper finishes sliding out at 1080ms
     scheduleUI(() => {
       const fromRect = envInnerPaper.getBoundingClientRect();
 
-      // Prepare letterSheet at final resting position (hidden) to measure target rect
       letterSheet.classList.remove('zoom-anim', 'content-ready');
       letterSheet.style.transform = 'none';
       letterSheet.classList.add('visible');
+      letterScroll.scrollTop = 0;
       const toRect = letterSheet.getBoundingClientRect();
 
       const dx = (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2);
@@ -1804,18 +1844,16 @@
       const sx = clamp(fromRect.width / Math.max(1, toRect.width), 0.25, 1);
       const sy = clamp(fromRect.height / Math.max(1, toRect.height), 0.2, 1);
 
-      // Start letterSheet at the exact size & position of the emerged paper
       letterSheet.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
       letterSheet.getBoundingClientRect(); // force layout
 
-      // Handoff: hide inner paper at the exact frame letterSheet takes over and zooms to scale(1)
       envInnerPaper.classList.add('handed-off');
       envelopeContainer.classList.add('receding');
       letterSheet.classList.add('zoom-anim');
       letterSheet.style.transform = 'translate3d(0px, 0px, 0) scale(1, 1)';
       letterSheet.classList.add('content-ready');
       playChime();
-    }, 1020);
+    }, 1120);
   }
 
   envelopeWrap.addEventListener('click', openEnvelopeNow);
@@ -1832,6 +1870,7 @@
     playChime();
     letterSheet.classList.remove('visible', 'zoom-anim', 'content-ready');
     letterSheet.style.transform = '';
+    letterScroll.scrollTop = 0;
     envelopeContainer.classList.remove('in-center', 'receding');
     envelopeWrap.classList.remove('opened');
     envInnerPaper.classList.remove('handed-off');
@@ -1865,7 +1904,7 @@
     resetAll();
   });
 
-  // ---------------- Canvas Click & Hover Detection for Sun, Moon, and Mars ----------------
+  // ---------------- Canvas Click & Hover Detection ----------------
   function hitTestBody(px, py) {
     for (const k of ['moon', 'sun', 'mars']) {
       const b = bodies[k];
