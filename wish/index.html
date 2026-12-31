@@ -8,31 +8,30 @@
 
   <!-- Clean SEO & Anti-Spam Metadata -->
   <meta name="title" content="Al-Shahreya Shifat Wants To Wish You" />
-  <meta name="description" content="A heartfelt 2020–2027 friendship journey and New Year 2027 wish crafted specially for you." />
+  <meta name="description" content="Tap to open an interactive 2020–2027 journey under the stars and fireworks." />
   <meta name="author" content="Al-Shahreya Shifat" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#070e24" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23070e24'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23ffe49c'/%3E%3C/svg%3E" />
 
-  <!-- Open Graph / Social Media Animated Thumbnail (Facebook, WhatsApp, Messenger, Telegram, Discord) -->
-  <!-- IMPORTANT: Host this file + preview.gif online and replace https://YOUR-DOMAIN.com/ with your live URL -->
+  <!-- Open Graph / WhatsApp / Facebook / Messenger / Telegram -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Al-Shahreya Shifat Wants To Wish You" />
   <meta property="og:title" content="Al-Shahreya Shifat Wants To Wish You" />
   <meta property="og:description" content="Tap to open an interactive 2020–2027 journey under the stars and fireworks." />
-  <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
-  <meta property="og:image" content="https://YOUR-DOMAIN.com/preview.gif" />
-  <meta property="og:image:secure_url" content="https://YOUR-DOMAIN.com/preview.gif" />
-  <meta property="og:image:type" content="image/gif" />
-  <meta property="og:image:width" content="800" />
-  <meta property="og:image:height" content="420" />
+  <meta property="og:url" content="https://shifat100.github.io/wish/" />
+  <meta property="og:image" content="https://shifat100.github.io/wish/preview.jpg" />
+  <meta property="og:image:secure_url" content="https://shifat100.github.io/wish/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Al-Shahreya Shifat Wants To Wish You - Happy New Year 2027" />
 
-  <!-- Twitter / X Animated Card -->
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Al-Shahreya Shifat Wants To Wish You" />
   <meta name="twitter:description" content="Tap to open an interactive 2020–2027 journey under the stars and fireworks." />
-  <meta name="twitter:image" content="https://shifat100.github.io/preview.gif" />
+  <meta name="twitter:image" content="https://shifat100.github.io/wish/preview.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,13 +57,102 @@
       height: 100%;
     }
 
-    /* Hidden status badge shown ONLY when ?makethumb=1 is opened */
+    /* ---------------- 1-Tap Instant Audio & Journey Start Screen ---------------- */
+    #startGate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 45%, rgba(18, 28, 62, 0.52), rgba(2, 4, 12, 0.84));
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #startGate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .start-card {
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      padding: 32px 24px 28px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(16, 25, 56, 0.86), rgba(8, 13, 32, 0.92));
+      border: 1px solid rgba(255, 224, 144, 0.42);
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.78), 0 0 40px rgba(255, 210, 110, 0.12);
+      color: #fff5d6;
+    }
+    .start-moon {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fffef4, #ffe699 62%, #c99732);
+      box-shadow: 0 0 28px rgba(255, 224, 130, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      animation: startPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes startPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(255, 224, 130, 0.5); }
+      50% { transform: scale(1.06); box-shadow: 0 0 38px rgba(255, 224, 130, 0.8); }
+    }
+    .start-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: #a9c6ff;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .start-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.38rem, 4.5vw, 1.78rem);
+      font-weight: 700;
+      color: #ffe8a6;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .start-sub {
+      font-size: 0.88rem;
+      color: rgba(230, 238, 255, 0.8);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 232, 165, 0.75);
+      background: linear-gradient(135deg, #e2a43b, #9e5d14);
+      color: #fffdf5;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(226, 164, 59, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .start-btn:hover { transform: scale(1.04); }
+
+    /* Hidden status overlay shown ONLY when ?makethumb=1 is opened */
     #thumbGenStatus {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 99;
-      background: rgba(3, 6, 17, 0.92);
+      background: rgba(3, 6, 17, 0.94);
       color: #ffe8a8;
       flex-direction: column;
       align-items: center;
@@ -73,23 +161,35 @@
       text-align: center;
       padding: 24px;
       font-family: 'Outfit', sans-serif;
+      overflow-y: auto;
     }
     #thumbGenStatus.active { display: flex; }
     #thumbGenStatus img {
-      max-width: min(90vw, 480px);
+      max-width: min(90vw, 520px);
       border-radius: 12px;
       border: 1.5px solid rgba(255, 222, 140, 0.5);
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
     }
-    #thumbDownloadLink {
-      display: none;
-      padding: 10px 22px;
+    .thumb-dl-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .thumb-dl-btn {
+      padding: 10px 20px;
       border-radius: 999px;
       background: linear-gradient(135deg, #d99b38, #9c5b14);
       color: #fffaf0;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+    }
+    .thumb-dl-btn.sec {
+      background: rgba(30, 44, 88, 0.85);
+      border: 1px solid rgba(255, 222, 140, 0.5);
     }
 
     /* ---------------- 3D Envelope & Multi-Theme Vision Stage ---------------- */
@@ -138,7 +238,6 @@
       100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
     }
 
-    /* Theme Variables for Envelope + Card (Moon default, Sun, Mars) */
     #letterStage[data-theme="moon"] {
       --env-back-1: #bfa67e; --env-back-2: #dbc7a5;
       --env-front-1: #f3e6cb; --env-front-2: #d8bf95;
@@ -179,7 +278,6 @@
       --chip-bg: rgba(74, 34, 42, 0.72); --chip-text: #ffcfb3; --chip-active-1: #df6d43; --chip-active-2: #99351e;
     }
 
-    /* Envelope Prompt Wrapper */
     .envelope-container {
       position: relative;
       display: flex;
@@ -384,7 +482,6 @@
       50% { transform: translateY(-5px); }
     }
 
-    /* ---------------- Luxury Unfolding Vision / Letter Card ---------------- */
     .letter-sheet {
       position: absolute;
       width: min(94vw, 560px);
@@ -584,16 +681,31 @@
     </main>
   </noscript>
 
-  <!-- Background Audio (place audio.mp3 in the same folder; plays softly without any button) -->
+  <!-- Preload audio immediately on page load so it starts with zero delay on first tap -->
   <audio id="bgAudio" src="audio.mp3" loop preload="auto"></audio>
 
   <canvas id="scene"></canvas>
 
-  <!-- Auto Animated Thumbnail Generator Overlay (Only shown when ?makethumb=1) -->
+  <!-- Instant Start Gate: ensures audio & SFX begin immediately at 0.0s on mobile & WhatsApp browser -->
+  <div id="startGate">
+    <div class="start-card">
+      <div class="start-moon">🌙</div>
+      <div class="start-kicker">2020 — 2027 • Special Wish</div>
+      <h1 class="start-title">Al-Shahreya Shifat Wants To Wish You</h1>
+      <p class="start-sub">Tap below to begin the journey with sound &amp; fireworks ✨</p>
+      <button id="startBtn" class="start-btn" type="button">Begin Journey ✨</button>
+    </div>
+  </div>
+
+  <!-- Auto Thumbnail Generator Overlay (Only shown when ?makethumb=1) -->
   <div id="thumbGenStatus">
-    <h2 id="thumbGenTitle">Generating Animated Social Thumbnail (preview.gif)...</h2>
-    <img id="thumbPreviewImg" alt="Animated preview" style="display:none;" />
-    <a id="thumbDownloadLink" download="preview.gif">Download preview.gif</a>
+    <h2 id="thumbGenTitle">Generating WhatsApp &amp; Social Thumbnail...</h2>
+    <img id="thumbPreviewImg" alt="Social preview" style="display:none;" />
+    <div class="thumb-dl-row">
+      <a id="thumbDownloadJpg" class="thumb-dl-btn" download="preview.jpg" style="display:none;">Download preview.jpg (For WhatsApp/FB)</a>
+      <button id="thumbMakeGifBtn" class="thumb-dl-btn sec" type="button" style="display:none;">Also Generate Compact preview.gif</button>
+      <a id="thumbDownloadGif" class="thumb-dl-btn sec" download="preview.gif" style="display:none;">Download preview.gif</a>
+    </div>
   </div>
 
   <!-- 3D Envelope & Multi-Theme Vision / Letter Overlay -->
@@ -794,6 +906,7 @@
 
   // ---------------- DOM Refs ----------------
   const bgAudio = document.getElementById('bgAudio');
+  const startGate = document.getElementById('startGate');
   const canvas = document.getElementById('scene');
   const ctx = canvas.getContext('2d');
   const letterStage = document.getElementById('letterStage');
@@ -806,17 +919,9 @@
   const timelineYears = document.getElementById('timelineYears');
   const timelineNote = document.getElementById('timelineNote');
 
-  // ---------------- Silent Background Audio Start (No UI Button) ----------------
-  bgAudio.volume = 0.55;
-  function tryStartAudio() {
-    bgAudio.muted = false;
-    const p = bgAudio.play();
-    if (p && typeof p.catch === 'function') p.catch(() => {});
-  }
-  tryStartAudio();
-  window.addEventListener('pointerdown', () => {
-    if (bgAudio.paused) tryStartAudio();
-  }, { once: true });
+  // Pre-buffer audio immediately on page load for zero-lag start
+  bgAudio.volume = 0.58;
+  try { bgAudio.load(); } catch (_) {}
 
   // Ambient sparkles inside letter stage
   for (let i = 0; i < 24; i++) {
@@ -850,7 +955,13 @@
     }
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   }
-  window.addEventListener('pointerdown', initAudio, { once: true });
+
+  function startBackgroundAudioNow() {
+    initAudio();
+    bgAudio.muted = false;
+    const p = bgAudio.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
 
   function playTone(freq, duration, type = 'sine', vol = 0.055, slideTo = null) {
     if (!audioCtx || audioCtx.state !== 'running') return;
@@ -1043,7 +1154,8 @@
     phase: Math.random() * Math.PI * 2
   }));
 
-  let state = 'DRONE_FLIGHT';
+  // Start paused at 'IDLE_WAIT' until user taps Begin -> guarantees audio plays immediately from 0.0s!
+  let state = 'IDLE_WAIT';
   let stateTime = 0;
   let lastTime = 0;
   let camZ = 0.0;
@@ -1122,6 +1234,16 @@
     letterSheet.classList.remove('visible');
     setState('DRONE_FLIGHT');
   }
+
+  function beginExperience() {
+    if (state !== 'IDLE_WAIT') return;
+    startBackgroundAudioNow();
+    playChime();
+    startGate.classList.add('hidden');
+    resetAll();
+  }
+  startGate.addEventListener('pointerdown', beginExperience);
+  startGate.addEventListener('click', beginExperience);
 
   // ---------------- Populate & Open Themed Vision Card ----------------
   function loadVisionTheme(key) {
@@ -2953,7 +3075,7 @@
     c.fill(); c.restore();
   }
 
-  function drawLetterBackdrop() {
+  function drawIdleOrLetterBackdrop(dimBodies = true) {
     const nowSec = performance.now() / 1000;
     const nightGrad = ctx.createLinearGradient(0, 0, 0, H);
     nightGrad.addColorStop(0, '#02040c');
@@ -2962,185 +3084,212 @@
     ctx.fillStyle = nightGrad; ctx.fillRect(0, 0, W, H);
     drawMilkyWayAndNebula(0.75, -W * 1.18);
     drawStars(0.85, nowSec);
-    drawSmilingSun(bodies.sun.x, bodies.sun.y, bodies.sun.r, 0.45, false, nowSec);
-    drawSmilingMoon(bodies.moon.x, bodies.moon.y, bodies.moon.r, 0.5, false, nowSec);
-    drawSmilingMars(bodies.mars.x, bodies.mars.y, bodies.mars.r, 0.45, false, nowSec);
+    if (dimBodies) {
+      drawSmilingSun(bodies.sun.x, bodies.sun.y, bodies.sun.r, 0.45, false, nowSec);
+      drawSmilingMoon(bodies.moon.x, bodies.moon.y, bodies.moon.r, 0.5, false, nowSec);
+      drawSmilingMars(bodies.mars.x, bodies.mars.y, bodies.mars.r, 0.45, false, nowSec);
+    }
     drawNightHorizon(-W * 1.18, 0.9);
   }
 
-  // ---------------- Automatic Animated GIF89a Generator (?makethumb=1) ----------------
-  function generateAnimatedPreviewGif() {
+  // ---------------- Social Thumbnail Renderer (?makethumb=1) ----------------
+  function drawThumbArtwork(oc, TW, TH, prog) {
+    const nowSec = prog * Math.PI * 2;
+    const s = TW / 1200;
+
+    const bg = oc.createLinearGradient(0, 0, 0, TH);
+    bg.addColorStop(0, '#02040c');
+    bg.addColorStop(0.55, '#070e24');
+    bg.addColorStop(1, '#101d42');
+    oc.fillStyle = bg; oc.fillRect(0, 0, TW, TH);
+
+    drawMilkyWayAndNebula(0.85, 0, TW, TH, oc);
+    drawStars(0.92, nowSec, 0, 0, TW, TH, oc);
+
+    const bursts = [
+      { cx: 210 * s, cy: 175 * s, hue: 42, phase: 0.0 },
+      { cx: 990 * s, cy: 185 * s, hue: 195, phase: 0.42 },
+      { cx: 600 * s, cy: 120 * s, hue: 330, phase: 0.7 }
+    ];
+    oc.save();
+    oc.globalCompositeOperation = 'lighter';
+    for (const b of bursts) {
+      const bp = (prog + b.phase) % 1;
+      const rad = easeOutCubic(bp) * 130 * s;
+      const fade = Math.max(0, 1 - bp);
+      for (let p = 0; p < 28; p++) {
+        const ang = (p / 28) * Math.PI * 2;
+        const px = b.cx + Math.cos(ang) * rad;
+        const py = b.cy + Math.sin(ang) * rad + bp * bp * 36 * s;
+        oc.strokeStyle = `hsla(${b.hue}, 100%, 72%, ${fade})`;
+        oc.lineWidth = Math.max(1.5, 3.6 * s); oc.lineCap = 'round';
+        oc.beginPath();
+        oc.moveTo(px - Math.cos(ang) * 14 * s * fade, py - Math.sin(ang) * 14 * s * fade);
+        oc.lineTo(px, py);
+        oc.stroke();
+      }
+    }
+    oc.restore();
+
+    drawSmilingSun(330 * s, (260 + Math.sin(nowSec) * 6) * s, 50 * s, 0.96, false, nowSec, oc);
+    drawSmilingMoon(600 * s, (195 + Math.cos(nowSec) * 6) * s, 66 * s, 1.0, false, nowSec, oc);
+    drawSmilingMars(870 * s, (260 + Math.sin(nowSec + 1.5) * 6) * s, 50 * s, 0.96, false, nowSec, oc);
+    drawNightHorizon(0, 0.98, TW, TH, oc);
+
+    oc.save();
+    oc.textAlign = 'center'; oc.textBaseline = 'middle';
+    oc.fillStyle = 'rgba(4, 8, 22, 0.62)';
+    oc.beginPath(); oc.roundRect(140 * s, 375 * s, 920 * s, 146 * s, 26 * s); oc.fill();
+    oc.strokeStyle = 'rgba(255, 220, 130, 0.5)'; oc.lineWidth = Math.max(1, 2.2 * s); oc.stroke();
+
+    oc.fillStyle = '#ffe9a8';
+    oc.font = `700 ${Math.round(44 * s)}px "Playfair Display", serif`;
+    oc.shadowColor = 'rgba(255, 195, 90, 0.78)'; oc.shadowBlur = 18 * s;
+    oc.fillText('Al-Shahreya Shifat Wants To Wish You', TW / 2, 424 * s);
+
+    oc.fillStyle = '#9fe6ff';
+    oc.font = `700 ${Math.round(32 * s)}px "Outfit", sans-serif`;
+    oc.shadowColor = 'rgba(110, 210, 255, 0.7)'; oc.shadowBlur = 12 * s;
+    oc.fillText('✨ Happy New Year 2027 • 2020–2027 ✨', TW / 2, 480 * s);
+    oc.restore();
+  }
+
+  function runThumbnailGenerator() {
     const statusBox = document.getElementById('thumbGenStatus');
     const statusTitle = document.getElementById('thumbGenTitle');
     const previewImg = document.getElementById('thumbPreviewImg');
-    const dlLink = document.getElementById('thumbDownloadLink');
+    const dlJpg = document.getElementById('thumbDownloadJpg');
+    const makeGifBtn = document.getElementById('thumbMakeGifBtn');
+    const dlGif = document.getElementById('thumbDownloadGif');
+    startGate.classList.add('hidden');
     statusBox.classList.add('active');
 
-    const GW = 800, GH = 420, FRAMES = 22, DELAY_CS = 9;
-    const off = document.createElement('canvas');
-    off.width = GW; off.height = GH;
-    const oc = off.getContext('2d', { willReadFrequently: true });
+    // 1. Generate high-res crisp 1200x630 preview.jpg (Guaranteed for WhatsApp & Facebook!)
+    const jpgCanvas = document.createElement('canvas');
+    jpgCanvas.width = 1200; jpgCanvas.height = 630;
+    const jc = jpgCanvas.getContext('2d');
+    drawThumbArtwork(jc, 1200, 630, 0.25);
 
-    // Build 256-color 3-3-2 RGB Global Color Table
-    const palette = new Uint8Array(256 * 3);
-    for (let i = 0; i < 256; i++) {
-      const r3 = (i >> 5) & 7, g3 = (i >> 2) & 7, b2 = i & 3;
-      palette[i * 3]     = Math.round((r3 / 7) * 255);
-      palette[i * 3 + 1] = Math.round((g3 / 7) * 255);
-      palette[i * 3 + 2] = Math.round((b2 / 3) * 255);
-    }
+    jpgCanvas.toBlob((blob) => {
+      const url = URL.createObjectURL(blob);
+      previewImg.src = url;
+      previewImg.style.display = 'block';
+      dlJpg.href = url;
+      dlJpg.style.display = 'inline-block';
+      makeGifBtn.style.display = 'inline-block';
+      statusTitle.textContent = `preview.jpg Ready (${Math.round(blob.size / 1024)} KB)! Upload it to /wish/preview.jpg`;
+      dlJpg.click();
+    }, 'image/jpeg', 0.88);
 
-    const out = [];
-    const pushStr = s => { for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); };
-    const pushU16 = v => { out.push(v & 0xff, (v >> 8) & 0xff); };
+    // 2. Optional compact LZW-compressed preview.gif (<350 KB)
+    makeGifBtn.addEventListener('click', () => {
+      makeGifBtn.disabled = true;
+      makeGifBtn.textContent = 'Encoding compact preview.gif...';
+      setTimeout(() => {
+        const GW = 400, GH = 210, FRAMES = 14, DELAY_CS = 11;
+        const off = document.createElement('canvas');
+        off.width = GW; off.height = GH;
+        const oc = off.getContext('2d', { willReadFrequently: true });
 
-    // GIF89a Header & Logical Screen Descriptor
-    pushStr('GIF89a');
-    pushU16(GW); pushU16(GH);
-    out.push(0xF7, 0x00, 0x00); // Global Color Table = 256 colors (bit 7 + size 7)
-    for (let i = 0; i < palette.length; i++) out.push(palette[i]);
-
-    // Netscape 2.0 Infinite Loop Application Extension
-    out.push(0x21, 0xFF, 0x0B);
-    pushStr('NETSCAPE2.0');
-    out.push(0x03, 0x01, 0x00, 0x00, 0x00);
-
-    // Mini firework bursts for the looping preview
-    const bursts = [
-      { cx: 145, cy: 115, hue: 42, phase: 0.0 },
-      { cx: 660, cy: 125, hue: 195, phase: 0.45 },
-      { cx: 400, cy: 88, hue: 330, phase: 0.72 }
-    ];
-
-    const bayer = [0, 12, 3, 15];
-
-    for (let f = 0; f < FRAMES; f++) {
-      const prog = f / FRAMES;
-      const nowSec = prog * (Math.PI * 2);
-
-      // Draw crisp animated scene onto offscreen 800x420 canvas
-      const bg = oc.createLinearGradient(0, 0, 0, GH);
-      bg.addColorStop(0, '#02040c');
-      bg.addColorStop(0.55, '#070e24');
-      bg.addColorStop(1, '#101d42');
-      oc.fillStyle = bg; oc.fillRect(0, 0, GW, GH);
-
-      drawMilkyWayAndNebula(0.85, 0, GW, GH, oc);
-      drawStars(0.92, nowSec, 0, 0, GW, GH, oc);
-
-      // Animated looping fireworks
-      oc.save();
-      oc.globalCompositeOperation = 'lighter';
-      for (const b of bursts) {
-        const bp = (prog + b.phase) % 1;
-        const rad = easeOutCubic(bp) * 86;
-        const fade = Math.max(0, 1 - bp);
-        for (let p = 0; p < 28; p++) {
-          const ang = (p / 28) * Math.PI * 2;
-          const px = b.cx + Math.cos(ang) * rad;
-          const py = b.cy + Math.sin(ang) * rad + bp * bp * 24;
-          oc.strokeStyle = `hsla(${b.hue}, 100%, 72%, ${fade})`;
-          oc.lineWidth = 2.6; oc.lineCap = 'round';
-          oc.beginPath();
-          oc.moveTo(px - Math.cos(ang) * 9 * fade, py - Math.sin(ang) * 9 * fade);
-          oc.lineTo(px, py);
-          oc.stroke();
+        const palette = new Uint8Array(256 * 3);
+        for (let i = 0; i < 256; i++) {
+          const r3 = (i >> 5) & 7, g3 = (i >> 2) & 7, b2 = i & 3;
+          palette[i * 3]     = Math.round((r3 / 7) * 255);
+          palette[i * 3 + 1] = Math.round((g3 / 7) * 255);
+          palette[i * 3 + 2] = Math.round((b2 / 3) * 255);
         }
-      }
-      oc.restore();
 
-      drawSmilingSun(215, 175 + Math.sin(nowSec) * 4, 34, 0.96, false, nowSec, oc);
-      drawSmilingMoon(400, 132 + Math.cos(nowSec) * 4.5, 44, 1.0, false, nowSec, oc);
-      drawSmilingMars(585, 175 + Math.sin(nowSec + 1.5) * 4, 34, 0.96, false, nowSec, oc);
-      drawNightHorizon(0, 0.98, GW, GH, oc);
+        const out = [];
+        const pushStr = s => { for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); };
+        const pushU16 = v => { out.push(v & 0xff, (v >> 8) & 0xff); };
+        pushStr('GIF89a'); pushU16(GW); pushU16(GH);
+        out.push(0xF7, 0x00, 0x00);
+        for (let i = 0; i < palette.length; i++) out.push(palette[i]);
+        out.push(0x21, 0xFF, 0x0B); pushStr('NETSCAPE2.0'); out.push(0x03, 0x01, 0x00, 0x00, 0x00);
 
-      // Hero Wish Banner
-      oc.save();
-      oc.textAlign = 'center'; oc.textBaseline = 'middle';
-      oc.fillStyle = 'rgba(4, 8, 22, 0.58)';
-      oc.beginPath(); oc.roundRect(105, 250, 590, 96, 18); oc.fill();
-      oc.strokeStyle = 'rgba(255, 220, 130, 0.45)'; oc.lineWidth = 1.5; oc.stroke();
-
-      oc.fillStyle = '#ffe9a8';
-      oc.font = '700 30px "Playfair Display", serif';
-      oc.shadowColor = 'rgba(255, 195, 90, 0.75)'; oc.shadowBlur = 14;
-      oc.fillText('Al-Shahreya Shifat Wants To Wish You', GW / 2, 282);
-
-      oc.fillStyle = '#9fe6ff';
-      oc.font = '700 22px "Outfit", sans-serif';
-      oc.shadowColor = 'rgba(110, 210, 255, 0.7)'; oc.shadowBlur = 10;
-      oc.fillText('Happy New Year 2027', GW / 2, 320);
-      oc.restore();
-
-      // Graphic Control Extension
-      out.push(0x21, 0xF9, 0x04, 0x00);
-      pushU16(DELAY_CS);
-      out.push(0x00, 0x00);
-
-      // Image Descriptor
-      out.push(0x2C);
-      pushU16(0); pushU16(0); pushU16(GW); pushU16(GH);
-      out.push(0x00);
-
-      // Uncompressed 9-bit LZW Image Data (100% standard GIF89a)
-      out.push(0x08);
-      const imgData = oc.getImageData(0, 0, GW, GH).data;
-      const totalPx = GW * GH;
-      const lzwBytes = [];
-      let bitBuf = 0, bitCnt = 0;
-
-      const write9 = code => {
-        bitBuf |= (code << bitCnt);
-        bitCnt += 9;
-        while (bitCnt >= 8) {
-          lzwBytes.push(bitBuf & 0xff);
-          bitBuf >>= 8;
-          bitCnt -= 8;
+        // True variable-width LZW encoder for tiny GIF file size
+        function lzwCompress(indices) {
+          const lzwOut = [];
+          let codeSize = 9, clearCode = 256, eoiCode = 257, nextCode = 258;
+          let dict = new Map();
+          let bitBuf = 0, bitCnt = 0;
+          const emit = (code) => {
+            bitBuf |= (code << bitCnt);
+            bitCnt += codeSize;
+            while (bitCnt >= 8) {
+              lzwOut.push(bitBuf & 0xff);
+              bitBuf >>= 8;
+              bitCnt -= 8;
+            }
+          };
+          const resetDict = () => {
+            dict.clear();
+            codeSize = 9;
+            nextCode = 258;
+          };
+          emit(clearCode);
+          let cur = indices[0];
+          for (let i = 1; i < indices.length; i++) {
+            const k = indices[i];
+            const key = (cur << 8) | k;
+            if (dict.has(key)) {
+              cur = dict.get(key);
+            } else {
+              emit(cur);
+              if (nextCode < 4096) {
+                dict.set(key, nextCode++);
+                if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+              } else {
+                emit(clearCode);
+                resetDict();
+              }
+              cur = k;
+            }
+          }
+          emit(cur);
+          emit(eoiCode);
+          if (bitCnt > 0) lzwOut.push(bitBuf & 0xff);
+          return lzwOut;
         }
-      };
 
-      write9(256); // ClearCode
-      let chunk = 0;
-      for (let i = 0; i < totalPx; i++) {
-        const px = i % GW, py = (i / GW) | 0;
-        const dither = bayer[((py & 1) << 1) | (px & 1)];
-        const o = i * 4;
-        const r = clamp(imgData[o] + dither, 0, 255);
-        const g = clamp(imgData[o + 1] + dither, 0, 255);
-        const b = clamp(imgData[o + 2] + dither * 2, 0, 255);
-        const idx = ((r >> 5) << 5) | ((g >> 5) << 2) | (b >> 6);
-        write9(idx);
-        chunk++;
-        if (chunk >= 120) {
-          write9(256);
-          chunk = 0;
+        const bayer = [0, 12, 3, 15];
+        for (let f = 0; f < FRAMES; f++) {
+          drawThumbArtwork(oc, GW, GH, f / FRAMES);
+          const imgData = oc.getImageData(0, 0, GW, GH).data;
+          const idxArr = new Uint8Array(GW * GH);
+          for (let i = 0; i < idxArr.length; i++) {
+            const px = i % GW, py = (i / GW) | 0, o = i * 4;
+            const dither = bayer[((py & 1) << 1) | (px & 1)];
+            const r = clamp(imgData[o] + dither, 0, 255);
+            const g = clamp(imgData[o + 1] + dither, 0, 255);
+            const b = clamp(imgData[o + 2] + dither * 2, 0, 255);
+            idxArr[i] = ((r >> 5) << 5) | ((g >> 5) << 2) | (b >> 6);
+          }
+          out.push(0x21, 0xF9, 0x04, 0x00); pushU16(DELAY_CS); out.push(0x00, 0x00);
+          out.push(0x2C); pushU16(0); pushU16(0); pushU16(GW); pushU16(GH); out.push(0x00, 0x08);
+          const bytes = lzwCompress(idxArr);
+          for (let i = 0; i < bytes.length; i += 255) {
+            const sz = Math.min(255, bytes.length - i);
+            out.push(sz);
+            for (let j = 0; j < sz; j++) out.push(bytes[i + j]);
+          }
+          out.push(0x00);
         }
-      }
-      write9(257); // EOI
-      if (bitCnt > 0) lzwBytes.push(bitBuf & 0xff);
-
-      for (let i = 0; i < lzwBytes.length; i += 255) {
-        const sz = Math.min(255, lzwBytes.length - i);
-        out.push(sz);
-        for (let j = 0; j < sz; j++) out.push(lzwBytes[i + j]);
-      }
-      out.push(0x00);
-    }
-
-    out.push(0x3B); // GIF Trailer
-    const blob = new Blob([new Uint8Array(out)], { type: 'image/gif' });
-    const url = URL.createObjectURL(blob);
-
-    previewImg.src = url;
-    previewImg.style.display = 'block';
-    dlLink.href = url;
-    dlLink.style.display = 'inline-block';
-    statusTitle.textContent = 'preview.gif Ready! Place it in the same folder as your HTML on your server.';
-    dlLink.click();
+        out.push(0x3B);
+        const gifBlob = new Blob([new Uint8Array(out)], { type: 'image/gif' });
+        const gifUrl = URL.createObjectURL(gifBlob);
+        dlGif.href = gifUrl;
+        dlGif.style.display = 'inline-block';
+        makeGifBtn.style.display = 'none';
+        previewImg.src = gifUrl;
+        statusTitle.textContent = `preview.gif Ready (${Math.round(gifBlob.size / 1024)} KB)!`;
+        dlGif.click();
+      }, 60);
+    });
   }
 
   if (new URLSearchParams(window.location.search).get('makethumb') === '1') {
-    setTimeout(generateAnimatedPreviewGif, 150);
+    runThumbnailGenerator();
     return;
   }
 
@@ -3152,6 +3301,9 @@
     stateTime += dt;
 
     switch (state) {
+      case 'IDLE_WAIT':
+        drawIdleOrLetterBackdrop(false);
+        break;
       case 'DRONE_FLIGHT':
       case 'GATE_2026_WORKER':
       case 'GATE_2027_ENTER':
@@ -3162,7 +3314,7 @@
         break;
       case 'LETTER_WAIT':
       case 'LETTER_OPEN':
-        drawLetterBackdrop();
+        drawIdleOrLetterBackdrop(true);
         break;
     }
     requestAnimationFrame(loop);
