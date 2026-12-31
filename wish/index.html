@@ -236,8 +236,6 @@
       justify-content: center;
       pointer-events: none;
       z-index: 25;
-      perspective: 1800px;
-      transform-style: preserve-3d;
       padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
       background: radial-gradient(circle at 50% 50%, rgba(18, 22, 42, 0), rgba(2, 3, 8, 0));
       backdrop-filter: blur(0px);
@@ -349,6 +347,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      perspective: 1600px;
       transform-style: preserve-3d;
       opacity: 0;
       transform: translateY(36px) scale(0.76) rotateX(14deg);
@@ -387,28 +386,37 @@
       50% { transform: translateY(-7px); }
     }
 
+    /* Note: NO filter on .envelope-wrap so transform-style: preserve-3d stays intact */
     .envelope-wrap {
       position: relative;
       width: min(88vw, 396px);
       height: min(58vw, 256px);
       transform-style: preserve-3d;
       cursor: pointer;
-      filter: drop-shadow(0 32px 58px rgba(0, 0, 0, 0.74)) drop-shadow(0 0 38px rgba(var(--glow-rgb), 0.18));
-      transition: filter 0.45s ease;
-    }
-    .envelope-wrap:hover:not(.opened) {
-      filter: drop-shadow(0 38px 66px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 54px rgba(var(--glow-rgb), 0.34));
     }
 
     /* Back wall at Z = 0 */
     .env-back {
       position: absolute;
       inset: 0;
-      border-radius: 12px;
+      border-radius: 6px 6px 12px 12px;
       background: var(--env-liner);
-      box-shadow: inset 0 12px 26px rgba(0, 0, 0, 0.35), inset 0 0 0 1.5px rgba(255, 226, 160, 0.35);
+      box-shadow:
+        0 32px 62px rgba(0, 0, 0, 0.74),
+        0 0 42px rgba(var(--glow-rgb), 0.2),
+        inset 0 12px 26px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1.5px rgba(255, 226, 160, 0.35);
       transform: translateZ(0px);
       overflow: hidden;
+      z-index: 1;
+      transition: box-shadow 0.45s ease;
+    }
+    .envelope-wrap:hover:not(.opened) .env-back {
+      box-shadow:
+        0 38px 68px rgba(0, 0, 0, 0.8),
+        0 0 56px rgba(var(--glow-rgb), 0.35),
+        inset 0 12px 26px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1.5px rgba(255, 226, 160, 0.5);
     }
     .env-back::after {
       content: '';
@@ -418,26 +426,26 @@
       pointer-events: none;
     }
 
-    /* Paper nested inside pocket at Z = 2px -> pulls UP and forward in Z = 24px! */
+    /* Paper inside pocket (z=3px): sits in front of opened flap (z=1px) and behind front pocket (z=5px) */
     .env-inner-paper {
       position: absolute;
-      left: 6%; right: 6%; top: 8%; height: 86%;
+      left: 7%; right: 7%; top: 9%; height: 85%;
       background:
         radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.18), transparent 55%),
         linear-gradient(180deg, var(--card-bg-1) 0%, var(--card-bg-2) 100%);
       border-radius: 10px;
       box-shadow: 0 -6px 26px rgba(0, 0, 0, 0.28);
       border: 1px solid var(--card-accent);
-      transform: translateZ(2px) translateY(0px);
-      transition: transform 0.78s var(--ease-out-expo) 0.34s, box-shadow 0.55s ease 0.34s;
+      transform: translateZ(3px) translateY(0px);
+      transition: transform 0.72s var(--ease-out-expo) 0.26s, box-shadow 0.55s ease 0.26s;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 24px 20px 0;
-      gap: 8px;
+      padding: 20px 18px 0;
+      gap: 6px;
       overflow: hidden;
-      z-index: 2;
+      z-index: 3;
     }
     .env-inner-paper::after {
       content: '';
@@ -449,20 +457,21 @@
       pointer-events: none;
     }
     .env-inner-crest {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: var(--card-accent);
     }
     .env-inner-preview {
       font-family: 'Dancing Script', cursive;
-      font-size: 1.44rem;
+      font-size: 1.32rem;
       color: var(--card-title);
-      line-height: 1.1;
+      line-height: 1.15;
     }
     .env-inner-lines {
-      width: 70%;
+      width: 68%;
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -476,23 +485,23 @@
     }
     .env-inner-lines span:last-child { width: 56%; margin: 0 auto; }
 
-    /* As flap finishes swinging up, the paper emerges cleanly UP and forward in 3D */
+    /* Paper rises straight out of the pocket cleanly in front of the open flap */
     .envelope-wrap.opened .env-inner-paper {
-      transform: translateZ(22px) translateY(-76%) scale(1.04);
-      box-shadow: 0 12px 42px rgba(0, 0, 0, 0.48);
+      transform: translateZ(3px) translateY(-76%) scale(1.03);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
     }
     .env-inner-paper.handed-off {
       opacity: 0 !important;
       transition: none !important;
     }
 
-    /* Front Pocket sits at Z = 4px */
+    /* Front Pocket sits at Z = 5px (always in front of the lower tucked part of the paper) */
     .env-pocket {
       position: absolute;
       inset: 0;
-      border-radius: 12px;
+      border-radius: 6px 6px 12px 12px;
       overflow: hidden;
-      transform: translateZ(4px);
+      transform: translateZ(5px);
       z-index: 4;
       pointer-events: none;
     }
@@ -525,18 +534,20 @@
       opacity: 0.55;
     }
 
-    /* Top Flap at Z = 6px -> swings UP & BACK cleanly with rotateX(174deg) (outward-up) */
+    /* Top Flap: hinges cleanly at top center; drops behind paper once past 90deg */
     .env-flap {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 60%;
       transform-origin: top center;
       transform-style: preserve-3d;
-      transform: translateZ(6px) rotateX(0deg);
-      transition: transform 0.68s var(--ease-out-expo);
+      transform: translateZ(7px) rotateX(0deg);
+      transition: transform 0.65s var(--ease-out-expo), z-index 0s linear 0s;
       z-index: 6;
     }
     .envelope-wrap.opened .env-flap {
-      transform: translateZ(6px) rotateX(174deg);
+      transform: translateZ(1px) rotateX(176deg);
+      z-index: 1;
+      transition: transform 0.65s var(--ease-out-expo), z-index 0s linear 0.22s;
     }
     .env-flap-front {
       position: absolute; inset: 0;
@@ -546,18 +557,18 @@
       -webkit-backface-visibility: hidden;
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.26));
     }
-    /* Inner lining revealed when flap flips 174deg upward */
+    /* Inner lining: rotateY(180deg) keeps the wide hinge edge at y=0 and tip pointing UP when flipped! */
     .env-flap-back {
       position: absolute; inset: 0;
       background: var(--env-liner);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform: rotateX(180deg);
+      transform: rotateY(180deg);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      box-shadow: inset 0 0 0 2px rgba(255, 224, 150, 0.3);
+      box-shadow: inset 0 2px 0 rgba(255, 224, 150, 0.35);
     }
 
-    /* Sculpted SVG Wax Seal sitting on the flap tip at Z = 8px */
+    /* Sculpted SVG Wax Seal sitting on the flap tip at Z = 9px */
     .wax-seal {
       position: absolute;
       left: 50%; top: 53%;
@@ -1290,7 +1301,6 @@
         float r2 = dot(p, p);
         float r = sqrt(r2);
 
-        // Outer volumetric glow / corona beyond the sphere limb
         if (r > 1.0) {
           float d = r - 1.0;
           float falloff = exp(-d * 3.6) * smoothstep(1.78, 1.0, r);
@@ -1318,7 +1328,6 @@
         float edgeAA = smoothstep(1.0, 0.975, r);
 
         if (uType == 0) {
-          // 3D Solar Photosphere with Boiling Convection Granules, Sunspots & Limb Darkening
           vec3 sp = rotY(uTime * 0.14) * N;
           float gran1 = fbm(sp * 7.5 + vec3(0.0, uTime * 0.22, uTime * 0.15));
           float gran2 = fbm(sp * 16.0 - vec3(uTime * 0.35, 0.0, uTime * 0.2));
@@ -1341,7 +1350,6 @@
           col = mix(col, vec3(0.22, 0.04, 0.01), sunspot * 0.85);
           col *= (0.48 + 0.58 * limbDark);
 
-          // Bright solar chromosphere rim
           float rim = pow(1.0 - mu, 3.2);
           col += vec3(1.0, 0.52, 0.1) * rim * 0.65;
 
@@ -1350,7 +1358,6 @@
         }
 
         if (uType == 1) {
-          // 3D Lunar Sphere with Bump-Mapped Craters, Basaltic Maria & Earthshine
           vec3 mp = rotY(uTime * 0.085) * rotX(0.18) * N;
           float h0 = moonHeight(mp);
           float eps = 0.025;
@@ -1371,7 +1378,6 @@
 
           vec3 lightDir = normalize(vec3(0.48, 0.38, 0.78));
           float ndl = max(dot(bumpN, lightDir), 0.0);
-          // Lommel-Seeliger + soft terminator + cool earthshine on night side
           float ls = ndl / (ndl + max(dot(bumpN, vec3(0.0, 0.0, 1.0)), 0.08) + 0.25);
           float diffuse = mix(ndl, ls * 1.35, 0.55);
           vec3 earthshine = vec3(0.08, 0.12, 0.22) * (1.0 - smoothstep(0.0, 0.45, ndl));
@@ -1382,7 +1388,6 @@
           return;
         }
 
-        // 3D Mars Sphere with Iron-Oxide Deserts, Canyons, Polar Ice Caps & Thin Dusty Atmosphere
         vec3 rp = rotY(uTime * 0.11) * rotX(-0.24) * N;
         float h0 = marsHeight(rp);
         float eps = 0.025;
@@ -1401,16 +1406,13 @@
         vec3 albedo = mix(darkBasalt, rustDesert, smoothstep(0.32, 0.58, biome));
         albedo = mix(albedo, ochreDust, smoothstep(0.58, 0.82, biome));
 
-        // Canyon scar / Valles Marineris equatorial dark groove
         float canyon = exp(-pow((rp.y + 0.06 + sin(rp.x * 3.0) * 0.05) * 14.0, 2.0)) * smoothstep(-0.2, 0.5, rp.x);
         albedo = mix(albedo, vec3(0.24, 0.07, 0.04), canyon * 0.65);
 
-        // North & South Polar CO2 Ice Caps
         float polarNoise = fbm(rp * 8.0) * 0.08;
         float polar = smoothstep(0.79, 0.87, abs(rp.y) + polarNoise);
         albedo = mix(albedo, vec3(0.96, 0.94, 0.92), polar);
 
-        // Subtle high-altitude Martian cirrus wisps
         float wisps = smoothstep(0.62, 0.85, fbm(rotY(uTime * 0.04) * rp * 4.5 + vec3(2.0)));
         albedo = mix(albedo, vec3(0.98, 0.82, 0.72), wisps * 0.22);
 
@@ -1787,8 +1789,7 @@
     envelopeWrap.classList.add('opened');
     setState('LETTER_OPEN');
 
-    // Wait for flap to swing upward + inner paper to slide out of the pocket,
-    // then measure the emerging paper's live rect and FLIP-zoom that exact sheet forward!
+    // Wait for flap to open upward and inner paper to slide cleanly out of the pocket (0.26s delay + 0.72s slide)
     scheduleUI(() => {
       const fromRect = envInnerPaper.getBoundingClientRect();
 
@@ -1807,14 +1808,14 @@
       letterSheet.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
       letterSheet.getBoundingClientRect(); // force layout
 
-      // Handoff: hide inner paper at the exact frame letterSheet takes over and zooms to scale(1)!
+      // Handoff: hide inner paper at the exact frame letterSheet takes over and zooms to scale(1)
       envInnerPaper.classList.add('handed-off');
       envelopeContainer.classList.add('receding');
       letterSheet.classList.add('zoom-anim');
       letterSheet.style.transform = 'translate3d(0px, 0px, 0) scale(1, 1)';
       letterSheet.classList.add('content-ready');
       playChime();
-    }, 960);
+    }, 1020);
   }
 
   envelopeWrap.addEventListener('click', openEnvelopeNow);
@@ -2102,7 +2103,6 @@
   }
 
   function drawPillar3DSideReturn(innerEdgeX, topY, h, sideSign, depthX, depthY, colDark, colMid) {
-    // True 3D extruded inner wall return facing the corridor center
     ctx.save();
     const g = ctx.createLinearGradient(innerEdgeX, 0, innerEdgeX - sideSign * depthX, 0);
     g.addColorStop(0, colMid);
@@ -2577,7 +2577,6 @@
     const pillarTopY = archCenterY - archOuterR;
     const pillarH = -pillarTopY;
 
-    // 3D depth returns on inner gate reveal
     drawPillar3DSideReturn(-archInnerR, archCenterY, -archCenterY, -1, 18, 12, '#1f0b08', '#4d1f16');
     drawPillar3DSideReturn(archInnerR, archCenterY, -archCenterY, 1, 18, 12, '#1f0b08', '#4d1f16');
 
@@ -2772,12 +2771,11 @@
     ctx.translate(x, y - bounce);
     ctx.scale(facing, 1);
 
-    // Subtle body lean when swinging hammer or leaning forward
     ctx.translate(0, -26);
     ctx.rotate(torsoLean);
     ctx.translate(0, 26);
 
-    // 1. Back Leg (articulated thigh + knee + boot)
+    // 1. Back Leg
     {
       const hipX = -2, hipY = -27;
       let kneeX, kneeY, footX, footY;
@@ -2801,7 +2799,7 @@
       ctx.fillRect(footX - 3.5, footY + 2.2, 10, 1.4);
     }
 
-    // 2. Back Arm (articulated shoulder + elbow + gloved hand)
+    // 2. Back Arm
     if (!raiseBothArms) {
       const shX = -3, shY = -50;
       let elX, elY, haX, haY;
@@ -2824,7 +2822,7 @@
       ctx.beginPath(); ctx.arc(haX, haY, 3.1, 0, Math.PI * 2); ctx.fill();
     }
 
-    // 3. Front Leg (articulated thigh + knee + work boot)
+    // 3. Front Leg
     {
       const hipX = 2.5, hipY = -27;
       let kneeX, kneeY, footX, footY;
@@ -2867,7 +2865,6 @@
       ctx.fill();
     }
 
-    // High-vis safety vest overlay + reflective stripes
     ctx.fillStyle = palette.vest;
     ctx.globalAlpha = 0.88;
     ctx.beginPath();
@@ -2879,13 +2876,11 @@
     ctx.fillRect(-8.5, -43, 17, 2.8);
     ctx.fillRect(-8.5, -36, 17, 2.4);
 
-    // Jacket collar
     ctx.fillStyle = palette.jacketSh;
     ctx.beginPath();
     ctx.moveTo(-5, -55); ctx.lineTo(5, -55); ctx.lineTo(1, -49); ctx.lineTo(-2, -49);
     ctx.closePath(); ctx.fill();
 
-    // Utility belt + brass buckle
     ctx.fillStyle = '#241a13';
     ctx.fillRect(-10.5, -29, 21, 4.2);
     ctx.fillStyle = '#e0b050';
@@ -2910,11 +2905,9 @@
       ctx.restore();
     }
 
-    // Neck
     ctx.fillStyle = palette.skinSh;
     ctx.fillRect(-3.2, -59, 6.4, 6);
 
-    // Head with jaw & cheek highlight
     const headGrad = ctx.createRadialGradient(2.5, -68, 2, 0, -66, 11.5);
     headGrad.addColorStop(0, palette.skin);
     headGrad.addColorStop(1, palette.skinSh);
@@ -2928,17 +2921,14 @@
     ctx.closePath();
     ctx.fill();
 
-    // Ear
     ctx.fillStyle = palette.skinSh;
     ctx.beginPath(); ctx.arc(-4.5, -65, 2.1, 0, Math.PI * 2); ctx.fill();
 
-    // Short side hair under helmet
     ctx.fillStyle = palette.hair;
     ctx.beginPath();
     ctx.roundRect(-8, -74, 14, 5, 2);
     ctx.fill();
 
-    // Nose profile + eyebrow + realistic eye + warm smile
     ctx.fillStyle = palette.skinSh;
     ctx.beginPath();
     ctx.moveTo(7.5, -66); ctx.lineTo(9.5, -63); ctx.lineTo(7.4, -62);
@@ -2947,7 +2937,6 @@
     ctx.strokeStyle = palette.hair; ctx.lineWidth = 1.3; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(1.8, -69.2); ctx.lineTo(5.6, -69.5); ctx.stroke();
 
-    // Eye (sclera + iris + catchlight)
     ctx.fillStyle = '#fff';
     ctx.beginPath(); ctx.ellipse(3.8, -66.6, 2.1, 1.4, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#291710';
@@ -2955,7 +2944,6 @@
     ctx.fillStyle = '#fff';
     ctx.beginPath(); ctx.arc(4.6, -67.0, 0.45, 0, Math.PI * 2); ctx.fill();
 
-    // Cheek warmth & mouth
     ctx.fillStyle = 'rgba(235, 110, 105, 0.28)';
     ctx.beginPath(); ctx.arc(1.5, -62.5, 2.2, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#6e3424'; ctx.lineWidth = 1.25;
@@ -2968,17 +2956,14 @@
     helmGrad.addColorStop(1, palette.helmetSh);
     ctx.fillStyle = helmGrad;
     ctx.beginPath(); ctx.arc(0, -72.5, 10.2, Math.PI, 0); ctx.fill();
-    // Helmet ridge
     ctx.fillStyle = 'rgba(255,255,255,0.38)';
     ctx.beginPath(); ctx.roundRect(-2.5, -83, 5, 10, 2); ctx.fill();
-    // Brim
     ctx.fillStyle = palette.helmetSh;
     ctx.beginPath(); ctx.roundRect(-11.2, -73.5, 24, 3.6, 1.8); ctx.fill();
     if (role === 'girl') {
       ctx.fillStyle = '#d94d78';
       ctx.fillRect(-10, -75.2, 20, 2);
     }
-    // Chin strap
     ctx.strokeStyle = 'rgba(30, 34, 42, 0.65)'; ctx.lineWidth = 1.1;
     ctx.beginPath(); ctx.moveTo(-4, -71); ctx.lineTo(-1, -56.5); ctx.stroke();
 
@@ -2996,7 +2981,7 @@
       ctx.closePath(); ctx.fill();
     }
 
-    // 7. Front Arm + Work Glove + Tool (Articulated!)
+    // 7. Front Arm + Work Glove + Tool
     if (raiseBothArms) {
       drawArticulatedLimb(-4, -50, -8, -64, -8, -81, 6.2, 5.2, palette.jacketHi, palette.jacket);
       drawArticulatedLimb(5, -50, 9, -64, 9, -81, 6.2, 5.2, palette.jacketHi, palette.jacket);
@@ -3295,7 +3280,7 @@
     ctx.beginPath();
     ctx.moveTo(-40, horizonY + 4);
     for (let x = -40; x <= W + 60; x += 30) {
-ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.cos(x * 0.02) * 5);
+      ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.cos(x * 0.02) * 5);
     }
     ctx.lineTo(W + 40, horizonY + 4);
     ctx.closePath();
@@ -3329,7 +3314,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
     ctx.closePath();
     ctx.fill();
 
-    // 3D perspective floor grid & roadside light posts
     ctx.save();
     for (const lane of [-1.45, -0.85, -0.42, 0.42, 0.85, 1.45]) {
       ctx.strokeStyle = Math.abs(lane) < 0.5 ? 'rgba(255, 212, 138, 0.15)' : 'rgba(130, 165, 235, 0.14)';
@@ -3346,7 +3330,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
     }
     ctx.restore();
 
-    // Floating warm dust motes
     ctx.save();
     for (let i = 0; i < AMBIENT_DUST.length; i++) {
       const d = AMBIENT_DUST[i];
@@ -3389,7 +3372,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
       ctx.restore();
     }
 
-    // 3D Starfield Tunnel Warp + Portal Transition into 2027 Night Sky
     if (state === 'GATE_2027_ENTER') {
       const warpT = clamp((stateTime - 0.4) / 1.8, 0, 1);
       if (warpT > 0) {
@@ -3449,7 +3431,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
     const count = Math.round((isWillow ? 85 : 108) * scale);
 
     for (let i = 0; i < count; i++) {
-      // Spherical 3D distribution (theta, phi)
       const theta = isRing ? (i / count) * Math.PI * 2 : Math.random() * Math.PI * 2;
       const phi = isRing ? (Math.PI * 0.5 + (Math.random() - 0.5) * 0.25) : Math.acos(2 * Math.random() - 1);
       const spdBase = isRing ? 210 : (65 + Math.pow(Math.random(), 0.72) * 235);
@@ -3572,7 +3553,7 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
     ctx.restore();
   }
 
-  // ---------------- Night Sky Scene (Pure Realistic 3D Cosmos, Zero Badges/Text/Emojis) ----------------
+  // ---------------- Night Sky Scene ----------------
   function drawNightSkyScene(dt) {
     const nowSec = performance.now() / 1000;
 
@@ -3711,7 +3692,7 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
     drawNightHorizon(panX, 0.98, W, H, ctx, showingPlanets, skyAlpha);
   }
 
-  // ---------------- Photorealistic 3D Celestial Renderers (WebGL + 2D Fallback + Volumetric Details) ----------------
+  // ---------------- Photorealistic 3D Celestial Renderers ----------------
   function drawRippleRings(x, y, r, colorRGB, nowSec, offset = 0) {
     for (let i = 0; i < 2; i++) {
       const phase = (nowSec * 0.45 + i * 0.5 + offset) % 1;
@@ -3736,7 +3717,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
     c.save();
     c.globalAlpha = alpha;
 
-    // Wide atmospheric volumetric solar glow + anamorphic flare
     c.save();
     c.globalCompositeOperation = 'lighter';
     const halo = c.createRadialGradient(x, y, r * 0.45, x, y, r * 3.4);
@@ -3746,7 +3726,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
     c.fillStyle = halo;
     c.beginPath(); c.arc(x, y, r * 3.4, 0, Math.PI * 2); c.fill();
 
-    // Subtle horizontal lens flare
     const flare = c.createLinearGradient(x - r * 2.6, y, x + r * 2.6, y);
     flare.addColorStop(0, 'rgba(255, 210, 120, 0)');
     flare.addColorStop(0.5, 'rgba(255, 235, 175, 0.26)');
@@ -3754,7 +3733,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
     c.fillStyle = flare;
     c.fillRect(x - r * 2.6, y - 1.5, r * 5.2, 3);
 
-    // Dynamic erupting solar prominence arcs
     for (let i = 0; i < 3; i++) {
       const a = nowSec * 0.16 + i * 2.1;
       const px = x + Math.cos(a) * r * 0.96;
@@ -3808,7 +3786,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
       c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
     }
 
-    // Subtle orbiting starlight points
     for (let i = 0; i < 4; i++) {
       const ang = nowSec * 0.45 + (i * Math.PI) / 2;
       const sr = r * 1.32 + Math.sin(nowSec * 2 + i) * 4;
@@ -3832,7 +3809,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
       drawRippleRings(x, y, r, '245, 145, 105', nowSec, 0.4);
     }
 
-    // 3D Orbiting Phobos (behind Mars when sin < 0)
     const phobosAng = nowSec * 0.95;
     const px = Math.cos(phobosAng) * r * 1.52;
     const py = Math.sin(phobosAng) * r * 0.34;
@@ -3851,7 +3827,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
       c.restore();
     };
 
-    // Subtle back dust ring arc + Phobos behind
     c.save();
     c.translate(x, y); c.rotate(-0.26);
     c.strokeStyle = 'rgba(255, 188, 145, 0.18)'; c.lineWidth = 1.6;
@@ -3868,7 +3843,6 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
       c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
     }
 
-    // Front dust ring arc + Phobos in front
     c.save();
     c.translate(x, y); c.rotate(-0.26);
     c.strokeStyle = 'rgba(255, 198, 155, 0.28)'; c.lineWidth = 1.6;
@@ -4126,4 +4100,3 @@ ctx.lineTo(x, horizonY - 12 - Math.sin((x - swayX * 0.3) * 0.008) * 14 - Math.co
 </script>
 </body>
 </html>
-      
