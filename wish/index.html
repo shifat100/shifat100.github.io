@@ -40,6 +40,7 @@
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+      --sat: env(safe-area-inset-top, 0px);
     }
 
     * {
@@ -47,22 +48,26 @@
       margin: 0;
       padding: 0;
       user-select: none;
+      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
       background: #020308;
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
       color: #fff5d6;
       -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
     }
     canvas#scene {
       display: block;
       width: 100%;
       height: 100%;
-      touch-action: manipulation;
+      touch-action: none;
     }
 
     /* ---------------- Minimal 1-Tap Start Gate ---------------- */
@@ -73,11 +78,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
       background: radial-gradient(circle at 50% 44%, rgba(18, 28, 66, 0.45), rgba(2, 4, 12, 0.88));
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       cursor: pointer;
+      touch-action: manipulation;
       transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo), visibility 0.75s ease;
     }
     #startGate.hidden {
@@ -161,6 +167,7 @@
       font-weight: 700;
       letter-spacing: 0.4px;
       cursor: pointer;
+      touch-action: manipulation;
       overflow: hidden;
       box-shadow: 0 12px 32px rgba(226, 164, 59, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
@@ -177,7 +184,9 @@
       0%, 55% { transform: translateX(-120%); }
       100% { transform: translateX(120%); }
     }
-    .start-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 38px rgba(226, 164, 59, 0.5); }
+    @media (hover: hover) {
+      .start-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 38px rgba(226, 164, 59, 0.5); }
+    }
     .start-btn:active { transform: scale(0.96); }
 
     /* Hidden status overlay shown ONLY when ?makethumb=1 is opened */
@@ -196,6 +205,7 @@
       padding: 24px;
       font-family: 'Outfit', sans-serif;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     #thumbGenStatus.active { display: flex; }
     #thumbGenStatus img {
@@ -235,6 +245,7 @@
       justify-content: center;
       pointer-events: none;
       z-index: 25;
+      touch-action: manipulation;
       padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
       background: radial-gradient(circle at 50% 50%, rgba(18, 22, 42, 0), rgba(2, 3, 8, 0));
       backdrop-filter: blur(0px);
@@ -385,13 +396,55 @@
       50% { transform: translateY(-7px); }
     }
 
-    /* No filter on .envelope-wrap so preserve-3d Z-sorting stays intact */
+    /* No filter on .envelope-wrap so preserve-3d Z-sorting stays intact.
+       All inner decorative layers use pointer-events: none so touch taps on
+       iOS Safari / Android WebView always hit #envelopeWrap reliably. */
     .envelope-wrap {
       position: relative;
       width: min(88vw, 396px);
       height: min(58vw, 256px);
       transform-style: preserve-3d;
       cursor: pointer;
+      touch-action: manipulation;
+    }
+    .envelope-wrap > * {
+      pointer-events: none;
+    }
+
+    /* Subtle tap hint below the envelope */
+    .env-tap-hint {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(6, 12, 28, 0.58);
+      border: 1px solid rgba(var(--glow-rgb), 0.42);
+      color: #fff3d1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      animation: hintPulse 2.2s ease-in-out infinite;
+      transition: opacity 0.3s ease;
+    }
+    .env-tap-hint .hint-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sparkle-col);
+      box-shadow: 0 0 10px var(--sparkle-glow);
+    }
+    .envelope-wrap.opened ~ .env-tap-hint,
+    .envelope-container.receding .env-tap-hint,
+    .env-tap-hint.hidden {
+      opacity: 0;
+    }
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.72; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
     }
 
     /* Back wall at Z = 0px */
@@ -409,12 +462,14 @@
       overflow: hidden;
       transition: box-shadow 0.45s ease;
     }
-    .envelope-wrap:hover:not(.opened) .env-back {
-      box-shadow:
-        0 38px 68px rgba(0, 0, 0, 0.8),
-        0 0 56px rgba(var(--glow-rgb), 0.35),
-        inset 0 12px 26px rgba(0, 0, 0, 0.35),
-        inset 0 0 0 1.5px rgba(255, 226, 160, 0.5);
+    @media (hover: hover) {
+      .envelope-wrap:hover:not(.opened) .env-back {
+        box-shadow:
+          0 38px 68px rgba(0, 0, 0, 0.8),
+          0 0 56px rgba(var(--glow-rgb), 0.35),
+          inset 0 12px 26px rgba(0, 0, 0, 0.35),
+          inset 0 0 0 1.5px rgba(255, 226, 160, 0.5);
+      }
     }
     .env-back::after {
       content: '';
@@ -424,7 +479,7 @@
       pointer-events: none;
     }
 
-    /* Inner paper at Z = 4px: ALWAYS in front of back/opened flap (Z <= 0) and behind pocket (Z = 10px) */
+    /* Inner paper at Z = 4px */
     .env-inner-paper {
       position: absolute;
       left: 7%; right: 7%; top: 10%; height: 84%;
@@ -482,7 +537,6 @@
     }
     .env-inner-lines span:last-child { width: 56%; margin: 0 auto; }
 
-    /* Rises straight out of the pocket cleanly in front of the opened flap */
     .envelope-wrap.opened .env-inner-paper {
       transform: translateZ(4px) translateY(-70%);
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
@@ -530,7 +584,7 @@
       opacity: 0.55;
     }
 
-    /* Top Flap: swings from +12px (front of pocket) to -2px & 184deg (tilted BACK behind paper!) */
+    /* Top Flap */
     .env-flap {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 60%;
@@ -542,15 +596,9 @@
       animation: flapOpen 0.48s var(--ease-out-expo) forwards;
     }
     @keyframes flapOpen {
-      0% {
-        transform: translateZ(12px) rotateX(0deg);
-      }
-      55% {
-        transform: translateZ(12px) rotateX(118deg);
-      }
-      100% {
-        transform: translateZ(-2px) rotateX(184deg);
-      }
+      0% { transform: translateZ(12px) rotateX(0deg); }
+      55% { transform: translateZ(12px) rotateX(118deg); }
+      100% { transform: translateZ(-2px) rotateX(184deg); }
     }
     .env-flap-front {
       position: absolute; inset: 0;
@@ -569,7 +617,7 @@
       -webkit-backface-visibility: hidden;
     }
 
-    /* Sculpted SVG Wax Seal sitting on the flap tip at Z = 14px */
+    /* Sculpted SVG Wax Seal */
     .wax-seal {
       position: absolute;
       left: 50%; top: 53%;
@@ -610,8 +658,13 @@
       0% { transform: scale(0.9); opacity: 0.92; }
       100% { transform: scale(1.92); opacity: 0; }
     }
-    .envelope-wrap:hover:not(.opened) .wax-seal {
-      transform: translate(-50%, -50%) translateZ(14px) scale(1.09);
+    @media (hover: hover) {
+      .envelope-wrap:hover:not(.opened) .wax-seal {
+        transform: translate(-50%, -50%) translateZ(14px) scale(1.09);
+      }
+    }
+    .envelope-wrap:active:not(.opened) .wax-seal {
+      transform: translate(-50%, -50%) translateZ(14px) scale(0.95);
     }
     .envelope-wrap.opened .wax-seal {
       opacity: 0;
@@ -619,10 +672,11 @@
       pointer-events: none;
     }
 
-    /* -------- Zoomed Keepsake Letter Sheet (Stationary Frame + Inner Scroll Container) -------- */
+    /* -------- Zoomed Keepsake Letter Sheet -------- */
     .letter-sheet {
       position: fixed;
       width: min(94vw, 570px);
+      max-height: min(88vh, 780px);
       max-height: min(88dvh, 780px);
       display: flex;
       flex-direction: column;
@@ -646,7 +700,6 @@
       z-index: 15;
       will-change: transform, opacity;
     }
-    /* Crisp delicate inner gold frame (never overlaps scrolling text!) */
     .letter-sheet::before {
       content: '';
       position: absolute;
@@ -665,12 +718,14 @@
       transition: transform 0.82s var(--ease-out-expo), opacity 0.35s ease;
     }
 
-    /* Inner scroll container strictly inside the padded frame */
+    /* Smooth touch scroll container inside the padded frame */
     .letter-scroll {
       position: relative;
       flex: 1;
       min-height: 0;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       overscroll-behavior: contain;
       padding: 20px 22px 18px;
       border-radius: 10px;
@@ -814,6 +869,7 @@
       font-weight: 600;
       letter-spacing: 0.2px;
       cursor: pointer;
+      touch-action: manipulation;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -832,9 +888,11 @@
       border: 1px solid var(--card-accent);
       backdrop-filter: blur(6px);
     }
-    .btn-primary:hover, .btn-secondary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+    @media (hover: hover) {
+      .btn-primary:hover, .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+      }
     }
     .btn-primary:active, .btn-secondary:active { transform: scale(0.96); }
 
@@ -854,7 +912,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .start-orbit-ring, .envelope-float, .wax-seal::before, .wax-seal::after, .sparkle-dot {
+      .start-orbit-ring, .envelope-float, .wax-seal::before, .wax-seal::after, .sparkle-dot, .env-tap-hint {
         animation: none !important;
       }
     }
@@ -927,7 +985,7 @@
           <div id="envelopeWrap" class="envelope-wrap" role="button" tabindex="0" aria-label="Open sealed letter">
             <div class="env-back"></div>
 
-            <!-- Emerging paper inside envelope (zooms seamlessly into full letter!) -->
+            <!-- Emerging paper inside envelope -->
             <div id="envInnerPaper" class="env-inner-paper">
               <div class="env-inner-crest" id="envInnerCrest"></div>
               <div class="env-inner-preview" id="envPreview">My Dearest Friend,</div>
@@ -953,6 +1011,10 @@
             </div>
           </div>
         </div>
+      </div>
+      <div id="envTapHint" class="env-tap-hint">
+        <span class="hint-dot"></span>
+        <span>Tap seal to open</span>
       </div>
     </div>
 
@@ -1105,6 +1167,7 @@
   const envelopeTilt = document.getElementById('envelopeTilt');
   const envelopeWrap = document.getElementById('envelopeWrap');
   const envInnerPaper = document.getElementById('envInnerPaper');
+  const envTapHint = document.getElementById('envTapHint');
   const waxSeal = document.getElementById('waxSeal');
   const letterSheet = document.getElementById('letterSheet');
   const letterScroll = document.getElementById('letterScroll');
@@ -1137,16 +1200,24 @@
     stageSparkles.appendChild(dot);
   }
 
-  let W = 0, H = 0, DPR = 1;
+  let W = 0, H = 0, DPR = 1, safeAreaTop = 0;
+  function readSafeAreaTop() {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue('--sat');
+    const parsed = parseFloat(raw);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth;
     H = window.innerHeight;
+    safeAreaTop = readSafeAreaTop();
     canvas.width = W * DPR;
     canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
   window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', () => setTimeout(resize, 160));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
   resize();
 
   // ---------------- Web Audio Synth SFX ----------------
@@ -1156,7 +1227,9 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) audioCtx = new AC();
     }
-    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      try { audioCtx.resume(); } catch (_) {}
+    }
   }
   function startBackgroundAudioNow() {
     initAudio();
@@ -1668,34 +1741,42 @@
   let returnedFromLetter = false;
   let currentVisionKey = 'moon';
   let hoveredBodyKey = null;
+  let pressedBodyKey = null;
+  let lastCanvasTapAt = 0;
+  let downPoint = null;
   const hoverScale = { sun: 1, moon: 1, mars: 1 };
 
   let pointerTiltX = 0, pointerTiltY = 0;
   let smoothTiltX = 0, smoothTiltY = 0;
 
   const bodies = {
-    sun:  { x: 0, y: 0, r: 48, key: 'sun', depth: 0.85 },
-    moon: { x: 0, y: 0, r: 62, key: 'moon', depth: 1.15 },
-    mars: { x: 0, y: 0, r: 46, key: 'mars', depth: 0.92 }
+    sun:  { x: 0, y: 0, r: 48, key: 'sun', label: 'Sun', depth: 0.85, rgb: '255, 215, 95', textCol: '#ffe69a', labelRect: null },
+    moon: { x: 0, y: 0, r: 62, key: 'moon', label: 'Moon', depth: 1.15, rgb: '220, 235, 255', textCol: '#edf4ff', labelRect: null },
+    mars: { x: 0, y: 0, r: 46, key: 'mars', label: 'Mars', depth: 0.92, rgb: '245, 145, 105', textCol: '#ffc2a6', labelRect: null }
   };
 
   function layoutBodies(nowSec, riseT = 1) {
     const easeR = easeOutCubic(clamp(riseT, 0, 1));
     const compact = W < 540;
+    const isShort = H < 520;
     const spreadX = compact ? Math.min(W * 0.31, 138) : Math.min(W * 0.27, 265);
-    const rMoon = clamp(Math.min(W, H) * (compact ? 0.098 : 0.108), 42, 70);
+    const rMoon = clamp(Math.min(W, H) * (compact ? 0.098 : 0.108), 38, 70);
     const rSide = rMoon * 0.78;
 
+    const sunTargetY = isShort ? H * 0.50 : (compact ? H * 0.52 : H * 0.50);
+    const moonTargetY = isShort ? H * 0.38 : (compact ? H * 0.33 : H * 0.36);
+    const marsTargetY = isShort ? H * 0.50 : (compact ? H * 0.52 : H * 0.50);
+
     bodies.sun.x = W / 2 - spreadX + smoothTiltX * 12;
-    bodies.sun.y = lerp(H * 0.72, compact ? H * 0.49 : H * 0.48, easeR) + Math.sin(nowSec * 1.3 + 0.8) * 5 + smoothTiltY * 8;
+    bodies.sun.y = lerp(H * 0.74, sunTargetY, easeR) + Math.sin(nowSec * 1.3 + 0.8) * 5 + smoothTiltY * 8;
     bodies.sun.r = rSide;
 
     bodies.moon.x = W / 2 + smoothTiltX * 18;
-    bodies.moon.y = lerp(H * 0.66, compact ? H * 0.32 : H * 0.35, easeR) + Math.sin(nowSec * 1.5) * 5.5 + smoothTiltY * 12;
+    bodies.moon.y = lerp(H * 0.68, moonTargetY, easeR) + Math.sin(nowSec * 1.5) * 5.5 + smoothTiltY * 12;
     bodies.moon.r = rMoon;
 
     bodies.mars.x = W / 2 + spreadX + smoothTiltX * 14;
-    bodies.mars.y = lerp(H * 0.72, compact ? H * 0.49 : H * 0.48, easeR) + Math.sin(nowSec * 1.35 + 2.2) * 5 + smoothTiltY * 9;
+    bodies.mars.y = lerp(H * 0.74, marsTargetY, easeR) + Math.sin(nowSec * 1.35 + 2.2) * 5 + smoothTiltY * 9;
     bodies.mars.r = rSide;
   }
 
@@ -1734,18 +1815,22 @@
     envOpened = false;
     returnedFromLetter = false;
     hoveredBodyKey = null;
+    pressedBodyKey = null;
+    downPoint = null;
 
     letterStage.classList.remove('active');
     envelopeContainer.classList.remove('in-center', 'receding');
     envelopeWrap.classList.remove('opened');
     envInnerPaper.classList.remove('handed-off');
+    envTapHint.classList.remove('hidden');
     envelopeTilt.style.transform = '';
     letterSheet.classList.remove('visible', 'zoom-anim', 'content-ready');
     letterSheet.style.transform = '';
     letterScroll.scrollTop = 0;
     setState('DRONE_FLIGHT');
   }
-function enterFullscreen() {
+
+  function enterFullscreen() {
     const el = document.documentElement;
     if (document.fullscreenElement || document.webkitFullscreenElement) return;
     const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
@@ -1756,13 +1841,14 @@ function enterFullscreen() {
       } catch (_) {}
     }
   }
+
   function beginExperience() {
     if (state !== 'IDLE_WAIT') return;
-    enterFullscreen(); // <-- add this line
     startBackgroundAudioNow();
     playChime();
     startGate.classList.add('hidden');
     resetAll();
+    enterFullscreen();
   }
   startGate.addEventListener('click', beginExperience);
 
@@ -1795,9 +1881,9 @@ function enterFullscreen() {
     }
   }
 
-  // ---------------- 3D Tilt Parallax on Envelope ----------------
+  // ---------------- 3D Tilt Parallax on Envelope (Mouse Only) ----------------
   envelopeWrap.addEventListener('pointermove', (e) => {
-    if (envOpened || e.pointerType === 'touch') return;
+    if (envOpened || e.pointerType !== 'mouse') return;
     const rect = envelopeWrap.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -1834,13 +1920,13 @@ function enterFullscreen() {
     initAudio();
     envOpened = true;
     envelopeTilt.style.transform = '';
+    envTapHint.classList.add('hidden');
     playPaperRustle();
     const burstColor = currentVisionKey === 'sun' ? '#ffd973' : currentVisionKey === 'mars' ? '#ff9f78' : '#ffe9a8';
     spawnSealBurst(burstColor);
     envelopeWrap.classList.add('opened');
     setState('LETTER_OPEN');
 
-    // Flap finishes opening at 440ms; inner paper finishes sliding out at 1080ms
     scheduleUI(() => {
       const fromRect = envInnerPaper.getBoundingClientRect();
 
@@ -1856,7 +1942,7 @@ function enterFullscreen() {
       const sy = clamp(fromRect.height / Math.max(1, toRect.height), 0.2, 1);
 
       letterSheet.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
-      letterSheet.getBoundingClientRect(); // force layout
+      letterSheet.getBoundingClientRect();
 
       envInnerPaper.classList.add('handed-off');
       envelopeContainer.classList.add('receding');
@@ -1885,9 +1971,12 @@ function enterFullscreen() {
     envelopeContainer.classList.remove('in-center', 'receding');
     envelopeWrap.classList.remove('opened');
     envInnerPaper.classList.remove('handed-off');
+    envTapHint.classList.remove('hidden');
     envelopeTilt.style.transform = '';
     letterStage.classList.remove('active');
     envOpened = false;
+    pressedBodyKey = null;
+    hoveredBodyKey = null;
     returnedFromLetter = true;
     state = 'NIGHT_SKY';
     stateTime = 18.0;
@@ -1915,63 +2004,145 @@ function enterFullscreen() {
     resetAll();
   });
 
-  // ---------------- Canvas Click & Hover Detection ----------------
-  function hitTestBody(px, py) {
+  // ---------------- Canvas Touch & Mouse Hit Detection ----------------
+  function getCanvasPoint(e) {
+    const rect = canvas.getBoundingClientRect();
+    let cx = e.clientX, cy = e.clientY;
+    if (e.changedTouches && e.changedTouches.length) {
+      cx = e.changedTouches[0].clientX;
+      cy = e.changedTouches[0].clientY;
+    } else if (e.touches && e.touches.length) {
+      cx = e.touches[0].clientX;
+      cy = e.touches[0].clientY;
+    }
+    return { x: cx - rect.left, y: cy - rect.top };
+  }
+
+  function hitTestBody(px, py, isTouch = false) {
+    const pad = isTouch ? 14 : 6;
+    let best = null;
+    let bestDist = Infinity;
+
     for (const k of ['moon', 'sun', 'mars']) {
       const b = bodies[k];
+      const sphereR = isTouch ? Math.max(b.r * 1.52, 58) : b.r * 1.38;
       const dist = Math.hypot(px - b.x, py - b.y);
-      if (dist <= b.r * 1.38) return b;
+      let hit = dist <= sphereR;
+      let score = dist;
+
+      if (b.labelRect) {
+        const lr = b.labelRect;
+        if (px >= lr.x - pad && px <= lr.x + lr.w + pad && py >= lr.y - pad && py <= lr.y + lr.h + pad) {
+          hit = true;
+          const lcx = lr.x + lr.w / 2;
+          const lcy = lr.y + lr.h / 2;
+          score = Math.min(score, Math.hypot(px - lcx, py - lcy));
+        }
+      }
+
+      if (hit && score < bestDist) {
+        bestDist = score;
+        best = b;
+      }
     }
-    return null;
+    return best;
+  }
+
+  function openBodyVision(hit) {
+    if (!hit) return;
+    clearUITimers();
+    initAudio();
+    playChime();
+    hoveredBodyKey = null;
+    pressedBodyKey = null;
+    const col = hit.key === 'sun' ? '255,215,90' : hit.key === 'mars' ? '255,140,100' : '255,244,190';
+    for (let i = 0; i < 30; i++) {
+      const ang = (i / 30) * Math.PI * 2 + Math.random() * 0.2;
+      const spd = 70 + Math.random() * 145;
+      clickSparkles.push({
+        x: hit.x, y: hit.y,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        life: 0.9 + Math.random() * 0.45, r: 2 + Math.random() * 2.5, col
+      });
+    }
+    loadVisionTheme(hit.key);
+    setState('LETTER_WAIT');
+    letterStage.classList.add('active');
+    envelopeContainer.classList.remove('receding');
+    envelopeWrap.classList.remove('opened');
+    envInnerPaper.classList.remove('handed-off');
+    envTapHint.classList.remove('hidden');
+    letterSheet.classList.remove('visible', 'zoom-anim', 'content-ready');
+    letterSheet.style.transform = '';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        envelopeContainer.classList.add('in-center');
+      });
+    });
+  }
+
+  function handleCanvasTap(px, py, isTouch) {
+    if (state !== 'NIGHT_SKY' || !skyReady || skyAlpha <= 0.55) return false;
+    const now = performance.now();
+    if (now - lastCanvasTapAt < 400) return false;
+    const hit = hitTestBody(px, py, isTouch);
+    if (!hit) return false;
+    lastCanvasTapAt = now;
+    openBodyVision(hit);
+    return true;
   }
 
   canvas.addEventListener('pointerdown', (e) => {
-    initAudio();
-    if (state === 'NIGHT_SKY' && skyReady && skyAlpha > 0.72) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      const hit = hitTestBody(clientX - rect.left, clientY - rect.top);
-      if (hit) {
-        clearUITimers();
-        playChime();
-        hoveredBodyKey = null;
-        const col = hit.key === 'sun' ? '255,215,90' : hit.key === 'mars' ? '255,140,100' : '255,244,190';
-        for (let i = 0; i < 30; i++) {
-          const ang = (i / 30) * Math.PI * 2 + Math.random() * 0.2;
-          const spd = 70 + Math.random() * 145;
-          clickSparkles.push({
-            x: hit.x, y: hit.y,
-            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
-            life: 0.9 + Math.random() * 0.45, r: 2 + Math.random() * 2.5, col
-          });
+    const pt = getCanvasPoint(e);
+    const isTouch = e.pointerType !== 'mouse';
+    downPoint = pt;
+    if (state === 'NIGHT_SKY' && skyReady && skyAlpha > 0.55) {
+      const hit = hitTestBody(pt.x, pt.y, isTouch);
+      pressedBodyKey = hit ? hit.key : null;
+    } else {
+      pressedBodyKey = null;
+    }
+  });
+
+  canvas.addEventListener('pointerup', (e) => {
+    const pt = getCanvasPoint(e);
+    const isTouch = e.pointerType !== 'mouse';
+    const moved = downPoint ? Math.hypot(pt.x - downPoint.x, pt.y - downPoint.y) : 0;
+    const targetKey = pressedBodyKey;
+    downPoint = null;
+    pressedBodyKey = null;
+    if (moved < 38) {
+      if (!handleCanvasTap(pt.x, pt.y, isTouch) && targetKey) {
+        // Fallback if finger slipped just outside edge after pressing cleanly on planet
+        const now = performance.now();
+        if (state === 'NIGHT_SKY' && skyReady && skyAlpha > 0.55 && now - lastCanvasTapAt >= 400) {
+          lastCanvasTapAt = now;
+          openBodyVision(bodies[targetKey]);
         }
-        loadVisionTheme(hit.key);
-        setState('LETTER_WAIT');
-        letterStage.classList.add('active');
-        envelopeContainer.classList.remove('receding');
-        envelopeWrap.classList.remove('opened');
-        envInnerPaper.classList.remove('handed-off');
-        letterSheet.classList.remove('visible', 'zoom-anim', 'content-ready');
-        letterSheet.style.transform = '';
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            envelopeContainer.classList.add('in-center');
-          });
-        });
       }
     }
   });
 
-  canvas.addEventListener('pointermove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    pointerTiltX = (mx / Math.max(1, W) - 0.5) * 2;
-    pointerTiltY = (my / Math.max(1, H) - 0.5) * 2;
+  canvas.addEventListener('pointercancel', () => {
+    downPoint = null;
+    pressedBodyKey = null;
+  });
 
-    if (state === 'NIGHT_SKY' && skyReady && skyAlpha > 0.72) {
-      const hit = hitTestBody(mx, my);
+  // Reliable click fallback for older mobile / in-app WebViews
+  canvas.addEventListener('click', (e) => {
+    const pt = getCanvasPoint(e);
+    handleCanvasTap(pt.x, pt.y, true);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    // Only track hover parallax for mouse so planets never dodge a finger tap on touch devices
+    if (e.pointerType !== 'mouse') return;
+    const pt = getCanvasPoint(e);
+    pointerTiltX = (pt.x / Math.max(1, W) - 0.5) * 2;
+    pointerTiltY = (pt.y / Math.max(1, H) - 0.5) * 2;
+
+    if (state === 'NIGHT_SKY' && skyReady && skyAlpha > 0.55) {
+      const hit = hitTestBody(pt.x, pt.y, false);
       hoveredBodyKey = hit ? hit.key : null;
       canvas.style.cursor = hit ? 'pointer' : 'default';
     } else {
@@ -1979,8 +2150,10 @@ function enterFullscreen() {
       canvas.style.cursor = 'default';
     }
   });
+
   canvas.addEventListener('pointerleave', () => {
     hoveredBodyKey = null;
+    pressedBodyKey = null;
     pointerTiltX = 0;
     pointerTiltY = 0;
   });
@@ -2115,6 +2288,103 @@ function enterFullscreen() {
       c.stroke();
     }
     c.restore();
+  }
+
+  // ---------------- Tap Hint Visuals for Sun, Moon & Mars ----------------
+  function drawBodyTapPill(body, alpha, nowSec) {
+    const compact = W < 540;
+    const isActive = hoveredBodyKey === body.key || pressedBodyKey === body.key;
+    const fontSize = compact ? 11 : 12.5;
+    const text = `${body.label} · Tap`;
+
+    ctx.save();
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.font = `600 ${fontSize}px "Outfit", sans-serif`;
+    const textW = ctx.measureText(text).width;
+    const dotSpace = compact ? 14 : 16;
+    const padX = compact ? 10 : 13;
+    const pillH = compact ? 24 : 28;
+    const pillW = Math.ceil(textW + dotSpace + padX * 2);
+
+    const bob = Math.sin(nowSec * 2.6 + (body.key === 'sun' ? 0.4 : body.key === 'mars' ? 2.1 : 1.2)) * 2.2;
+    const rawX = body.x - pillW / 2;
+    const pillX = clamp(rawX, 8, W - pillW - 8);
+    const pillY = body.y + body.r + (compact ? 14 : 18) + bob;
+
+    body.labelRect = { x: pillX, y: pillY, w: pillW, h: pillH };
+
+    const pulse = 0.5 + 0.5 * Math.sin(nowSec * 3.4 + (body.key === 'sun' ? 0 : body.key === 'moon' ? 1.5 : 3.0));
+
+    // Pill glass background
+    ctx.fillStyle = isActive ? `rgba(18, 28, 58, 0.92)` : 'rgba(6, 12, 28, 0.72)';
+    ctx.beginPath();
+    ctx.roundRect(pillX, pillY, pillW, pillH, pillH / 2);
+    ctx.fill();
+
+    // Glowing border
+    ctx.strokeStyle = `rgba(${body.rgb}, ${isActive ? 0.95 : 0.45 + pulse * 0.3})`;
+    ctx.lineWidth = isActive ? 1.6 : 1.15;
+    ctx.shadowColor = `rgba(${body.rgb}, ${isActive ? 0.65 : 0.35})`;
+    ctx.shadowBlur = isActive ? 14 : 8;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Tiny pulsing tap target dot on the left
+    const dotX = pillX + padX + 4;
+    const dotY = pillY + pillH / 2;
+    const ringR = 3.2 + pulse * 3.6;
+    ctx.strokeStyle = `rgba(${body.rgb}, ${(1 - pulse) * 0.78})`;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(dotX, dotY, ringR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = body.textCol;
+    ctx.beginPath();
+    ctx.arc(dotX, dotY, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Label text
+    ctx.fillStyle = body.textCol;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, dotX + (compact ? 10 : 12), dotY + 0.5);
+    ctx.restore();
+  }
+
+  function drawSkyTopPrompt(alpha, nowSec) {
+    if (alpha <= 0.02) return;
+    const compact = W < 540;
+    const text = compact ? 'Tap Sun, Moon or Mars' : 'Tap the Sun, Moon or Mars to open your wish';
+    const fontSize = compact ? 12.5 : 14;
+    const pulse = 0.5 + 0.5 * Math.sin(nowSec * 2.2);
+
+    ctx.save();
+    ctx.globalAlpha = clamp(alpha, 0, 1) * (0.78 + pulse * 0.22);
+    ctx.font = `600 ${fontSize}px "Outfit", sans-serif`;
+    const tw = ctx.measureText(text).width;
+    const pillW = Math.min(W - 24, tw + (compact ? 42 : 52));
+    const pillH = compact ? 32 : 36;
+    const pillX = (W - pillW) / 2;
+    const pillY = Math.max(safeAreaTop + 14, compact ? H * 0.09 : H * 0.075);
+
+    ctx.fillStyle = 'rgba(6, 12, 30, 0.62)';
+    ctx.beginPath();
+    ctx.roundRect(pillX, pillY, pillW, pillH, pillH / 2);
+    ctx.fill();
+
+    ctx.strokeStyle = `rgba(255, 224, 144, ${0.32 + pulse * 0.28})`;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    drawFourPointStar(pillX + 16, pillY + pillH / 2, 4.2, 'rgba(255, 232, 165, 0.9)');
+    drawFourPointStar(pillX + pillW - 16, pillY + pillH / 2, 4.2, 'rgba(168, 230, 255, 0.9)');
+
+    ctx.fillStyle = '#fff0c4';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, W / 2, pillY + pillH / 2 + 0.5);
+    ctx.restore();
   }
 
   // ---------------- 3D Extruded Gates (2020 -> 2025) ----------------
@@ -3611,8 +3881,8 @@ function enterFullscreen() {
     smoothTiltY = lerp(smoothTiltY, pointerTiltY, clamp(dt * 4.5, 0, 1));
 
     for (const k of ['sun', 'moon', 'mars']) {
-      const target = hoveredBodyKey === k ? 1.1 : 1.0;
-      hoverScale[k] = lerp(hoverScale[k], target, clamp(dt * 9, 0, 1));
+      const target = pressedBodyKey === k ? 1.14 : (hoveredBodyKey === k ? 1.1 : 1.0);
+      hoverScale[k] = lerp(hoverScale[k], target, clamp(dt * 11, 0, 1));
     }
 
     const nightGrad = ctx.createLinearGradient(0, 0, 0, H);
@@ -3723,11 +3993,19 @@ function enterFullscreen() {
         skyAlpha = clamp((stateTime - 14.5) / 1.8, 0, 1);
       }
       layoutBodies(nowSec, skyRiseT);
-      if (skyRiseT > 0.85) skyReady = true;
+      if (skyRiseT > 0.78) skyReady = true;
 
       drawRealisticSun(bodies.sun.x, bodies.sun.y, bodies.sun.r * hoverScale.sun, skyAlpha, skyReady, nowSec);
       drawRealisticMoon(bodies.moon.x, bodies.moon.y, bodies.moon.r * hoverScale.moon, skyAlpha, skyReady, nowSec);
       drawRealisticMars(bodies.mars.x, bodies.mars.y, bodies.mars.r * hoverScale.mars, skyAlpha, skyReady, nowSec);
+
+      if (skyReady) {
+        const hintAlpha = returnedFromLetter ? 1 : clamp((skyRiseT - 0.78) / 0.22, 0, 1);
+        drawSkyTopPrompt(hintAlpha, nowSec);
+        drawBodyTapPill(bodies.sun, hintAlpha, nowSec);
+        drawBodyTapPill(bodies.moon, hintAlpha, nowSec);
+        drawBodyTapPill(bodies.mars, hintAlpha, nowSec);
+      }
     }
 
     for (let i = clickSparkles.length - 1; i >= 0; i--) {
@@ -3743,12 +4021,15 @@ function enterFullscreen() {
   }
 
   // ---------------- Photorealistic 3D Celestial Renderers ----------------
-  function drawRippleRings(x, y, r, colorRGB, nowSec, offset = 0) {
+  function drawRippleRings(x, y, r, colorRGB, nowSec, offset = 0, boost = false) {
+    const speed = boost ? 0.65 : 0.42;
+    const baseA = boost ? 0.56 : 0.3;
+    const maxScale = boost ? 1.62 : 1.48;
     for (let i = 0; i < 2; i++) {
-      const phase = (nowSec * 0.45 + i * 0.5 + offset) % 1;
-      const rr = lerp(r * 1.12, r * 1.56, phase);
-      ctx.strokeStyle = `rgba(${colorRGB}, ${(1 - phase) * 0.32})`;
-      ctx.lineWidth = 1.4;
+      const phase = (nowSec * speed + i * 0.5 + offset) % 1;
+      const rr = lerp(r * 1.08, r * maxScale, phase);
+      ctx.strokeStyle = `rgba(${colorRGB}, ${(1 - phase) * baseA})`;
+      ctx.lineWidth = boost ? 1.9 : 1.3;
       ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI * 2); ctx.stroke();
     }
   }
@@ -3796,8 +4077,8 @@ function enterFullscreen() {
     }
     c.restore();
 
-    if (showHint && c === ctx && hoveredBodyKey === 'sun') {
-      drawRippleRings(x, y, r * 1.06, '255, 215, 95', nowSec, 0.2);
+    if (showHint && c === ctx) {
+      drawRippleRings(x, y, r * 1.06, '255, 215, 95', nowSec, 0.2, hoveredBodyKey === 'sun' || pressedBodyKey === 'sun');
     }
 
     if (renderWebGLPlanet(0, nowSec)) {
@@ -3823,8 +4104,8 @@ function enterFullscreen() {
     c.fillStyle = halo;
     c.beginPath(); c.arc(x, y, r * 2.9 * pulse, 0, Math.PI * 2); c.fill();
 
-    if (showHint && c === ctx && hoveredBodyKey === 'moon') {
-      drawRippleRings(x, y, r, '235, 242, 255', nowSec, 0);
+    if (showHint && c === ctx) {
+      drawRippleRings(x, y, r, '235, 242, 255', nowSec, 0, hoveredBodyKey === 'moon' || pressedBodyKey === 'moon');
     }
 
     if (renderWebGLPlanet(1, nowSec)) {
@@ -3855,8 +4136,8 @@ function enterFullscreen() {
     c.fillStyle = halo;
     c.beginPath(); c.arc(x, y, r * 2.45, 0, Math.PI * 2); c.fill();
 
-    if (showHint && c === ctx && hoveredBodyKey === 'mars') {
-      drawRippleRings(x, y, r, '245, 145, 105', nowSec, 0.4);
+    if (showHint && c === ctx) {
+      drawRippleRings(x, y, r, '245, 145, 105', nowSec, 0.4, hoveredBodyKey === 'mars' || pressedBodyKey === 'mars');
     }
 
     const phobosAng = nowSec * 0.95;
